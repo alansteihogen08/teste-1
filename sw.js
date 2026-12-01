@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v16';
+const CACHE = 'pharmacalc-v17';
  
 const ASSETS = [
   './',
@@ -39,28 +39,44 @@ self.addEventListener('activate', e => {
   );
 });
  
-// Interceptação de requisições: cache-first, fallback para rede
+// Interceptação de requisições
+// - Páginas (HTML), navegação e JSON de fichas: rede primeiro (atualizações chegam na 1ª abertura);
+//   se estiver offline ou a rede demorar mais de 4 s, usa o cache.
+// - Demais arquivos (three.min.js, ícones, fontes): cache primeiro, rede como reserva.
+function isFresh(req){
+  const u = new URL(req.url);
+  return req.mode === 'navigate' || (u.origin === location.origin && /(\.html|\.json|\/)$/.test(u.pathname));
+}
+function fromCache(req){
+  return caches.match(req, {ignoreSearch:true}).then(c => c || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
+}
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  if (isFresh(e.request)) {
+    e.respondWith(
+      Promise.race([
+        fetch(e.request),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000))
+      ]).then(res => {
+        if (res && res.status === 200 && res.type !== 'opaque') {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => fromCache(e.request))
+    );
+    return;
+  }
   e.respondWith(
-    caches.match(e.request,{ignoreSearch:true})
-      .then(cached => {
-        if (cached) return cached;
- 
-        return fetch(e.request)
-          .then(res => {
-            // Só cacheia respostas válidas
-            if (res && res.status === 200 && res.type !== 'opaque') {
-              const clone = res.clone();
-              caches.open(CACHE).then(c => c.put(e.request, clone));
-            }
-            return res;
-          })
-          .catch(() => {
-            // Fallback offline: corrigido para GitHub Pages
-            if (e.request.mode === 'navigate') {
-              return caches.match('/index.html');
-            }
-          });
-      })
+    caches.match(e.request, {ignoreSearch:true}).then(cached => {
+      if (cached) return cached;
+      return fetch(e.request).then(res => {
+        if (res && res.status === 200 && res.type !== 'opaque') {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => fromCache(e.request));
+    })
   );
 });
