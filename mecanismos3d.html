@@ -67,6 +67,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .sheet .sl b{color:rgba(255,255,255,.8);font-weight:700;}
 .sheet .vp{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.04em;background:rgba(125,211,250,.18);color:#7DD3FA;border-radius:6px;padding:2px 7px;margin-bottom:.35rem;}
 .sheet .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:none;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer;line-height:1;}
+.fx{margin-top:.55rem;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.fx b{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:2px;}
+.fp{font-size:10px;font-weight:700;color:#fff;background:rgba(125,211,250,.2);border:1px solid rgba(125,211,250,.45);border-radius:14px;padding:4px 9px;text-decoration:none;}
+.fp.off{opacity:.45;border-style:dashed;}
 .bottom-gap{height:calc(.6rem + env(safe-area-inset-bottom));flex-shrink:0;}
 .bottom-gap.hide{display:none;}
 </style>
@@ -159,6 +163,44 @@ const SCENES = {
     }
   }
 };
+
+/* Fichas do app ligadas a cada alvo: [rótulo, classeId, drogaId] (mesmos ids usados em openDrug no index.html) */
+const FICHAS = {
+  bact:{
+    wall:[['Ampicilina','ampicilina','ampicilina'],['Oxacilina','oxacilina','oxacilina'],['Pip-tazo','piperacilina_tazobactam','piperacilina_tazobactam'],['Cefazolina','beta_lactamicos','cefazolina'],['Ceftriaxona','ceftriaxona','ceftriaxona'],['Cefepima','cefepima','cefepima'],['Ceftaz-avibactam','ceftazidima_avibactam','ceftazidima_avibactam'],['Meropenem','meropenem','meropenem'],['Ertapenem','beta_lactamicos','ertapenem'],['Aztreonam','beta_lactamicos','aztreonam'],['Vancomicina','glicopeptideos','vancomicina'],['Teicoplanina','glicopeptideos','teicoplanina']],
+    dna:[['Ciprofloxacino','ciprofloxacino','ciprofloxacino'],['Levofloxacino','levofloxacino','levofloxacino'],['Moxifloxacino','quinolonas','moxifloxacino']],
+    '50s':[['Azitromicina','azitromicina','azitromicina'],['Claritromicina','claritromicina','claritromicina'],['Eritromicina','macrolideos','eritromicina'],['Clindamicina','clindamicina','clindamicina']],
+    '30s':[['Amicacina','amicacina','amicacina'],['Gentamicina','gentamicina','gentamicina'],['Doxiciclina','tetraciclinas','doxiciclina'],['Minociclina','tetraciclinas','minociclina'],['Tigeciclina','tigeciclina','tigeciclina']],
+    folate:[['SMX-TMP','sulfametoxazol_trimetoprima','sulfametoxazol_trimetoprima']],
+    mem:[['Polimixina B','polimixina_b','polimixina_b'],['Colistina','polimixinas','colistina']]
+  },
+  fungi:{
+    mem:[['Anfotericina B','anfotericina_b','anfotericina_b_deoxicolato'],['Anfo B lipossomal','anfotericina_b','anfotericina_b_lipossomal']],
+    azol:[['Fluconazol','azois','fluconazol'],['Voriconazol','azois','voriconazol'],['Itraconazol','azois','itraconazol'],['Posaconazol','azois','posaconazol'],['Isavuconazol','azois','isavuconazol']],
+    wall:[['Caspofungina','equinocandinas','caspofungina'],['Micafungina','equinocandinas','micafungina'],['Anidulafungina','equinocandinas','anidulafungina']],
+    'dna-f':[['Flucitosina','flucitosina','flucitosina']]
+  },
+  viral:{
+    pol:[['Aciclovir','antivirais','aciclovir'],['Valaciclovir','antivirais','valaciclovir']],
+    neu:[['Oseltamivir','antivirais','oseltamivir']]
+  }
+};
+const FILE_OK = {}; // classeId -> true/false (existe data/<classe>.json?)
+function checkClass(c){
+  if(c in FILE_OK) return Promise.resolve(FILE_OK[c]);
+  return fetch('data/'+c.replace(/_/g,'-')+'.json',{method:'GET'}).then(function(r){return r.ok;}).catch(function(){return false;}).then(function(ok){FILE_OK[c]=ok;return ok;});
+}
+function renderFichas(){
+  const box=document.getElementById('fx'); if(!box) return;
+  const list=(FICHAS[state.scene]||{})[state.sel]; if(!list||!list.length){box.innerHTML='';return;}
+  const key=state.scene+':'+state.sel;
+  box.innerHTML='<b>Fichas</b>'+list.map(function(f){
+    const off=FILE_OK[f[1]]===false;
+    return '<a class="fp'+(off?' off':'')+'" href="index.html?ficha='+f[1]+':'+f[2]+'">'+f[0]+'</a>';
+  }).join('');
+  const pend=Array.from(new Set(list.map(function(f){return f[1];}))).filter(function(c){return !(c in FILE_OK);});
+  if(pend.length) Promise.all(pend.map(checkClass)).then(function(){ if(state.scene+':'+state.sel===key) renderFichas(); });
+}
 
 /* ───────────────────────── ESTADO ───────────────────────── */
 const TAU = Math.PI*2, UP = new THREE.Vector3(0,1,0);
@@ -482,7 +524,8 @@ function select(id,silent){
   const sheet=document.getElementById('sheet'),gap=document.getElementById('gap');
   if(state.sel){
     const d=tips[state.sel], t=cur.targets[state.sel];
-    document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2><p>'+d.b+'</p><div class="sl"><b>'+SCENES[state.scene].sLabel+':</b> '+d.s+'</div>';
+    document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2><p>'+d.b+'</p><div class="sl"><b>'+SCENES[state.scene].sLabel+':</b> '+d.s+'</div><div class="fx" id="fx"></div>';
+    renderFichas();
     sheet.classList.add('show'); gap.classList.add('hide');
     orbit.tTarget.copy(t.focus); orbit.tDist=t.dist;
   }else{

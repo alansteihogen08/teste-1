@@ -1983,6 +1983,18 @@ function closeDrug(){
   document.getElementById('drug-screen').classList.remove('on');
 }
 
+// Deep link vindo do mapa 3D: index.html?ficha=classe:droga
+window.addEventListener('load',function(){
+  try{
+    const f=new URLSearchParams(location.search).get('ficha');
+    if(!f) return;
+    const parts=f.split(':'); if(parts.length!==2||!/^[a-z0-9_]+$/.test(parts[0])||!/^[a-z0-9_]+$/.test(parts[1])) return;
+    goTab('abx',1);
+    openDrug(null,parts[0],parts[1]);
+    history.replaceState(null,'',location.pathname);
+  }catch(e){console.error(e);}
+});
+
 function renderDrug(d){
   const esp = d.espectro || {};
   const pk = d.pkpd || {};
