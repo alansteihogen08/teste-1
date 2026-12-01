@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>Mecanismos 3D — PharmaCalc</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-16TPDMX5XR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-16TPDMX5XR');
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F0F4F8;--sf:#fff;--s2:#F7FAFC;--bd:#D9E2EC;--b2:#BCCCDC;
+  --navy:#0B1F3A;--ac:#0A7EA4;--tx:#1A202C;--mu:#627D98;
+  --font:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent;}
+
+/* HEADER */
+.hdr{height:54px;background:var(--navy);display:flex;align-items:center;padding:0 .9rem;gap:10px;flex-shrink:0;}
+.back{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);border:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--font);}
+.hdr h1{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.1;}
+.hdr p{font-size:9px;color:rgba(255,255,255,.45);letter-spacing:.06em;}
+.hdr-tag{margin-left:auto;font-size:9px;font-family:var(--mono);color:rgba(255,255,255,.55);background:rgba(255,255,255,.08);padding:2px 7px;border-radius:7px;}
+
+/* TABS */
+.itabs{display:flex;gap:6px;padding:.6rem .9rem .5rem;flex-shrink:0;}
+.itab{font-size:10.5px;font-weight:700;padding:6px 16px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);cursor:pointer;font-family:var(--font);}
+.itab.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+/* STAGE */
+.stage{position:relative;flex:1;min-height:0;margin:0 .9rem;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:#EBF5FB;}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;}
+.hint{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:10px;font-style:italic;color:var(--mu);pointer-events:none;transition:opacity .4s;padding:0 .6rem;}
+.hint.off{opacity:0;}
+.tools{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;}
+.tool{font-family:var(--font);font-size:9.5px;font-weight:700;color:var(--mu);background:rgba(255,255,255,.92);border:1px solid var(--bd);border-radius:9px;padding:6px 9px;cursor:pointer;min-width:62px;text-align:center;}
+.tool.on{color:#fff;background:var(--ac);border-color:var(--ac);}
+.note{position:absolute;left:8px;bottom:8px;max-width:58%;font-size:9px;line-height:1.45;color:var(--mu);background:rgba(255,255,255,.82);border-radius:8px;padding:4px 8px;pointer-events:none;}
+.nogl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1.5rem;font-size:12px;color:var(--mu);line-height:1.6;background:var(--sf);}
+.nogl a{color:var(--ac);font-weight:700;}
+.nogl[hidden]{display:none;}
+
+/* CHIPS */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:.55rem .9rem;flex-shrink:0;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;display:flex;align-items:center;gap:6px;font-family:var(--font);font-size:10.5px;font-weight:700;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:6px 12px;cursor:pointer;}
+.chip i{width:9px;height:9px;border-radius:50%;display:block;}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+/* INFO SHEET */
+.sheet{display:none;flex-shrink:0;margin:0 .9rem calc(.6rem + env(safe-area-inset-bottom));background:var(--navy);color:#fff;border-radius:14px;padding:.75rem .9rem .8rem;max-height:40%;overflow-y:auto;position:relative;}
+.sheet.show{display:block;}
+.sheet h2{font-size:12.5px;font-weight:800;color:#7DD3FA;padding-right:26px;line-height:1.35;margin-bottom:.3rem;}
+.sheet p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.92);}
+.sheet .sl{margin-top:.4rem;font-size:10px;line-height:1.5;color:rgba(255,255,255,.55);}
+.sheet .sl b{color:rgba(255,255,255,.8);font-weight:700;}
+.sheet .vp{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.04em;background:rgba(125,211,250,.18);color:#7DD3FA;border-radius:6px;padding:2px 7px;margin-bottom:.35rem;}
+.sheet .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:none;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer;line-height:1;}
+.bottom-gap{height:calc(.6rem + env(safe-area-inset-bottom));flex-shrink:0;}
+.bottom-gap.hide{display:none;}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <button class="back" id="btn-back" aria-label="Voltar">‹</button>
+  <div><h1>Mecanismos 3D</h1><p>Alvos moleculares dos antimicrobianos</p></div>
+  <span class="hdr-tag">beta</span>
+</header>
+
+<div class="itabs">
+  <button class="itab" data-s="bact">Bactérias</button>
+  <button class="itab" data-s="fungi">Fungos</button>
+  <button class="itab" data-s="viral">Vírus</button>
+</div>
+
+<div class="stage" id="stage">
+  <canvas id="cv" aria-label="Modelo 3D interativo"></canvas>
+  <div class="hint" id="hint">Arraste para girar · pince para zoom · toque num alvo</div>
+  <div class="note" id="note"></div>
+  <div class="tools">
+    <button class="tool on" id="t-clip">Corte</button>
+    <button class="tool on" id="t-lab">Rótulos</button>
+    <button class="tool" id="t-auto">Girar</button>
+    <button class="tool" id="t-reset">Resetar</button>
+  </div>
+  <div class="nogl" id="nogl" hidden>
+    <div><strong>Não foi possível iniciar o 3D neste aparelho.</strong></div>
+    <div>O navegador não liberou o WebGL. O esquema 2D continua disponível na aba Antimicrobianos.</div>
+    <a href="index.html">‹ Voltar ao PharmaCalc</a>
+  </div>
+</div>
+
+<div class="chips" id="chips"></div>
+
+<div class="sheet" id="sheet">
+  <button class="x" id="sheet-x" aria-label="Fechar">✕</button>
+  <div id="sheet-body"></div>
+</div>
+<div class="bottom-gap" id="gap"></div>
+
+<script src="lib/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── DADOS (mesmo conteúdo do esquema 2D) ───────────────────────── */
+const SCENES = {
+  bact: {
+    bg: '#EBF5FB',
+    note: 'Bacilo Gram-negativo esquemático (membrana externa, parede, membrana interna).',
+    sLabel: 'PK/PD',
+    home: {dist:7.4, half:2.2},
+    tips: {
+      wall:  {c:'#0A7EA4', chip:'Parede',   t:'Parede celular — Beta-lactâmicos & Glicopeptídeos', b:'Beta-lactâmicos bloqueiam as PBPs → inibem transpeptidação do peptidoglicano. Glicopeptídeos ligam-se ao D-ala-D-ala → bloqueiam transglicosilação.', s:'%T>MIC (beta-lactâmicos) · AUC/MIC (glicopeptídeos)'},
+      dna:   {c:'#7C3AED', chip:'DNA',      t:'DNA / RNA — Quinolonas', b:'Inibem DNA girase (topoisomerase II) e topoisomerase IV → bloqueio da replicação e transcrição do DNA bacteriano.', s:'AUC₂₄/MIC ≥ 125 · Cmax/MIC ≥ 10'},
+      '50s': {c:'#D97706', chip:'50S',      t:'Ribossomo 50S — Macrolídeos, Clindamicina & Linezolida', b:'Macrolídeos e clindamicina: bloqueiam o canal de saída peptídico (sítio P, RNA 23S). Linezolida liga-se ao RNA 23S → inibe o complexo de iniciação.', s:'AUC/MIC (linezolida)'},
+      '30s': {c:'#059669', chip:'30S',      t:'Ribossomo 30S — Aminoglicosídeos & Tetraciclinas', b:'Aminoglicosídeos: ligação irreversível à 30S → leitura errônea do mRNA → proteínas defeituosas. Tetraciclinas: bloqueiam aminoacil-tRNA no sítio A.', s:'Cmax/MIC ≥ 8–10 (aminoglicosídeos)'},
+      folate:{c:'#0891B2', chip:'Folato',   t:'Síntese de folato — SMX-TMP', b:'SMX inibe DHPS (PABA→DHP). TMP inibe DHFR (DHF→THF). Dupla inibição sequencial → bloqueio de síntese de purinas e DNA. Sinergia bactericida.', s:'AUC/MIC · Droga de escolha para Stenotrophomonas maltophilia'},
+      mem:   {c:'#DC2626', chip:'Membrana', t:'Membrana externa — Polimixinas', b:'Peptídeos catiônicos que se ligam ao LPS da membrana externa de Gram– → desestabilização → extravasamento do conteúdo celular → morte rápida.', s:'AUC/MIC · Reservadas para MDR/XDR Gram-negativos'}
+    }
+  },
+  fungi: {
+    bg: '#F3E8FF',
+    note: 'Levedura esquemática (Candida) com broto.',
+    sLabel: 'PK/PD',
+    home: {dist:6.6, half:2.3},
+    tips: {
+      mem:    {c:'#9333EA', chip:'Membrana', t:'Membrana celular — Polienos (Anfotericina B)', b:'Anfotericina B liga-se diretamente ao ergosterol da membrana fúngica → forma poros → extravasamento de K⁺, Mg²⁺ e outros íons → morte celular. Fungicida de amplo espectro.', s:'Cmax/MIC · Espectro mais amplo de todos os antifúngicos'},
+      azol:   {c:'#D97706', chip:'Azóis',    t:'Biossíntese de ergosterol — Azóis', b:'Azóis inibem o CYP51 (lanosterol 14α-desmetilase) → bloqueio da conversão lanosterol→ergosterol → acúmulo de metilesteróis tóxicos → alteração da membrana. Fungistático.', s:'AUC/MIC · TDM recomendado para voriconazol'},
+      wall:   {c:'#6D28D9', chip:'Parede',   t:'Parede celular fúngica — Equinocandinas', b:'Equinocandinas inibem a β-1,3-glucana sintase (FKS1/FKS2) → bloqueio da síntese de β-glucana → fragilização da parede → lise osmótica. Fungicida para Candida, fungistático para Aspergillus.', s:'AUC/MIC · 1ª linha para candidemia grave em UTI'},
+      'dna-f':{c:'#DB2777', chip:'DNA / RNA',t:'DNA / RNA — Flucitosina (5-FC)', b:'5-FC é convertida em 5-FU pela citosina desaminase fúngica → inibe timidilato sintase (síntese de DNA) e incorpora-se ao RNA → bloqueio da replicação. Sempre em combinação (evitar resistência).', s:'AUC/MIC · Padrão ouro com AnfoB para meningite criptocócica'}
+    }
+  },
+  viral: {
+    bg: '#EAF0FF',
+    note: 'Vírus composto e didático: nenhum vírus real tem todos esses alvos. Cada alvo indica a qual vírus se aplica.',
+    sLabel: 'Atenção',
+    home: {dist:5.8, half:1.6},
+    tips: {
+      env:  {c:'#F97316', chip:'Entrada',        v:'HIV', t:'Entrada e fusão — glicoproteínas do envelope', b:'Enfuvirtida liga-se à gp41 e impede a fusão das membranas. Maraviroque bloqueia o correceptor CCR5 da célula do hospedeiro. Fostemsavir (pró-fármaco do temsavir) liga-se à gp120 e impede a ligação ao CD4.', s:'Usados em esquemas de resgate (HIV multirresistente) · Maraviroque exige teste de tropismo (R5)'},
+      rt:   {c:'#0EA5E9', chip:'Transcriptase rev.', v:'HIV', t:'Transcriptase reversa — ITRN e ITRNN', b:'ITRN (tenofovir, lamivudina, emtricitabina, abacavir, zidovudina) são análogos que, após fosforilação, entram no DNA viral e terminam a cadeia. ITRNN (efavirenz, etravirina, rilpivirina) ligam-se a um sítio alostérico da enzima e a inibem.', s:'Base da maioria dos esquemas iniciais: 2 ITRN + 1 fármaco de outra classe'},
+      int:  {c:'#A855F7', chip:'Integrase',      v:'HIV', t:'Integrase — Inibidores de transferência de fita', b:'Dolutegravir, raltegravir e bictegravir inibem a transferência de fita da integrase → o DNA proviral não se integra ao genoma da célula hospedeira.', s:'Quelação com cátions polivalentes (antiácidos, ferro, cálcio): separar os horários de administração'},
+      prot: {c:'#EF4444', chip:'Protease',       v:'HIV · SARS-CoV-2 · HCV', t:'Protease viral', b:'Inibidores de protease do HIV (darunavir, atazanavir, lopinavir) impedem a clivagem das poliproteínas Gag-Pol → partículas imaturas e não infecciosas. Nirmatrelvir inibe a protease 3CL do SARS-CoV-2; há também inibidores da NS3/4A do HCV.', s:'Potencializados por ritonavir ou cobicistate (inibidores de CYP3A4): atenção às interações medicamentosas'},
+      pol:  {c:'#14B8A6', chip:'DNA polimerase', v:'Herpesvírus (HSV · VZV · CMV)', t:'DNA polimerase viral — Aciclovir, Ganciclovir, Foscarnete', b:'Aciclovir é ativado pela timidina quinase viral (HSV/VZV) e, como trifosfato, inibe a DNA polimerase e termina a cadeia. Valaciclovir é pró-fármaco do aciclovir. Ganciclovir (CMV) é fosforilado pela quinase UL97. Foscarnete inibe a polimerase diretamente, sem ativação prévia.', s:'Aciclovir e ganciclovir: ajuste pela função renal · Foscarnete: nefrotoxicidade e distúrbios eletrolíticos'},
+      rdrp: {c:'#CA8A04', chip:'RNA polimerase', v:'SARS-CoV-2 · HCV', t:'RNA polimerase RNA-dependente', b:'Remdesivir (SARS-CoV-2) é pró-fármaco de análogo nucleotídico, incorporado ao RNA viral e causa terminação tardia da cadeia. Sofosbuvir (HCV) inibe a NS5B, também como análogo nucleotídico terminador de cadeia.', s:'Remdesivir: via IV, uso hospitalar · Sofosbuvir: componente dos esquemas de antivirais de ação direta do HCV'},
+      neu:  {c:'#16A34A', chip:'Neuraminidase',  v:'Influenza', t:'Neuraminidase — Oseltamivir, Zanamivir, Peramivir', b:'Inibem a neuraminidase → os vírions novos permanecem presos à célula infectada e não se disseminam. Oseltamivir é pró-fármaco (carboxilato de oseltamivir).', s:'Idealmente iniciar nas primeiras 48 h dos sintomas, sem adiar em casos graves ou hospitalizados · Ajuste renal para oseltamivir'}
+    }
+  }
+};
+
+/* ───────────────────────── ESTADO ───────────────────────── */
+const TAU = Math.PI*2, UP = new THREE.Vector3(0,1,0);
+const cv = document.getElementById('cv');
+const stageEl = document.getElementById('stage');
+const clipPlane = new THREE.Plane(new THREE.Vector3(0,0,-1), 0); // mantém z ≤ 0 (abre o corte pelo lado da câmera)
+const state = {scene:null, sel:null, clip:true, labels:true, auto:false, dirty:true, hint:true};
+const orbit = {theta:0.4, phi:1.2, dist:7.4, tDist:7.4, target:new THREE.Vector3(), tTarget:new THREE.Vector3()};
+const built = {};
+let renderer, scene, camera, cur = null;
+
+/* ───────────────────────── UTILITÁRIOS ───────────────────────── */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const V = (x,y,z)=>new THREE.Vector3(x,y,z);
+
+const LH=0.023; // altura do rótulo (fração da tela)
+function labelSprite(text,color){
+  const fs=34, c=document.createElement('canvas'), x=c.getContext('2d');
+  x.font='700 '+fs+'px Syne, system-ui, sans-serif';
+  const w=Math.ceil(x.measureText(text).width)+30, h=fs+22;
+  c.width=w; c.height=h;
+  x.font='700 '+fs+'px Syne, system-ui, sans-serif';
+  const r=h/2;
+  x.beginPath(); x.moveTo(r,0); x.arcTo(w,0,w,h,r); x.arcTo(w,h,0,h,r); x.arcTo(0,h,0,0,r); x.arcTo(0,0,w,0,r); x.closePath();
+  x.fillStyle='rgba(255,255,255,0.9)'; x.fill();
+  x.lineWidth=3; x.strokeStyle=color; x.stroke();
+  x.fillStyle=color; x.textAlign='center'; x.textBaseline='middle'; x.fillText(text,w/2,h/2+1);
+  const tex=new THREE.CanvasTexture(c); tex.generateMipmaps=false; tex.minFilter=THREE.LinearFilter;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,sizeAttenuation:false}));
+  sp.scale.set(w/h*LH,LH,1); sp.renderOrder=20;
+  return sp;
+}
+
+function phong(color,o){return new THREE.MeshPhongMaterial(Object.assign({color:color,shininess:45,specular:0x333333},o||{}));}
+
+/* Construtor de cena: registra alvos, partes clicáveis e materiais com corte */
+function newB(){return {root:new THREE.Group(),targets:{},picks:[],clipMats:[],labels:[]};}
+function mk(B,id,o){
+  const tip=SCENES[o.scene].tips[id];
+  const t={id:id,color:tip.c,mats:[],focus:V(o.focus[0],o.focus[1],o.focus[2]),dist:o.dist||4};
+  B.targets[id]=t;
+  if(o.lp){const sp=labelSprite(o.label,tip.c);sp.position.set(o.lp[0],o.lp[1],o.lp[2]);B.root.add(sp);B.labels.push(sp);}
+  return t;
+}
+/* prio: 3 = interno · 2 = decoração clicável · 1 = casca clicável · -1 = só visual (acompanha o alvo) */
+function add(B,id,obj,prio,clip){
+  const t=B.targets[id]; B.root.add(obj);
+  obj.traverse(function(m){
+    if(!(m.isMesh||m.isLineSegments||m.isLine)) return;
+    m.userData.tid=id; m.userData.prio=prio; m.userData.shell=(prio===1); m.userData.clipped=!!clip;
+    if(prio>=0&&m.isMesh) B.picks.push(m);
+    const mt=m.material;
+    if(mt){ t.mats.push(mt); if(mt.userData.baseOpacity===undefined) mt.userData.baseOpacity=mt.opacity; if(clip){B.clipMats.push(mt);mt.clippingPlanes=[clipPlane];} }
+  });
+}
+function deco(B,obj,clip){ // elemento visual sem alvo
+  B.root.add(obj);
+  obj.traverse(function(m){ if(m.material&&clip){B.clipMats.push(m.material);m.material.clippingPlanes=[clipPlane];} });
+}
+function shellMat(color,op,sel){const m=phong(color,{transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false});m.userData.baseOpacity=op;m.userData.selOpacity=sel;return m;}
+function wireMat(color,op,sel){const m=new THREE.MeshBasicMaterial({color:color,wireframe:true,transparent:true,opacity:op,depthWrite:false});m.userData.baseOpacity=op;m.userData.selOpacity=sel;return m;}
+function proxy(geo){return new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));} // área de toque invisível
+
+function instanced(geo,material,n,fn){
+  const im=new THREE.InstancedMesh(geo,material,n), d=new THREE.Object3D();
+  for(let i=0;i<n;i++){fn(i,d);d.updateMatrix();im.setMatrixAt(i,d.matrix);}
+  im.instanceMatrix.needsUpdate=true; return im;
+}
+function fib(n,i){const y=1-2*(i+0.5)/n,r=Math.sqrt(1-y*y),a=i*2.399963;return V(Math.cos(a)*r,y,Math.sin(a)*r);}
+
+function helix(len,rad,turns,c1,c2,cr,tube){
+  const g=new THREE.Group(), N=Math.round(turns*20), pa=[], pb=[];
+  for(let i=0;i<=N;i++){const u=i/N,x=(u-0.5)*len,a=u*turns*TAU;pa.push(V(x,rad*Math.cos(a),rad*Math.sin(a)));pb.push(V(x,rad*Math.cos(a+Math.PI),rad*Math.sin(a+Math.PI)));}
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pa),N*3,tube,6,false),phong(c1)));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pb),N*3,tube,6,false),phong(c2)));
+  const rungs=[]; for(let i=0;i<=N;i+=2) rungs.push(i);
+  g.add(instanced(new THREE.CylinderGeometry(tube*0.45,tube*0.45,1,5),phong(cr),rungs.length,function(k,d){
+    const i=rungs[k],a=pa[i],b=pb[i],dir=b.clone().sub(a);
+    d.position.copy(a).add(b).multiplyScalar(0.5); d.quaternion.setFromUnitVectors(UP,dir.clone().normalize()); d.scale.set(1,dir.length(),1);
+  }));
+  return g;
+}
+
+/* ───────────────────────── CENA: BACTÉRIA ───────────────────────── */
+function buildBact(){
+  const B=newB(), R=rng(11), L=2.2, S='bact';
+  const cap=function(r,s,rs){const g=new THREE.CapsuleGeometry(r,L,s,rs);g.rotateZ(Math.PI/2);return g;};
+  function surf(r,n){ // pontos na superfície da cápsula (eixo X)
+    const aC=TAU*r*L, aE=4*Math.PI*r*r, out=[];
+    for(let i=0;i<n;i++){
+      if(R()<aC/(aC+aE)){const x=(R()-0.5)*L,a=R()*TAU,nr=V(0,Math.cos(a),Math.sin(a));out.push({p:V(x,nr.y*r,nr.z*r),n:nr});}
+      else{const u=V(R()*2-1,R()*2-1,R()*2-1).normalize(),sg=u.x>=0?1:-1;u.x=Math.abs(u.x)*sg;out.push({p:V(sg*L/2+u.x*r,u.y*r,u.z*r),n:u});}
+    }
+    return out;
+  }
+  mk(B,'wall',  {scene:S,focus:[0,0.2,0],  dist:5.0,label:'Beta-lactâmicos · Glicopeptídeos',lp:[0,1.55,0]});
+  mk(B,'dna',   {scene:S,focus:[-0.85,0.1,0],dist:3.4,label:'Quinolonas',lp:[-1.1,-1.2,0.3]});
+  mk(B,'50s',   {scene:S,focus:[0.7,0.2,0], dist:3.4,label:'Macrolídeos · Linezolida',lp:[1.2,1.15,0.6]});
+  mk(B,'30s',   {scene:S,focus:[0.7,0.2,0], dist:3.4,label:'Aminoglicosídeos · Tetraciclinas',lp:[1.0,-1.2,0.6]});
+  mk(B,'folate',{scene:S,focus:[0.15,-0.4,0.1],dist:3.2,label:'SMX-TMP',lp:[0.1,-0.95,0.3]});
+  mk(B,'mem',   {scene:S,focus:[1.7,0.2,0], dist:4.2,label:'Polimixinas',lp:[1.95,0.35,0.6]});
+
+  // membrana externa (alvo: polimixinas) + LPS
+  add(B,'mem',new THREE.Mesh(cap(0.94,10,24),shellMat('#EF4444',0.12,0.34)),1,true);
+  const lps=surf(0.94,80);
+  add(B,'mem',instanced(new THREE.ConeGeometry(0.032,0.17,6),phong('#DC2626',{emissive:0x000000}),lps.length,function(i,d){
+    d.position.copy(lps[i].p).addScaledVector(lps[i].n,0.08); d.quaternion.setFromUnitVectors(UP,lps[i].n); d.scale.set(1,1,1);
+  }),2,true);
+
+  // parede de peptidoglicano (alvo: beta-lactâmicos/glicopeptídeos) + PBPs
+  add(B,'wall',new THREE.Mesh(cap(0.86,6,14),wireMat('#0A7EA4',0.32,0.75)),-1,true);
+  add(B,'wall',new THREE.Mesh(cap(0.86,8,20),shellMat('#0A7EA4',0.10,0.30)),-1,true);
+  const pbp=surf(0.86,34);
+  add(B,'wall',instanced(new THREE.BoxGeometry(0.11,0.11,0.075),phong('#3498DB'),pbp.length,function(i,d){
+    d.position.copy(pbp[i].p); d.quaternion.setFromUnitVectors(V(0,0,1),pbp[i].n); d.scale.set(1,1,1);
+  }),2,true);
+
+  // membrana interna + citoplasma (visual)
+  deco(B,new THREE.Mesh(cap(0.77,8,20),shellMat('#5BA882',0.12)),true);
+  deco(B,new THREE.Mesh(cap(0.75,8,20),shellMat('#FFF3B0',0.07)),true);
+
+  // DNA + girase
+  const dna=helix(1.35,0.14,4.5,'#8B5CF6','#6D28D9','#C4B5FD',0.022); dna.position.set(-0.85,0.1,0);
+  add(B,'dna',dna,-1);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.07,10,28),phong('#7C3AED',{emissive:0x000000})); ring.rotation.y=Math.PI/2; ring.position.set(-0.8,0.1,0);
+  add(B,'dna',ring,3);
+  const pd=proxy(new THREE.CylinderGeometry(0.28,0.28,1.5,10)); pd.rotation.z=Math.PI/2; pd.position.set(-0.85,0.1,0);
+  add(B,'dna',pd,3);
+
+  // ribossomos: 50S (âmbar) sobre 30S (verde)
+  [[0.25,0.35,-0.2],[0.75,0.45,0.1],[1.25,0.2,-0.3],[0.95,-0.3,-0.25],[0.4,-0.1,0.38]].forEach(function(p){
+    const a=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),phong('#F59E0B',{emissive:0x000000})); a.scale.set(0.2,0.155,0.16); a.position.set(p[0],p[1]+0.1,p[2]);
+    const b=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),phong('#10B981',{emissive:0x000000})); b.scale.set(0.15,0.1,0.125); b.position.set(p[0]+0.02,p[1]-0.075,p[2]);
+    add(B,'50s',a,3); add(B,'30s',b,3);
+  });
+
+  // folato: DHPS e DHFR
+  const e1=new THREE.Mesh(new THREE.CapsuleGeometry(0.075,0.12,4,10),phong('#0891B2',{emissive:0x000000})); e1.rotation.z=Math.PI/2; e1.position.set(-0.05,-0.42,0.15);
+  const e2=new THREE.Mesh(new THREE.IcosahedronGeometry(0.13,1),phong('#0A7EA4',{emissive:0x000000})); e2.position.set(0.38,-0.45,0.02);
+  add(B,'folate',e1,3); add(B,'folate',e2,3);
+  [[-0.25,-0.36,0.18],[-0.22,-0.48,0.1],[0.62,-0.35,0.05]].forEach(function(p){ // PABA / substratos (só visual)
+    const s=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),phong('#67E8F9',{emissive:0x000000}));
+    s.position.set(p[0],p[1],p[2]); add(B,'folate',s,-1);
+  });
+  const dh=labelSprite('DHPS','#0891B2'); dh.position.set(-0.15,-0.7,0.2); dh.scale.multiplyScalar(0.75); B.root.add(dh); B.labels.push(dh);
+  const df=labelSprite('DHFR','#0A7EA4'); df.position.set(0.5,-0.72,0.12); df.scale.multiplyScalar(0.75); B.root.add(df); B.labels.push(df);
+  return B;
+}
+
+/* ───────────────────────── CENA: FUNGO ───────────────────────── */
+function buildFungi(){
+  const B=newB(), R=rng(5), S='fungi';
+  const sph=function(r,w,h){return new THREE.SphereGeometry(r,w||32,h||22);};
+  mk(B,'wall',  {scene:S,focus:[0,0.8,0.6],dist:4.6,label:'Equinocandinas (glucana sintase)',lp:[0,1.9,0]});
+  mk(B,'mem',   {scene:S,focus:[-0.9,0.2,1.0],dist:4.4,label:'Polienos (ergosterol)',lp:[-1.35,-0.75,0.9]});
+  mk(B,'azol',  {scene:S,focus:[-0.4,-0.45,0.1],dist:3.4,label:'Azóis (CYP51)',lp:[-0.5,-1.15,0.5]});
+  mk(B,'dna-f', {scene:S,focus:[0.35,0.25,-0.1],dist:3.3,label:'Flucitosina (DNA/RNA)',lp:[0.6,1.1,0.5]});
+
+  // parede (β-1,3-glucana) com complexos FKS
+  add(B,'wall',new THREE.Mesh(sph(1.46,28,18),wireMat('#9333EA',0.18,0.6)),-1,true);
+  add(B,'wall',new THREE.Mesh(sph(1.45),shellMat('#9333EA',0.10,0.30)),1,true);
+  add(B,'wall',instanced(new THREE.BoxGeometry(0.15,0.15,0.1),phong('#6D28D9'),28,function(i,d){
+    const n=fib(28,i); d.position.copy(n).multiplyScalar(1.43); d.quaternion.setFromUnitVectors(V(0,0,1),n); d.scale.set(1,1,1);
+  }),2,true);
+  // quitina (visual) e broto
+  deco(B,new THREE.Mesh(sph(1.37),shellMat('#7C3AED',0.06)),true);
+  const bud=new THREE.Group(); bud.position.set(1.85,0.7,-0.1);
+  bud.add(new THREE.Mesh(sph(0.62,24,16),shellMat('#9333EA',0.11)));
+  bud.add(new THREE.Mesh(sph(0.54,24,16),shellMat('#C084FC',0.13)));
+  bud.add(new THREE.Mesh(sph(0.62,14,10),wireMat('#9333EA',0.18)));
+  deco(B,bud,true);
+
+  // membrana (ergosterol) + poros de anfotericina B
+  add(B,'mem',new THREE.Mesh(sph(1.30),shellMat('#C084FC',0.13,0.34)),1,true);
+  add(B,'mem',instanced(new THREE.SphereGeometry(1,10,8),phong('#E879F9',{emissive:0x000000}),90,function(i,d){
+    const n=fib(90,i+1).clone(); d.position.copy(n).multiplyScalar(1.28); d.quaternion.setFromUnitVectors(UP,n); d.scale.set(0.045,0.11,0.045);
+  }),2,true);
+  [[-1.1,0.2,0.65],[-0.4,0.9,0.9],[0.5,-0.3,1.2],[-1.05,-0.55,0.75]].forEach(function(p){
+    const n=V(p[0],p[1],p[2]).normalize(), t=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.04,8,16),phong('#7E22CE',{emissive:0x000000}));
+    t.position.copy(n).multiplyScalar(1.3); t.quaternion.setFromUnitVectors(V(0,0,1),n); add(B,'mem',t,2,true);
+  });
+
+  // retículo com CYP51 (azóis)
+  const er=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.07,10,36),phong('#FDE68A',{transparent:true,opacity:0.8}));
+  er.scale.set(1,0.62,1); er.rotation.set(0.9,0.4,0.2); er.position.set(-0.4,-0.45,0.05); add(B,'azol',er,-1);
+  for(let i=0;i<7;i++){
+    const a=i/7*TAU, e=new THREE.Mesh(new THREE.SphereGeometry(0.1,14,10),phong('#F59E0B',{emissive:0x000000}));
+    const p=V(Math.cos(a)*0.5,Math.sin(a)*0.5*0.62,0).applyEuler(er.rotation).add(er.position); e.position.copy(p); add(B,'azol',e,3);
+  }
+  const pe=proxy(sph(0.72,14,10)); pe.position.set(-0.4,-0.45,0.05); add(B,'azol',pe,3);
+
+  // núcleo com DNA (flucitosina)
+  const nuc=new THREE.Mesh(sph(0.46,24,16),phong('#F5D0FE',{transparent:true,opacity:0.35,depthWrite:false,emissive:0x000000})); nuc.position.set(0.35,0.3,-0.1); add(B,'dna-f',nuc,3);
+  const dh=helix(0.55,0.09,2.5,'#EC4899','#BE185D','#F9A8D4',0.017); dh.position.set(0.35,0.3,-0.1); dh.rotation.set(0.3,0.5,0.9); add(B,'dna-f',dh,-1);
+  return B;
+}
+
+/* ───────────────────────── CENA: VÍRUS ───────────────────────── */
+function buildViral(){
+  const B=newB(), S='viral';
+  mk(B,'env', {scene:S,focus:[0.9,0.7,0.6],dist:3.9,label:'Entrada / fusão',lp:[0,1.85,0]});
+  mk(B,'neu', {scene:S,focus:[-0.9,0.6,0.9],dist:3.6,label:'Neuraminidase',lp:[-1.45,1.1,0.4]});
+  mk(B,'rt',  {scene:S,focus:[-0.3,0.25,0.15],dist:2.8,label:'Transcriptase rev.',lp:[-1.2,-0.1,0.9]});
+  mk(B,'int', {scene:S,focus:[0.3,0.3,-0.2],dist:2.8,label:'Integrase',lp:[1.3,0.4,0.4]});
+  mk(B,'prot',{scene:S,focus:[0.3,-0.3,0.25],dist:2.8,label:'Protease',lp:[1.3,-0.45,0.9]});
+  mk(B,'pol', {scene:S,focus:[-0.25,-0.3,-0.2],dist:2.8,label:'DNA polimerase',lp:[-1.2,-0.95,0.4]});
+  mk(B,'rdrp',{scene:S,focus:[0.05,0.0,0.4],dist:2.8,label:'RNA polimerase',lp:[0.3,-1.6,0.9]});
+
+  // envelope + glicoproteínas (entrada) + neuraminidase
+  add(B,'env',new THREE.Mesh(new THREE.SphereGeometry(1.25,32,22),shellMat('#60A5FA',0.12,0.30)),1,true);
+  add(B,'env',new THREE.Mesh(new THREE.SphereGeometry(1.26,16,12),wireMat('#3B82F6',0.12,0.5)),-1,true);
+  const nG=44;
+  add(B,'env',instanced(new THREE.CylinderGeometry(0.022,0.03,0.2,6),phong('#F97316',{emissive:0x000000}),nG,function(i,d){
+    const n=fib(nG,i); d.position.copy(n).multiplyScalar(1.25+0.09); d.quaternion.setFromUnitVectors(UP,n); d.scale.set(1,1,1);
+  }),2,true);
+  add(B,'env',instanced(new THREE.SphereGeometry(0.075,10,8),phong('#FB923C',{emissive:0x000000}),nG,function(i,d){
+    const n=fib(nG,i); d.position.copy(n).multiplyScalar(1.25+0.21); d.quaternion.identity(); d.scale.set(1,1,1);
+  }),2,true);
+  const nN=14;
+  const spot=function(i){return fib(nN,i).applyAxisAngle(V(1,0,0),0.45).applyAxisAngle(V(0,1,0),0.3);};
+  add(B,'neu',instanced(new THREE.CylinderGeometry(0.03,0.03,0.26,6),phong('#16A34A',{emissive:0x000000}),nN,function(i,d){
+    const n=spot(i); d.position.copy(n).multiplyScalar(1.25+0.12); d.quaternion.setFromUnitVectors(UP,n); d.scale.set(1,1,1);
+  }),2,true);
+  add(B,'neu',instanced(new THREE.CylinderGeometry(0.115,0.115,0.05,10),phong('#22C55E',{emissive:0x000000}),nN,function(i,d){
+    const n=spot(i); d.position.copy(n).multiplyScalar(1.25+0.27); d.quaternion.setFromUnitVectors(UP,n); d.scale.set(1,1,1);
+  }),2,true);
+
+  // capsídeo + genoma (visual)
+  deco(B,new THREE.Mesh(new THREE.IcosahedronGeometry(0.84,1),phong('#A78BFA',{transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false,flatShading:true})),true);
+  deco(B,new THREE.Mesh(new THREE.IcosahedronGeometry(0.85,1),wireMat('#7C3AED',0.38)),true);
+  const pts=[]; for(let i=0;i<=90;i++){const u=i/90*TAU*3;pts.push(V(0.42*Math.sin(u*1.0)*Math.cos(u*0.31),0.4*Math.cos(u*1.3),0.42*Math.sin(u*0.77+1)));}
+  deco(B,new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),220,0.018,6,false),phong('#F43F5E')),false);
+
+  // enzimas dentro do capsídeo
+  const rt=new THREE.Group(); rt.position.set(-0.3,0.25,0.15);
+  const r1=new THREE.Mesh(new THREE.SphereGeometry(0.15,16,12),phong('#0EA5E9',{emissive:0x000000})); const r2=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),phong('#38BDF8',{emissive:0x000000})); r2.position.set(0.17,-0.06,0.05);
+  rt.add(r1,r2); add(B,'rt',rt,3);
+  const it=new THREE.Mesh(new THREE.OctahedronGeometry(0.14,0),phong('#A855F7',{emissive:0x000000})); it.position.set(0.3,0.3,-0.2); add(B,'int',it,3);
+  const pr=new THREE.Group(); pr.position.set(0.3,-0.3,0.25);
+  const p1=new THREE.Mesh(new THREE.CapsuleGeometry(0.06,0.1,4,8),phong('#EF4444',{emissive:0x000000})); p1.position.set(-0.07,0,0); const p2=p1.clone(); p2.position.set(0.07,0,0); p2.material=p1.material;
+  pr.add(p1,p2); add(B,'prot',pr,3);
+  const po=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.05,10,22),phong('#14B8A6',{emissive:0x000000})); po.position.set(-0.25,-0.3,-0.2); po.rotation.set(0.6,0.4,0); add(B,'pol',po,3);
+  const rd=new THREE.Mesh(new THREE.DodecahedronGeometry(0.14,0),phong('#EAB308',{emissive:0x000000})); rd.position.set(0.05,0.0,0.4); add(B,'rdrp',rd,3);
+  return B;
+}
+
+/* ───────────────────────── MOTOR 3D ───────────────────────── */
+function initGL(){
+  try{
+    renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+  }catch(e){return false;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.localClippingEnabled=true;
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(45,1,0.1,60);
+  scene.add(new THREE.AmbientLight(0xffffff,0.72));
+  const dl=new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(3,5,6); scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0xbcd8ff,0.35); dl2.position.set(-4,-2,-3); scene.add(dl2);
+  return true;
+}
+function resize(){
+  const w=stageEl.clientWidth,h=stageEl.clientHeight; if(!w||!h||!renderer)return;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); state.dirty=true;
+}
+function homeDist(key){
+  const h=SCENES[key].home, a=camera.aspect||1, need=h.half/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*a);
+  return Math.min(14,Math.max(h.dist,need));
+}
+function placeCam(){
+  const sp=Math.sin(orbit.phi),cp=Math.cos(orbit.phi);
+  camera.position.set(orbit.target.x+orbit.dist*sp*Math.sin(orbit.theta),orbit.target.y+orbit.dist*cp,orbit.target.z+orbit.dist*sp*Math.cos(orbit.theta));
+  camera.lookAt(orbit.target);
+}
+
+function getScene(key){
+  if(!built[key]){
+    const B=key==='bact'?buildBact():key==='fungi'?buildFungi():buildViral();
+    B.root.visible=false; scene.add(B.root); built[key]=B;
+  }
+  return built[key];
+}
+
+function setScene(key,sel){
+  if(!SCENES[key]) key='bact';
+  if(cur) cur.root.visible=false;
+  state.scene=key; cur=getScene(key); cur.root.visible=true;
+  applyClip(); applyLabels();
+  orbit.theta=0.4; orbit.phi=1.2; orbit.dist=orbit.tDist=homeDist(key); orbit.target.set(0,0,0); orbit.tTarget.set(0,0,0);
+  document.querySelectorAll('.itab').forEach(function(b){b.classList.toggle('on',b.dataset.s===key);});
+  document.getElementById('note').textContent=SCENES[key].note; stageEl.style.background=SCENES[key].bg;
+  buildChips(key);
+  select(null,true);
+  if(sel&&cur.targets[sel]) select(sel);
+  try{const u=new URL(location.href);u.searchParams.set('t',key);u.searchParams.delete('s');history.replaceState(null,'',u);}catch(e){}
+  state.dirty=true;
+}
+
+function buildChips(key){
+  const box=document.getElementById('chips'); box.innerHTML='';
+  const tips=SCENES[key].tips;
+  Object.keys(tips).forEach(function(id){
+    const b=document.createElement('button'); b.className='chip'; b.dataset.id=id;
+    b.innerHTML='<i style="background:'+tips[id].c+'"></i>'+tips[id].chip;
+    b.addEventListener('click',function(){select(state.sel===id?null:id);});
+    box.appendChild(b);
+  });
+}
+
+function select(id,silent){
+  state.sel=id||null;
+  const tips=SCENES[state.scene].tips;
+  // materiais: restaura todos, destaca o alvo
+  Object.keys(cur.targets).forEach(function(k){
+    const on=k===state.sel;
+    cur.targets[k].mats.forEach(function(m){
+      if(m.userData.selOpacity!==undefined) m.opacity=on?m.userData.selOpacity:m.userData.baseOpacity;
+      if(m.emissive) m.emissive.setHex(0x000000);
+    });
+  });
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.id===state.sel);});
+  const sheet=document.getElementById('sheet'),gap=document.getElementById('gap');
+  if(state.sel){
+    const d=tips[state.sel], t=cur.targets[state.sel];
+    document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2><p>'+d.b+'</p><div class="sl"><b>'+SCENES[state.scene].sLabel+':</b> '+d.s+'</div>';
+    sheet.classList.add('show'); gap.classList.add('hide');
+    orbit.tTarget.copy(t.focus); orbit.tDist=t.dist;
+  }else{
+    sheet.classList.remove('show'); gap.classList.remove('hide');
+    orbit.tTarget.set(0,0,0); orbit.tDist=homeDist(state.scene);
+  }
+  state.dirty=true;
+}
+
+function applyClip(){
+  cur.clipMats.forEach(function(m){m.clippingPlanes=state.clip?[clipPlane]:[];m.needsUpdate=true;});
+  state.dirty=true;
+}
+function applyLabels(){cur.labels.forEach(function(s){s.visible=state.labels;});}
+// rótulos de todas as cenas respeitam o botão
+function setLabels(v){state.labels=v;Object.keys(built).forEach(function(k){built[k].labels.forEach(function(s){s.visible=v;});});state.dirty=true;}
+function setClip(v){state.clip=v;Object.keys(built).forEach(function(k){built[k].clipMats.forEach(function(m){m.clippingPlanes=v?[clipPlane]:[];m.needsUpdate=true;});});state.dirty=true;}
+
+/* ───────────────────────── TOQUE / SELEÇÃO ───────────────────────── */
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+function pickAt(cx,cy){
+  const r=cv.getBoundingClientRect();
+  ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  const hits=ray.intersectObjects(cur.picks,false); let shell=null;
+  for(let i=0;i<hits.length;i++){
+    const h=hits[i],u=h.object.userData;
+    if(u.clipped&&state.clip&&clipPlane.distanceToPoint(h.point)<0) continue; // parte removida pelo corte
+    if(u.shell){if(!shell)shell=u.tid;continue;}
+    return u.tid;
+  }
+  return shell;
+}
+
+const pts=new Map(); let pinch=0, moved=0, downT=0, interacting=false;
+cv.addEventListener('pointerdown',function(e){
+  cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1){moved=0;downT=performance.now();}
+  if(pts.size===2){const a=Array.from(pts.values());pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);moved=99;}
+  interacting=true; hideHint();
+});
+cv.addEventListener('pointermove',function(e){
+  const p=pts.get(e.pointerId); if(!p) return;
+  const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+  if(pts.size===1){
+    moved+=Math.abs(dx)+Math.abs(dy);
+    orbit.theta-=dx*0.009; orbit.phi=Math.min(Math.PI-0.25,Math.max(0.25,orbit.phi-dy*0.009)); state.dirty=true;
+  }else if(pts.size===2){
+    const a=Array.from(pts.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    if(pinch>0){orbit.dist=orbit.tDist=Math.min(14,Math.max(2,orbit.dist*(pinch/d)));}
+    pinch=d; state.dirty=true;
+  }
+});
+function endPtr(e){
+  const had=pts.has(e.pointerId); pts.delete(e.pointerId);
+  if(pts.size<2) pinch=0;
+  if(had&&pts.size===0){
+    interacting=false;
+    if(e.type==='pointerup'&&moved<10&&performance.now()-downT<600){
+      const id=pickAt(e.clientX,e.clientY); select(id&&id!==state.sel?id:(id?state.sel:null));
+    }
+  }
+}
+cv.addEventListener('pointerup',endPtr); cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('wheel',function(e){e.preventDefault();orbit.dist=orbit.tDist=Math.min(14,Math.max(2,orbit.dist*Math.exp(e.deltaY*0.001)));state.dirty=true;hideHint();},{passive:false});
+function hideHint(){if(state.hint){state.hint=false;document.getElementById('hint').classList.add('off');}}
+
+/* ───────────────────────── LOOP ───────────────────────── */
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!renderer||!cur||document.hidden) return;
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(state.auto&&!interacting){orbit.theta+=dt*0.45;state.dirty=true;}
+  const dd=orbit.tDist-orbit.dist, dv=orbit.tTarget.distanceTo(orbit.target);
+  if(Math.abs(dd)>0.002||dv>0.002){orbit.dist+=dd*0.14;orbit.target.lerp(orbit.tTarget,0.14);state.dirty=true;}
+  if(state.sel){ // pulsa o alvo selecionado
+    const k=0.3+0.2*Math.sin(now*0.005);
+    cur.targets[state.sel].mats.forEach(function(m){if(m.emissive)m.emissive.copy(m.color).multiplyScalar(k);});
+    state.dirty=true;
+  }
+  if(!state.dirty) return;
+  state.dirty=false; placeCam(); renderer.render(scene,camera);
+}
+
+/* ───────────────────────── BOTÕES ───────────────────────── */
+function bindTool(id,fn){const b=document.getElementById(id);b.addEventListener('click',function(){const on=!b.classList.contains('on');b.classList.toggle('on',on);fn(on);});}
+bindTool('t-clip',setClip); bindTool('t-lab',setLabels); bindTool('t-auto',function(v){state.auto=v;state.dirty=true;});
+document.getElementById('t-reset').addEventListener('click',function(){
+  orbit.theta=0.4;orbit.phi=1.2;select(null);orbit.tDist=homeDist(state.scene);state.dirty=true;
+});
+document.getElementById('sheet-x').addEventListener('click',function(){select(null);});
+document.querySelectorAll('.itab').forEach(function(b){b.addEventListener('click',function(){setScene(b.dataset.s);});});
+document.getElementById('btn-back').addEventListener('click',function(){
+  if(history.length>1&&document.referrer&&document.referrer.indexOf(location.host)>-1) history.back(); else location.href='index.html';
+});
+window.addEventListener('resize',resize);
+if(window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
+
+/* ───────────────────────── INÍCIO ───────────────────────── */
+function start(){
+  if(typeof THREE==='undefined'||!initGL()){
+    document.getElementById('nogl').hidden=false;
+    document.querySelectorAll('.tools,.hint,.note,.chips').forEach(function(e){e.style.display='none';});
+    return;
+  }
+  resize();
+  const q=new URLSearchParams(location.search);
+  setScene(q.get('t')||'bact',q.get('s'));
+  requestAnimationFrame(frame);
+}
+start();
+
+})();
+</script>
+</body>
+</html>

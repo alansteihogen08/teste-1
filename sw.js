@@ -1,9 +1,11 @@
-const CACHE = 'pharmacalc-v14';
+const CACHE = 'pharmacalc-v15';
  
 const ASSETS = [
   './',
   'index.html',
   'guia.html',
+  'mecanismos3d.html',
+  'lib/three.min.js',
   'manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',

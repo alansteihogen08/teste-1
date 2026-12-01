@@ -208,6 +208,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .mtip.show{opacity:1;}
 .mtip strong{color:#7DD3FA;display:block;font-size:11.5px;margin-bottom:.18rem;}
 .mtip em{color:rgba(255,255,255,.5);font-size:9.5px;font-style:normal;}
+.btn3d{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:.65rem;padding:9px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent;}
 .tgt{cursor:pointer;}
 .tgt .hl{opacity:0;transition:opacity .22s;}
 .tgt.lit .hl{opacity:1;}
@@ -781,6 +782,7 @@ table.brc tr:last-child td{border-bottom:none;}
         </svg>
         <div class="mtip" id="mtip-bact"></div>
       </div>
+      <a class="btn3d" href="mecanismos3d.html?t=bact"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/></svg>Explorar em 3D</a>
     </div>
 
     <!-- Fichas antibacterianos -->
@@ -1128,6 +1130,7 @@ table.brc tr:last-child td{border-bottom:none;}
         </svg>
         <div class="mtip" id="mtip-fungi"></div>
       </div>
+      <a class="btn3d" href="mecanismos3d.html?t=fungi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/></svg>Explorar em 3D</a>
     </div>
 
     <!-- Heat map espectro antifúngico -->
@@ -1240,6 +1243,11 @@ table.brc tr:last-child td{border-bottom:none;}
 
   <!-- ── SUB: ANTIVIRAIS ── -->
   <div id="abx-viral" style="display:none">
+    <div class="mech-box">
+      <div class="mech-title">Alvos moleculares — Antivirais</div>
+      <div class="mech-hint">Entrada, transcrição reversa, integração, protease, polimerases e neuraminidase</div>
+      <a class="btn3d" href="mecanismos3d.html?t=viral"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/></svg>Explorar em 3D</a>
+    </div>
     <div class="slabel">Fichas por classe</div>
     <div class="abx-list">
       <div class="abx-card" onclick="toggleAbx(this)">

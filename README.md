@@ -14,6 +14,8 @@ pharmacalc/
 ├── index.html          ← App principal (5 abas)
 ├── manifest.json       ← Configuração PWA
 ├── sw.js               ← Offline support
+├── mecanismos3d.html   ← Mapa 3D interativo dos alvos (bactérias, fungos, vírus)
+├── lib/three.min.js    ← Three.js r149 (local, para funcionar offline)
 ├── README.md
 ├── icons/
 └── calculadoras/
