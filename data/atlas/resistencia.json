@@ -1,0 +1,445 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente a partir de conhecimento geral. Conferir nas referências antes de publicar. Espécies listadas = mecanismo descrito na literatura; a ausência de uma espécie NÃO significa que o mecanismo nunca ocorra, apenas que não foi incluída/confirmada.",
+  "mecanismos": {
+    "betalactamases": {
+      "nome": "Produção de beta-lactamases",
+      "estrutura_destaque": [
+        "espaco_periplasmatico"
+      ],
+      "estrutura_alternativa_gram_pos": [
+        "parede_peptidoglicano"
+      ],
+      "alvo_afetado": "sintese_parede_pbp",
+      "como_interfere": "Enzimas hidrolisam o anel beta-lactâmico antes de o fármaco alcançar as PBPs. Em Gram-negativas ficam no periplasma; em S. aureus a penicilinase é secretada.",
+      "observacoes": "Famílias (classificação de Ambler): A (ex.: TEM, SHV, CTX-M, KPC), B (metalo-beta-lactamases: NDM, VIM, IMP), C (AmpC), D (OXA). O espectro hidrolisado varia por enzima.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "ESBL (principalmente CTX-M), AmpC plasmidial e, mais raramente, carbapenemases (KPC, NDM, OXA-48).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "ESBL, KPC, NDM e OXA-48 descritas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "pseudomonas_aeruginosa",
+          "detalhe": "AmpC cromossômica induzível; metalo-beta-lactamases (VIM, IMP, NDM) em cepas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "acinetobacter_baumannii",
+          "detalhe": "Oxacilinases (OXA-23, OXA-24/40, OXA-58) e, menos, NDM.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterobacter_cloacae",
+          "detalhe": "AmpC cromossômica induzível (desrepressão por mutação).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "Penicilinase codificada por blaZ.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "Beta-lactamase cromossômica (BlaC).",
+          "confianca": "media"
+        }
+      ],
+      "refs": [
+        "bush2010",
+        "blair2015",
+        "munita2016"
+      ]
+    },
+    "pbp_alterada": {
+      "nome": "Alteração das PBPs",
+      "estrutura_destaque": [
+        "pbps"
+      ],
+      "alvo_afetado": "sintese_parede_pbp",
+      "como_interfere": "PBPs com baixa afinidade pelos beta-lactâmicos mantêm a síntese da parede mesmo na presença do fármaco.",
+      "observacoes": "Mecanismo de resistência por alteração do alvo, distinto da hidrólise enzimática.",
+      "especies": [
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "PBP2a (mecA/mecC): MRSA, resistência à maioria dos beta-lactâmicos (exceto cefalosporinas anti-MRSA).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "streptococcus_pneumoniae",
+          "detalhe": "PBPs em mosaico com afinidade reduzida (pbp2x, pbp2b, pbp1a).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "PBP5 com baixa afinidade/superexpressão: resistência a ampicilina.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "neisseria_meningitidis",
+          "detalhe": "Alteração de PBP2 (penA) com sensibilidade diminuída à penicilina.",
+          "confianca": "media"
+        }
+      ],
+      "refs": [
+        "munita2016",
+        "blair2015"
+      ]
+    },
+    "porinas_permeabilidade": {
+      "nome": "Alteração da permeabilidade (porinas)",
+      "estrutura_destaque": [
+        "porinas",
+        "membrana_externa"
+      ],
+      "alvo_afetado": "sintese_parede_pbp",
+      "como_interfere": "Perda ou redução de porinas diminui a entrada de antimicrobianos hidrofílicos; costuma somar-se a beta-lactamases ou efluxo.",
+      "observacoes": "Só se aplica a Gram-negativas.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "Redução/perda de OmpF e OmpC.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "Perda/alteração de OmpK35 e OmpK36.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterobacter_cloacae",
+          "detalhe": "Redução de porinas associada a resistência a carbapenêmicos junto com AmpC.",
+          "confianca": "media"
+        },
+        {
+          "especie": "pseudomonas_aeruginosa",
+          "detalhe": "Perda de OprD: resistência ao imipenem.",
+          "confianca": "alta"
+        }
+      ],
+      "refs": [
+        "nikaido2003",
+        "blair2015"
+      ]
+    },
+    "efluxo": {
+      "nome": "Bombas de efluxo",
+      "estrutura_destaque": [
+        "bomba_efluxo"
+      ],
+      "alvo_afetado": "varia",
+      "como_interfere": "Expulsam o antimicrobiano da célula e reduzem a concentração no alvo.",
+      "observacoes": "O sistema e os substratos dependem da espécie.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "AcrAB-TolC (família RND), amplo espectro de substratos.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "AcrAB-TolC e outros sistemas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "pseudomonas_aeruginosa",
+          "detalhe": "MexAB-OprM, MexCD-OprJ, MexXY-OprM.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "acinetobacter_baumannii",
+          "detalhe": "AdeABC.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "NorA (quinolonas), entre outras.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "streptococcus_pneumoniae",
+          "detalhe": "Efluxo de macrolídeos mediado por mef(A).",
+          "confianca": "media"
+        },
+        {
+          "especie": "streptococcus_pyogenes",
+          "detalhe": "Efluxo de macrolídeos mediado por mef(A).",
+          "confianca": "media"
+        }
+      ],
+      "refs": [
+        "li2015",
+        "blair2015"
+      ]
+    },
+    "alvo_ribossomal": {
+      "nome": "Modificação do alvo ribossomal",
+      "estrutura_destaque": [
+        "ribossomo_30s",
+        "ribossomo_50s"
+      ],
+      "alvo_afetado": "ribossomo_30s/ribossomo_50s",
+      "como_interfere": "Metilação ou mutação do rRNA, ou proteção ribossomal, reduz a ligação do antimicrobiano ao ribossomo.",
+      "observacoes": "Exemplos: metilases erm (23S, MLSB), 16S rRNA metilases (aminoglicosídeos), proteção ribossomal tipo Tet(M)/Tet(O), mutações no 23S.",
+      "especies": [
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "erm (resistência MLSB); Tet(M) em cepas; cfr/mutações no 23S para linezolida (raros).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "streptococcus_pyogenes",
+          "detalhe": "erm(A/B) (resistência MLSB).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "streptococcus_pneumoniae",
+          "detalhe": "erm(B) e tet(M).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "erm(B); mutações no 23S e cfr (linezolida), raras.",
+          "confianca": "media"
+        },
+        {
+          "especie": "mycoplasma_pneumoniae",
+          "detalhe": "Mutações no 23S (ex.: A2063G) associadas à resistência a macrolídeos.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "16S rRNA metilases (armA, rmtB) em Enterobacterales, resistência de alto nível a aminoglicosídeos.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "16S rRNA metilases descritas.",
+          "confianca": "media"
+        },
+        {
+          "especie": "acinetobacter_baumannii",
+          "detalhe": "armA descrita.",
+          "confianca": "media"
+        }
+      ],
+      "refs": [
+        "vazquez2018",
+        "poehlsgaard2005",
+        "ramirez2010"
+      ]
+    },
+    "modificacao_enzimatica": {
+      "nome": "Modificação enzimática do antimicrobiano",
+      "estrutura_destaque": [
+        "citoplasma"
+      ],
+      "alvo_afetado": "ribossomo_30s",
+      "como_interfere": "Enzimas inativam o fármaco por acetilação, fosforilação ou adenilação (ex.: enzimas modificadoras de aminoglicosídeos, AAC, APH e ANT).",
+      "observacoes": "O perfil de aminoglicosídeos afetados depende da enzima.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "AAC, ANT e APH; AAC(6')-Ib e variante -cr (também inativa ciprofloxacino).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "Enzimas modificadoras de aminoglicosídeos descritas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "pseudomonas_aeruginosa",
+          "detalhe": "Enzimas modificadoras de aminoglicosídeos descritas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "acinetobacter_baumannii",
+          "detalhe": "Enzimas modificadoras de aminoglicosídeos descritas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "AAC(6')-APH(2''), entre outras.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterococcus_faecalis",
+          "detalhe": "AAC(6')-APH(2''): resistência de alto nível à gentamicina.",
+          "confianca": "alta"
+        }
+      ],
+      "refs": [
+        "ramirez2010",
+        "munita2016"
+      ]
+    },
+    "topoisomerases": {
+      "nome": "Alterações nas topoisomerases",
+      "estrutura_destaque": [
+        "nucleoide"
+      ],
+      "alvo_afetado": "dna_girase_topo4",
+      "como_interfere": "Mutações na região determinante de resistência a quinolonas (QRDR) de gyrA/gyrB e parC/parE reduzem a ligação; proteínas Qnr protegem a girase.",
+      "observacoes": "Acúmulo de mutações aumenta o nível de resistência.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "Mutações em gyrA (ex.: S83L, D87N) e parC; qnr plasmidial.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "Mutações em gyrA/parC; qnr.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "pseudomonas_aeruginosa",
+          "detalhe": "Mutações em gyrA/parC, frequentemente combinadas com efluxo.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "Mutações em grlA (topoisomerase IV) e gyrA.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "streptococcus_pneumoniae",
+          "detalhe": "Mutações em parC e gyrA.",
+          "confianca": "alta"
+        }
+      ],
+      "refs": [
+        "hooper2016",
+        "blair2015"
+      ]
+    },
+    "plasmideos": {
+      "nome": "Resistência mediada por plasmídeos",
+      "estrutura_destaque": [
+        "plasmideo"
+      ],
+      "alvo_afetado": "varia",
+      "como_interfere": "Plasmídeos transmitem genes de resistência entre células (conjugação), disseminando resistência entre linhagens e espécies.",
+      "observacoes": "Exemplos: ESBL (blaCTX-M), carbapenemases (blaKPC, blaNDM), qnr, aac(6')-Ib-cr, 16S rRNA metilases, mcr, sul e dfr. Não é um mecanismo isolado: o plasmídeo é o veículo.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "Plasmídeos com ESBL, AmpC (ex.: CMY), carbapenemases, qnr, mcr, sul/dfr.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "Plasmídeos com KPC, NDM, OXA-48, ESBL e outros.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "vanA frequentemente em elemento transponível (Tn1546), em plasmídeo.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "Plasmídeos com blaZ, ermC e outros.",
+          "confianca": "media"
+        }
+      ],
+      "refs": [
+        "blair2015",
+        "munita2016"
+      ]
+    },
+    "alteracao_lps": {
+      "nome": "Modificação do LPS (polimixinas)",
+      "estrutura_destaque": [
+        "membrana_externa"
+      ],
+      "alvo_afetado": "membrana_externa_lps",
+      "como_interfere": "Adição de grupos catiônicos ao lipídeo A (ex.: fosfoetanolamina) reduz a carga negativa e a ligação das polimixinas.",
+      "observacoes": "Mediada por genes cromossômicos (PmrAB, PhoPQ, mgrB) ou plasmidiais (mcr).",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "mcr (plasmidial).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "klebsiella_pneumoniae",
+          "detalhe": "Inativação de mgrB, PmrAB; mcr.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "pseudomonas_aeruginosa",
+          "detalhe": "Alterações em PmrAB/PhoPQ.",
+          "confianca": "media"
+        },
+        {
+          "especie": "acinetobacter_baumannii",
+          "detalhe": "Alterações em PmrAB; perda de LPS em cepas.",
+          "confianca": "alta"
+        }
+      ],
+      "refs": [
+        "poirel2017"
+      ]
+    },
+    "alteracao_precursor_glicopeptideo": {
+      "nome": "Alteração do precursor do peptidoglicano (vancomicina)",
+      "estrutura_destaque": [
+        "parede_peptidoglicano"
+      ],
+      "alvo_afetado": "precursores_peptidoglicano",
+      "como_interfere": "Substituição de D-Ala-D-Ala por D-Ala-D-Lac (ou D-Ser) reduz muito a afinidade do glicopeptídeo.",
+      "observacoes": "vanA: resistência a vancomicina e teicoplanina; vanB: vancomicina, com teicoplanina em geral sensível.",
+      "especies": [
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "vanA e vanB.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterococcus_faecalis",
+          "detalhe": "vanA e vanB (menos frequentes).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "VRSA por aquisição de vanA (raro).",
+          "confianca": "alta"
+        }
+      ],
+      "refs": [
+        "courvalin2006"
+      ]
+    },
+    "via_folato": {
+      "nome": "Alteração da via do folato",
+      "estrutura_destaque": [
+        "dhps_dhfr"
+      ],
+      "alvo_afetado": "via_folato",
+      "como_interfere": "Enzimas DHPS (genes sul) ou DHFR (genes dfr) alternativas, com menor afinidade pelo fármaco, mantêm a síntese de folato.",
+      "observacoes": "Resistência adquirida; há também resistência intrínseca em algumas espécies.",
+      "especies": [
+        {
+          "especie": "escherichia_coli",
+          "detalhe": "sul1/sul2/sul3 e dfr; frequentes em plasmídeos e integrons.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "Genes dfr (ex.: dfrA, dfrG).",
+          "confianca": "media"
+        }
+      ],
+      "refs": [
+        "blair2015",
+        "munita2016"
+      ]
+    }
+  }
+}

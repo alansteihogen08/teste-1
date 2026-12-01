@@ -182,6 +182,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .bact-card.open .bact-ch{transform:rotate(90deg);}
 .bact-body{display:none;border-top:1px solid var(--bd);padding:.9rem;}
 .bact-card.open .bact-body{display:block;}
+.atlas-box{position:relative;margin-bottom:.8rem;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:#EBF5FB;cursor:default;}
+.atlas-box iframe{display:block;width:100%;height:560px;border:0;}
+.atlas-box .atlas-act{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,31,58,.38);color:#fff;font-family:var(--font);font-size:12px;font-weight:700;border:none;cursor:pointer;}
+.atlas-box .atlas-act span{background:var(--navy);padding:9px 16px;border-radius:20px;}
+.atlas-box .atlas-fs{position:absolute;left:8px;top:8px;z-index:2;font-family:var(--font);font-size:9.5px;font-weight:700;color:var(--mu);background:rgba(255,255,255,.92);border:1px solid var(--bd);border-radius:9px;padding:6px 9px;cursor:pointer;}
+.atlas-box.full{position:fixed;inset:0;z-index:300;margin:0;border-radius:0;border:none;background:#fff;}
+.atlas-box.full iframe{height:100%;}
 
 /* HEAT MAP */
 .hmap-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.65rem 0;border-radius:10px;border:1px solid var(--bd);}
@@ -1090,7 +1097,7 @@ table.brc tr:last-child td{border-bottom:none;}
         <div class="fb"><div class="fl">BrCAST — Meropenem</div><div class="tags"><span class="cat-s">S ≤ 2</span><span class="cat-i">I 4–8</span><span class="cat-r">R > 8 mg/L</span></div></div>
       </div>
     </div>
-    <div class="bact-card" data-cat="neg" onclick="toggleBact(this)">
+    <div class="bact-card" data-bug="escherichia_coli" data-cat="neg" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Escherichia coli</h3><span>Enterobacterales · Facultativo</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
         <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo facultativo, móvel. Principal causa de ITU hospitalar e bacteriemia de foco urinário/abdominal. Alta prevalência de ESBL CTX-M no Brasil.</div></div>
@@ -1514,6 +1521,8 @@ const W=100/TABS.length;
 tl.style.width=W+'%';
 
 function goTab(id,idx){
+  document.querySelectorAll('.bact-card[data-bug]').forEach(atlasUnmount);
+  document.querySelectorAll('.bact-card[data-bug].open').forEach(c=>c.classList.remove('open'));
   TABS.forEach(t=>{
     document.getElementById('tb-'+t).classList.remove('active');
     document.getElementById('scr-'+t).classList.remove('on');
@@ -1558,6 +1567,7 @@ function filterPat(cat,btn){
   btn.classList.add('on');
   group.querySelectorAll('.bact-card').forEach(c=>{
     c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+    if(c.style.display==='none'){c.classList.remove('open');atlasUnmount(c);}
   });
 }
 
@@ -1569,9 +1579,28 @@ function toggleAbx(card){
 }
 function toggleBact(card){
   const o=card.classList.contains('open');
-  document.querySelectorAll('.bact-card').forEach(c=>c.classList.remove('open'));
-  if(!o)card.classList.add('open');
+  document.querySelectorAll('.bact-card').forEach(c=>{c.classList.remove('open');atlasUnmount(c);});
+  if(!o){card.classList.add('open');if(card.dataset.bug)atlasMount(card);}
 }
+
+// ── ATLAS 3D DENTRO DO CARD DA BACTÉRIA ───────
+// O iframe só existe com o card aberto (um único contexto WebGL); é destruído ao fechar o card ou trocar de aba.
+function atlasMount(card){
+  const bug=card.dataset.bug; if(!bug||card.querySelector('.atlas-box')) return;
+  const box=document.createElement('div'); box.className='atlas-box';
+  box.addEventListener('click',e=>e.stopPropagation()); // não fecha o card
+  box.innerHTML='<button class="atlas-fs" type="button">Tela cheia</button><button class="atlas-act" type="button"><span>Toque para explorar em 3D</span></button>';
+  const ifr=document.createElement('iframe');
+  ifr.src='mecanismos3d.html?embed=1&bug='+encodeURIComponent(bug);
+  ifr.title='Atlas 3D — estruturas, ficha e mecanismos';
+  ifr.setAttribute('scrolling','no');
+  box.insertBefore(ifr,box.firstChild);
+  box.querySelector('.atlas-act').addEventListener('click',function(){this.remove();}); // evita prender a rolagem da página no celular
+  const fs=box.querySelector('.atlas-fs');
+  fs.addEventListener('click',function(){const f=box.classList.toggle('full');fs.textContent=f?'Fechar tela cheia':'Tela cheia';const a=box.querySelector('.atlas-act');if(a&&f)a.remove();});
+  card.querySelector('.bact-body').insertBefore(box,card.querySelector('.bact-body').firstChild);
+}
+function atlasUnmount(card){const b=card&&card.querySelector('.atlas-box');if(b)b.remove();}
 
 // ── FICHA DE DROGA (detalhe individual) ───────
 // Cache em memória: uma vez que o arquivo de uma classe é buscado, não busca de novo.

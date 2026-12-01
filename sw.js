@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v17';
+const CACHE = 'pharmacalc-v18';
  
 const ASSETS = [
   './',
@@ -12,7 +12,12 @@ const ASSETS = [
   'calculadoras/meropenem.html',
   'calculadoras/amicacina.html',
   'calculadoras/vancomicina.html',
-  '/calculadoras/peso.html'
+  'calculadoras/peso.html',
+  'js/atlas-bact.js',
+  'data/atlas/estruturas.json',
+  'data/atlas/resistencia.json',
+  'data/atlas/referencias.json',
+  'data/atlas/bacterias/escherichia-coli.json'
 ];
  
 // Instalação: cacheia todos os assets

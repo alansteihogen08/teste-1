@@ -71,7 +71,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .fx b{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:2px;}
 .fp{font-size:10px;font-weight:700;color:#fff;background:rgba(125,211,250,.2);border:1px solid rgba(125,211,250,.45);border-radius:14px;padding:4px 9px;text-decoration:none;}
 .fp.off{opacity:.45;border-style:dashed;}
-.embed .hdr,.embed .itabs{display:none;}
+.embed .hdr,.embed .itabs,.atlas .itabs{display:none;}
 .embed body,body.embed{background:var(--sf);}
 .embed .stage{margin:0;}
 .embed .chips{padding:.5rem 0;}
@@ -82,7 +82,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 </style>
 </head>
 <body>
-<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed");</script>
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed");if(/[?&]bug=[a-z0-9_]+/.test(location.search))document.body.classList.add("atlas");</script>
 
 <header class="hdr">
   <button class="back" id="btn-back" aria-label="Voltar">‹</button>
@@ -221,6 +221,7 @@ const clipPlane = new THREE.Plane(new THREE.Vector3(0,0,-1), 0); // mantém z �
 const state = {scene:null, sel:null, clip:true, labels:true, auto:false, dirty:true, hint:true};
 const orbit = {theta:0.4, phi:1.2, dist:7.4, tDist:7.4, target:new THREE.Vector3(), tTarget:new THREE.Vector3()};
 const built = {};
+const frameHooks = []; // ganchos por quadro (Atlas)
 let renderer, scene, camera, cur = null;
 
 /* ───────────────────────── UTILITÁRIOS ───────────────────────── */
@@ -488,7 +489,7 @@ function placeCam(){
 
 function getScene(key){
   if(!built[key]){
-    const B=key==='bact'?buildBact():key==='fungi'?buildFungi():buildViral();
+    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='fungi'?buildFungi():buildViral();
     B.root.visible=false; scene.add(B.root); built[key]=B;
   }
   return built[key];
@@ -564,6 +565,8 @@ function pickAt(cx,cy){
   const hits=ray.intersectObjects(cur.picks,false); let shell=null;
   for(let i=0;i<hits.length;i++){
     const h=hits[i],u=h.object.userData;
+    let vis=true; for(let o=h.object;o;o=o.parent){ if(!o.visible){vis=false;break;} }
+    if(!vis) continue; // estrutura oculta (Raycaster não checa visible)
     if(u.clipped&&state.clip&&clipPlane.distanceToPoint(h.point)<0) continue; // parte removida pelo corte
     if(u.shell){if(!shell)shell=u.tid;continue;}
     return u.tid;
@@ -618,6 +621,7 @@ function frame(now){
     cur.targets[state.sel].mats.forEach(function(m){if(m.emissive)m.emissive.copy(m.color).multiplyScalar(k);});
     state.dirty=true;
   }
+  for(let i=0;i<frameHooks.length;i++) frameHooks[i](dt,now);
   if(!state.dirty) return;
   state.dirty=false; placeCam(); renderer.render(scene,camera);
 }
@@ -645,8 +649,34 @@ function start(){
   }
   resize();
   const q=new URLSearchParams(location.search);
+  const bug=q.get('bug');
+  if(bug&&/^[a-z0-9_]+$/.test(bug)){ startAtlas(bug,q.get('s')); return; }
   setScene(q.get('t')||'bact',q.get('s'));
   requestAnimationFrame(frame);
+}
+
+/* ───────────────────────── ATLAS 3D (bactéria por espécie) ─────────────────────────
+   Código em js/atlas-bact.js, carregado só quando existe ?bug=<especie>. As cenas bact/fungi/viral não mudam. */
+function api(){
+  return {THREE:THREE,SCENES:SCENES,state:state,orbit:orbit,cv:cv,stageEl:stageEl,V:V,UP:UP,TAU:TAU,rng:rng,fib:fib,
+    newB:newB,mk:mk,add:add,deco:deco,phong:phong,shellMat:shellMat,wireMat:wireMat,proxy:proxy,instanced:instanced,labelSprite:labelSprite,
+    select:select,setScene:setScene,getBuilt:function(){return built.atlas;},frameHooks:frameHooks,redraw:function(){state.dirty=true;}};
+}
+function startAtlas(bug,sel){
+  function fail(msg){
+    const n=document.getElementById('nogl'); n.hidden=false;
+    n.querySelector('div').innerHTML='<strong>Não foi possível carregar o modelo desta bactéria.</strong>';
+    n.querySelectorAll('div')[1].textContent=msg||'Verifique a conexão e tente novamente. A ficha de texto continua disponível no card.';
+    document.querySelectorAll('.tools,.hint,.note,.chips').forEach(function(e){e.style.display='none';});
+  }
+  const sc=document.createElement('script'); sc.src='js/atlas-bact.js';
+  sc.onerror=function(){fail();};
+  sc.onload=function(){
+    window.AtlasBact.load(bug,api()).then(function(){
+      setScene('atlas',sel); window.AtlasBact.ui(api()); requestAnimationFrame(frame);
+    }).catch(function(e){console.error(e);fail();});
+  };
+  document.head.appendChild(sc);
 }
 start();
 

@@ -1,0 +1,19 @@
+{
+  "_aviso": "Referências citadas de memória pelo assistente: conferir dados bibliográficos (ano, volume, páginas) antes de publicar.",
+  "referencias": {
+    "silhavy2010": "Silhavy TJ, Kahne D, Walker S. The bacterial cell envelope. Cold Spring Harb Perspect Biol. 2010;2(5):a000414.",
+    "nikaido2003": "Nikaido H. Molecular basis of bacterial outer membrane permeability revisited. Microbiol Mol Biol Rev. 2003;67(4):593-656.",
+    "typas2012": "Typas A, Banzhaf M, Gross CA, Vollmer W. From the regulation of peptidoglycan synthesis to bacterial growth and morphology. Nat Rev Microbiol. 2012;10(2):123-136.",
+    "kohanski2010": "Kohanski MA, Dwyer DJ, Collins JJ. How antibiotics kill bacteria: from targets to networks. Nat Rev Microbiol. 2010;8(6):423-435.",
+    "blair2015": "Blair JMA, Webber MA, Baylay AJ, Ogbolu DO, Piddock LJV. Molecular mechanisms of antibiotic resistance. Nat Rev Microbiol. 2015;13(1):42-51.",
+    "munita2016": "Munita JM, Arias CA. Mechanisms of antibiotic resistance. Microbiol Spectr. 2016;4(2):VMBF-0016-2015.",
+    "bush2010": "Bush K, Jacoby GA. Updated functional classification of beta-lactamases. Antimicrob Agents Chemother. 2010;54(3):969-976.",
+    "hooper2016": "Hooper DC, Jacoby GA. Topoisomerase inhibitors: fluoroquinolone mechanisms of action and resistance. Cold Spring Harb Perspect Med. 2016;6(9):a025320.",
+    "courvalin2006": "Courvalin P. Vancomycin resistance in gram-positive cocci. Clin Infect Dis. 2006;42(Suppl 1):S25-S34.",
+    "poirel2017": "Poirel L, Jayol A, Nordmann P. Polymyxins: antibacterial activity, susceptibility testing, and resistance mechanisms encoded by plasmids or chromosomes. Clin Microbiol Rev. 2017;30(2):557-596.",
+    "ramirez2010": "Ramirez MS, Tolmasky ME. Aminoglycoside modifying enzymes. Drug Resist Updat. 2010;13(6):151-171.",
+    "vazquez2018": "Vazquez-Laslop N, Mankin AS. How macrolide antibiotics work. Trends Biochem Sci. 2018;43(9):668-684.",
+    "poehlsgaard2005": "Poehlsgaard J, Douthwaite S. The bacterial ribosome as a target for antibiotics. Nat Rev Microbiol. 2005;3(11):870-881.",
+    "li2015": "Li XZ, Plesiat P, Nikaido H. The challenge of efflux-mediated antibiotic resistance in Gram-negative bacteria. Clin Microbiol Rev. 2015;28(2):337-418."
+  }
+}

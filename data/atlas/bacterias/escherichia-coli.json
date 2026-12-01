@@ -1,0 +1,180 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "escherichia_coli",
+  "nome_cientifico": "Escherichia coli",
+  "gram": "negativa",
+  "categoria": "gram_negativa",
+  "morfologia": "Bacilo curto (aproximadamente 1 a 3 µm de comprimento e 0,5 µm de largura), facultativo anaeróbio.",
+  "arranjo": "Bacilos isolados, ocasionalmente em pares.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "LPS no folheto externo."
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Principalmente OmpF e OmpC."
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Camada fina."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "AcrAB-TolC (família RND)."
+    },
+    {
+      "id": "capsula",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Presente em algumas cepas (antígenos K)."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Matriz/biofilme conforme cepa e condição."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Muitas cepas, não todas."
+    },
+    {
+      "id": "flagelo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Flagelos peritríquios em cepas móveis."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Fímbrias tipo 1 e P, entre outras; pilus conjugativo em cepas com plasmídeo conjugativo."
+    }
+  ],
+  "fatores_virulencia": [
+    "Adesinas fimbriais (fímbria tipo 1/FimH; fímbria P/PapG em UPEC)",
+    "LPS (endotoxina)",
+    "Cápsula (ex.: K1, associada a meningite neonatal)",
+    "Hemolisina alfa (cepas uropatogênicas)",
+    "Sideróforos (ex.: enterobactina, aerobactina)",
+    "Toxinas conforme patotipo: Shiga (STEC/EHEC), enterotoxinas LT/ST (ETEC)",
+    "Sistema de secreção do tipo III (EPEC/EHEC)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "ESBL (principalmente CTX-M), AmpC plasmidial, carbapenemases (KPC, NDM, OXA-48) de forma menos frequente."
+    },
+    {
+      "id": "porinas_permeabilidade",
+      "detalhe": "Redução de OmpF/OmpC."
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "AcrAB-TolC."
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA e parC; qnr plasmidial."
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "Enzimas modificadoras de aminoglicosídeos; AAC(6')-Ib-cr."
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "16S rRNA metilases (armA, rmtB)."
+    },
+    {
+      "id": "alteracao_lps",
+      "detalhe": "mcr plasmidial (polimixinas)."
+    },
+    {
+      "id": "via_folato",
+      "detalhe": "sul e dfr."
+    },
+    {
+      "id": "plasmideos",
+      "detalhe": "Disseminação de vários dos mecanismos acima."
+    }
+  ],
+  "infeccoes_associadas": [
+    "Infecção do trato urinário (cistite e pielonefrite)",
+    "Bacteremia/sepse",
+    "Infecção intra-abdominal",
+    "Meningite neonatal",
+    "Gastroenterites (patotipos diarreiogênicos)",
+    "Infecção de sítio cirúrgico",
+    "Pneumonia hospitalar"
+  ],
+  "caracteristicas_relevantes": [
+    "Membro da microbiota intestinal",
+    "Principal agente de ITU adquirida na comunidade",
+    "Prevalência de ESBL (CTX-M) relevante no Brasil, conforme ficha do PharmaCalc"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "proporcao_comprimento_largura": 3.0,
+    "camadas_parede": "fina",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de E. coli).",
+  "refs": [
+    "silhavy2010",
+    "nikaido2003",
+    "blair2015",
+    "munita2016"
+  ]
+}

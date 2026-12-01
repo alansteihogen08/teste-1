@@ -1,0 +1,247 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente a partir de conhecimento geral de microbiologia/farmacologia. Conferir cada afirmação nas referências antes de publicar.",
+  "_legenda": {
+    "gram": "neg = Gram-negativas · pos = Gram-positivas",
+    "presenca": "sempre = presente na categoria · variavel = depende de espécie/cepa · ausente = não existe",
+    "tipo_representacao": "real_esquematica = estrutura real desenhada de forma simplificada · conceitual = recurso visual sem forma física real"
+  },
+  "estruturas": {
+    "capsula": {
+      "nome": "Cápsula",
+      "composicao": "Em geral polissacarídeos (às vezes polipeptídeos, conforme a espécie).",
+      "funcao": "Proteção contra fagocitose e complemento; aderência; evasão imune.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Não é alvo de antimicrobianos de uso corrente; importância principal é como fator de virulência.",
+      "refs": [
+        "silhavy2010"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "glicocalice": {
+      "nome": "Glicocálice / matriz de biofilme",
+      "composicao": "Matriz extracelular de polissacarídeos, proteínas e DNA (variável).",
+      "funcao": "Adesão a superfícies e formação de biofilme.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Biofilme está associado a menor penetração e menor suscetibilidade (tolerância) a antimicrobianos.",
+      "refs": [
+        "blair2015"
+      ],
+      "tipo_representacao": "conceitual"
+    },
+    "membrana_externa": {
+      "nome": "Membrana externa",
+      "composicao": "Bicamada assimétrica: folheto interno de fosfolipídeos e folheto externo de lipopolissacarídeo (LPS); contém porinas e lipoproteínas.",
+      "funcao": "Barreira seletiva de permeabilidade; proteção contra compostos hidrofóbicos e grandes.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "ausente"
+      },
+      "relevancia_antimicrobianos": "Limita a entrada de moléculas grandes (ex.: glicopeptídeos, que por isso não atuam em Gram-negativas). O lipídeo A do LPS é o ponto de interação das polimixinas.",
+      "refs": [
+        "silhavy2010",
+        "nikaido2003"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "porinas": {
+      "nome": "Porinas",
+      "composicao": "Proteínas em barril beta que formam canais na membrana externa (ex.: OmpF e OmpC em Escherichia coli).",
+      "funcao": "Difusão passiva de moléculas hidrofílicas pequenas, como nutrientes e vários antimicrobianos.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "ausente"
+      },
+      "relevancia_antimicrobianos": "Via de entrada de beta-lactâmicos e de parte das quinolonas; redução ou perda de porinas diminui a permeabilidade e contribui para resistência.",
+      "refs": [
+        "nikaido2003",
+        "blair2015"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "espaco_periplasmatico": {
+      "nome": "Espaço periplasmático",
+      "composicao": "Compartimento entre as membranas externa e interna, com peptidoglicano fino e proteínas solúveis.",
+      "funcao": "Reações de montagem do envelope, transporte e proteção; local de muitas enzimas.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "ausente"
+      },
+      "relevancia_antimicrobianos": "Em muitas Gram-negativas as beta-lactamases localizam-se aqui, antes de o fármaco alcançar as PBPs.",
+      "refs": [
+        "silhavy2010",
+        "bush2010"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Gram-positivas não têm periplasma clássico; usam um espaço entre a membrana e a parede espessa, que não é representado como periplasma."
+    },
+    "parede_peptidoglicano": {
+      "nome": "Parede celular (peptidoglicano)",
+      "composicao": "Polímero de N-acetilglicosamina e ácido N-acetilmurâmico com ligações cruzadas por peptídeos. Fina em Gram-negativas; espessa em Gram-positivas (com ácidos teicoicos).",
+      "funcao": "Rigidez e resistência à pressão osmótica; manutenção da forma celular.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvo de beta-lactâmicos (inibição da transpeptidação pelas PBPs) e de glicopeptídeos (ligação ao D-Ala-D-Ala dos precursores).",
+      "refs": [
+        "typas2012",
+        "kohanski2010"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Ausente em Mycoplasma; em micobactérias a parede tem composição própria (ácidos micólicos) e não deve ser desenhada como a das demais."
+    },
+    "pbps": {
+      "nome": "Proteínas ligadoras de penicilina (PBPs)",
+      "composicao": "Enzimas (transpeptidases/transglicosilases e carboxipeptidases) ancoradas na membrana citoplasmática, com domínio catalítico voltado para o espaço da parede.",
+      "funcao": "Síntese e remodelação do peptidoglicano.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvo dos beta-lactâmicos. A afinidade varia entre as diferentes PBPs e entre fármacos.",
+      "refs": [
+        "typas2012"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "No modelo 3D são desenhadas junto à parede por simplificação."
+    },
+    "membrana_citoplasmatica": {
+      "nome": "Membrana citoplasmática (interna)",
+      "composicao": "Bicamada fosfolipídica com proteínas.",
+      "funcao": "Transporte, geração de energia, ancoragem de enzimas de síntese da parede.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvo de lipopeptídeos (daptomicina) em Gram-positivas.",
+      "refs": [
+        "silhavy2010"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "citoplasma": {
+      "nome": "Citoplasma",
+      "composicao": "Meio aquoso com enzimas, ribossomos, nucleoide e metabólitos.",
+      "funcao": "Metabolismo e biossíntese.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Local das vias de folato, da síntese proteica e da replicação do DNA.",
+      "tipo_representacao": "conceitual"
+    },
+    "ribossomo_30s": {
+      "nome": "Subunidade ribossomal 30S",
+      "composicao": "RNA ribossomal 16S e proteínas; forma o ribossomo 70S com a subunidade 50S.",
+      "funcao": "Decodificação do mRNA.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvo de aminoglicosídeos, tetraciclinas e tigeciclina.",
+      "refs": [
+        "poehlsgaard2005"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "ribossomo_50s": {
+      "nome": "Subunidade ribossomal 50S",
+      "composicao": "RNA ribossomal 23S e 5S e proteínas.",
+      "funcao": "Formação da ligação peptídica e saída do peptídeo nascente.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvo de macrolídeos, lincosamidas e oxazolidinonas.",
+      "refs": [
+        "poehlsgaard2005",
+        "vazquez2018"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "nucleoide": {
+      "nome": "Nucleoide (DNA cromossômico)",
+      "composicao": "Cromossomo geralmente circular e único, compactado, sem membrana nuclear.",
+      "funcao": "Informação genética; replicação e transcrição.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "DNA girase e topoisomerase IV, enzimas que atuam no DNA, são alvos das quinolonas.",
+      "refs": [
+        "hooper2016"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "plasmideo": {
+      "nome": "Plasmídeos",
+      "composicao": "DNA extracromossômico, em geral circular.",
+      "funcao": "Genes acessórios; transferência horizontal (por exemplo, por conjugação).",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Podem carregar genes de resistência (beta-lactamases, metilases de rRNA, qnr, mcr, entre outros).",
+      "refs": [
+        "blair2015",
+        "munita2016"
+      ],
+      "tipo_representacao": "real_esquematica"
+    },
+    "flagelo": {
+      "nome": "Flagelo",
+      "composicao": "Filamento de flagelina ligado a motor rotatório na membrana.",
+      "funcao": "Motilidade e quimiotaxia.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Sem relevância como alvo; importante para virulência e colonização.",
+      "tipo_representacao": "real_esquematica"
+    },
+    "fimbrias_pili": {
+      "nome": "Fímbrias e pili",
+      "composicao": "Apêndices proteicos (pilinas).",
+      "funcao": "Adesão a células do hospedeiro e superfícies; pili conjugativos participam da transferência de plasmídeos.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Sem relevância como alvo; importantes para virulência (adesão) e para a disseminação de plasmídeos.",
+      "tipo_representacao": "real_esquematica"
+    },
+    "bomba_efluxo": {
+      "nome": "Bomba de efluxo",
+      "composicao": "Complexos proteicos de membrana que expulsam substratos da célula (em Gram-negativas, sistemas tripartites que atravessam as duas membranas e o periplasma).",
+      "funcao": "Expulsão de compostos tóxicos, incluindo antimicrobianos.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Superexpressão reduz a concentração intracelular de vários antimicrobianos; o repertório de bombas varia por espécie.",
+      "refs": [
+        "li2015",
+        "blair2015"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "O tipo de bomba (ex.: AcrAB-TolC, MexAB-OprM) é específico da espécie; ver arquivo da espécie."
+    },
+    "dhps_dhfr": {
+      "nome": "Enzimas da via do folato (DHPS e DHFR)",
+      "composicao": "Di-hidropteroato sintase (DHPS) e di-hidrofolato redutase (DHFR).",
+      "funcao": "Síntese de tetra-hidrofolato, necessário para purinas e timidilato.",
+      "presenca": {
+        "neg": "sempre",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvos de sulfonamidas (DHPS) e trimetoprima (DHFR).",
+      "tipo_representacao": "real_esquematica"
+    }
+  }
+}

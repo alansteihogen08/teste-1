@@ -1,0 +1,61 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão.",
+  "id": "ceftriaxona_escherichia_coli",
+  "bacteria": "escherichia_coli",
+  "farmaco": {
+    "classe": "ceftriaxona",
+    "droga": "ceftriaxona"
+  },
+  "alvo": "sintese_parede_pbp",
+  "estruturas_destaque": [
+    "membrana_externa",
+    "porinas",
+    "espaco_periplasmatico",
+    "pbps",
+    "parede_peptidoglicano"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Chegada à membrana externa",
+      "acao": "fármaco se aproxima da célula",
+      "texto": "A ceftriaxona, molécula hidrofílica, alcança a membrana externa da E. coli."
+    },
+    {
+      "n": 2,
+      "titulo": "Passagem pela porina",
+      "acao": "fármaco atravessa a porina (OmpF/OmpC)",
+      "texto": "O fármaco atravessa a membrana externa principalmente por difusão através de porinas. Menos porinas significam menor entrada."
+    },
+    {
+      "n": 3,
+      "titulo": "Travessia do periplasma",
+      "acao": "fármaco se move no espaço periplasmático",
+      "texto": "No periplasma o fármaco pode encontrar beta-lactamases. A ceftriaxona é estável frente a muitas, mas pode ser hidrolisada por ESBL e AmpC."
+    },
+    {
+      "n": 4,
+      "titulo": "Ligação às PBPs",
+      "acao": "fármaco liga-se à PBP",
+      "texto": "O anel beta-lactâmico acila o sítio ativo da PBP, que passa a ficar inativa."
+    },
+    {
+      "n": 5,
+      "titulo": "Bloqueio da transpeptidação",
+      "acao": "ligações cruzadas do peptidoglicano deixam de se formar",
+      "texto": "Sem a transpeptidação, as ligações cruzadas entre as cadeias de peptidoglicano não se completam."
+    },
+    {
+      "n": 6,
+      "titulo": "Enfraquecimento da parede e lise",
+      "acao": "parede se enfraquece e a célula incha",
+      "texto": "A parede fica estruturalmente fraca e a célula sofre lise osmótica: efeito bactericida."
+    }
+  ],
+  "refs": [
+    "typas2012",
+    "kohanski2010",
+    "nikaido2003",
+    "bush2010"
+  ]
+}

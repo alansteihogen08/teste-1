@@ -1,0 +1,370 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente a partir de conhecimento geral de microbiologia/farmacologia. Conferir cada afirmação nas referências antes de publicar.",
+  "_nota": "Cada alvo liga uma classe/fármaco às estruturas do modelo. 'json_disponivel=false' indica ficha em data/ ainda pendente. 'gram_aplicavel' restringe o uso do alvo por espécie.",
+  "alvos": {
+    "sintese_parede_pbp": {
+      "nome": "Síntese da parede celular — PBPs",
+      "estruturas": [
+        "pbps",
+        "parede_peptidoglicano"
+      ],
+      "gram_aplicavel": [
+        "neg",
+        "pos"
+      ],
+      "classes": [
+        "Beta-lactâmicos"
+      ],
+      "mecanismo": "Beta-lactâmicos mimetizam o dipeptídeo D-Ala-D-Ala e acilam o sítio ativo das PBPs, inibindo a transpeptidação (ligações cruzadas) do peptidoglicano; a parede enfraquece e a célula sofre lise.",
+      "efeito": "Bactericida (tempo-dependente).",
+      "observacoes": [
+        "A afinidade varia por PBP e por fármaco (ex.: aztreonam e ceftazidima têm afinidade preferencial pela PBP3 em Gram-negativas).",
+        "Sem atividade onde não há parede (Mycoplasma)."
+      ],
+      "farmacos": [
+        {
+          "classe": "ampicilina",
+          "droga": "ampicilina",
+          "json_disponivel": true
+        },
+        {
+          "classe": "oxacilina",
+          "droga": "oxacilina",
+          "json_disponivel": true
+        },
+        {
+          "classe": "piperacilina_tazobactam",
+          "droga": "piperacilina_tazobactam",
+          "json_disponivel": true
+        },
+        {
+          "classe": "beta_lactamicos",
+          "droga": "cefazolina",
+          "json_disponivel": false
+        },
+        {
+          "classe": "ceftriaxona",
+          "droga": "ceftriaxona",
+          "json_disponivel": true
+        },
+        {
+          "classe": "cefepima",
+          "droga": "cefepima",
+          "json_disponivel": true
+        },
+        {
+          "classe": "ceftazidima_avibactam",
+          "droga": "ceftazidima_avibactam",
+          "json_disponivel": true
+        },
+        {
+          "classe": "meropenem",
+          "droga": "meropenem",
+          "json_disponivel": true
+        },
+        {
+          "classe": "beta_lactamicos",
+          "droga": "ertapenem",
+          "json_disponivel": false
+        },
+        {
+          "classe": "beta_lactamicos",
+          "droga": "aztreonam",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "typas2012",
+        "kohanski2010"
+      ]
+    },
+    "precursores_peptidoglicano": {
+      "nome": "Precursores do peptidoglicano (D-Ala-D-Ala)",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "gram_aplicavel": [
+        "pos"
+      ],
+      "classes": [
+        "Glicopeptídeos"
+      ],
+      "mecanismo": "Glicopeptídeos ligam-se ao terminal D-Ala-D-Ala dos precursores do peptidoglicano, bloqueando estericamente a transglicosilação e a transpeptidação.",
+      "efeito": "Bactericida (AUC/MIC como índice de referência).",
+      "observacoes": [
+        "Moléculas grandes que não atravessam a membrana externa: sem atividade em Gram-negativas por esse motivo."
+      ],
+      "farmacos": [
+        {
+          "classe": "glicopeptideos",
+          "droga": "vancomicina",
+          "json_disponivel": false
+        },
+        {
+          "classe": "glicopeptideos",
+          "droga": "teicoplanina",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "kohanski2010",
+        "courvalin2006"
+      ]
+    },
+    "ribossomo_30s": {
+      "nome": "Ribossomo — subunidade 30S",
+      "estruturas": [
+        "ribossomo_30s"
+      ],
+      "gram_aplicavel": [
+        "neg",
+        "pos"
+      ],
+      "classes": [
+        "Aminoglicosídeos",
+        "Tetraciclinas",
+        "Glicilciclinas"
+      ],
+      "mecanismo": "Aminoglicosídeos ligam-se ao rRNA 16S e causam leitura errônea do mRNA e proteínas defeituosas. Tetraciclinas e tigeciclina impedem o acesso do aminoacil-tRNA ao sítio A.",
+      "efeito": "Aminoglicosídeos: bactericida concentração-dependente. Tetraciclinas e tigeciclina: em geral bacteriostáticos.",
+      "observacoes": [
+        "Aminoglicosídeos exigem transporte dependente de oxigênio: pouca atividade em anaeróbios."
+      ],
+      "farmacos": [
+        {
+          "classe": "amicacina",
+          "droga": "amicacina",
+          "json_disponivel": true
+        },
+        {
+          "classe": "gentamicina",
+          "droga": "gentamicina",
+          "json_disponivel": true
+        },
+        {
+          "classe": "tetraciclinas",
+          "droga": "doxiciclina",
+          "json_disponivel": false
+        },
+        {
+          "classe": "tetraciclinas",
+          "droga": "minociclina",
+          "json_disponivel": false
+        },
+        {
+          "classe": "tigeciclina",
+          "droga": "tigeciclina",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "poehlsgaard2005",
+        "kohanski2010"
+      ]
+    },
+    "ribossomo_50s": {
+      "nome": "Ribossomo — subunidade 50S",
+      "estruturas": [
+        "ribossomo_50s"
+      ],
+      "gram_aplicavel": [
+        "neg",
+        "pos"
+      ],
+      "classes": [
+        "Macrolídeos",
+        "Lincosamidas",
+        "Oxazolidinonas"
+      ],
+      "mecanismo": "Macrolídeos ligam-se ao rRNA 23S no túnel de saída do peptídeo nascente. Clindamicina atua próximo ao centro da peptidil-transferase. Linezolida liga-se ao sítio P e impede a formação do complexo de iniciação.",
+      "efeito": "Em geral bacteriostático (pode ser bactericida conforme espécie e concentração).",
+      "observacoes": [
+        "Gram-negativas entéricas têm atividade limitada por permeabilidade e efluxo."
+      ],
+      "farmacos": [
+        {
+          "classe": "azitromicina",
+          "droga": "azitromicina",
+          "json_disponivel": true
+        },
+        {
+          "classe": "claritromicina",
+          "droga": "claritromicina",
+          "json_disponivel": true
+        },
+        {
+          "classe": "macrolideos",
+          "droga": "eritromicina",
+          "json_disponivel": false
+        },
+        {
+          "classe": "clindamicina",
+          "droga": "clindamicina",
+          "json_disponivel": false
+        },
+        {
+          "classe": "linezolida",
+          "droga": "linezolida",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "vazquez2018",
+        "poehlsgaard2005"
+      ]
+    },
+    "dna_girase_topo4": {
+      "nome": "DNA girase e topoisomerase IV",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "gram_aplicavel": [
+        "neg",
+        "pos"
+      ],
+      "classes": [
+        "Quinolonas"
+      ],
+      "mecanismo": "Quinolonas estabilizam o complexo enzima-DNA clivado da DNA girase e da topoisomerase IV, bloqueando a replicação e causando quebras no DNA.",
+      "efeito": "Bactericida (concentração-dependente).",
+      "observacoes": [
+        "Em geral a girase é o alvo primário em Gram-negativas e a topoisomerase IV em várias Gram-positivas; depende da espécie e do fármaco."
+      ],
+      "farmacos": [
+        {
+          "classe": "ciprofloxacino",
+          "droga": "ciprofloxacino",
+          "json_disponivel": true
+        },
+        {
+          "classe": "levofloxacino",
+          "droga": "levofloxacino",
+          "json_disponivel": true
+        },
+        {
+          "classe": "quinolonas",
+          "droga": "moxifloxacino",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "hooper2016"
+      ]
+    },
+    "membrana_externa_lps": {
+      "nome": "Membrana externa (LPS) — polimixinas",
+      "estruturas": [
+        "membrana_externa"
+      ],
+      "gram_aplicavel": [
+        "neg"
+      ],
+      "classes": [
+        "Polimixinas"
+      ],
+      "mecanismo": "Polimixinas catiônicas interagem com o lipídeo A do LPS (carga negativa), deslocando cátions que estabilizam a membrana; isso desorganiza a membrana externa e compromete a membrana interna.",
+      "efeito": "Bactericida rápido.",
+      "observacoes": [
+        "Não se aplicam a Gram-positivas (sem membrana externa)."
+      ],
+      "farmacos": [
+        {
+          "classe": "polimixina_b",
+          "droga": "polimixina_b",
+          "json_disponivel": true
+        },
+        {
+          "classe": "polimixinas",
+          "droga": "colistina",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "poirel2017"
+      ]
+    },
+    "via_folato": {
+      "nome": "Síntese de folato",
+      "estruturas": [
+        "dhps_dhfr",
+        "citoplasma"
+      ],
+      "gram_aplicavel": [
+        "neg",
+        "pos"
+      ],
+      "classes": [
+        "Sulfonamidas",
+        "Trimetoprima"
+      ],
+      "mecanismo": "Sulfametoxazol inibe a DHPS (PABA em di-hidropteroato); trimetoprima inibe a DHFR (di-hidrofolato em tetra-hidrofolato). A inibição sequencial reduz a síntese de purinas e DNA.",
+      "efeito": "Combinação com efeito sinérgico.",
+      "observacoes": [],
+      "farmacos": [
+        {
+          "classe": "sulfametoxazol_trimetoprima",
+          "droga": "sulfametoxazol_trimetoprima",
+          "json_disponivel": true
+        }
+      ],
+      "refs": [
+        "kohanski2010"
+      ]
+    },
+    "membrana_citoplasmatica": {
+      "nome": "Membrana citoplasmática — lipopeptídeos",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "gram_aplicavel": [
+        "pos"
+      ],
+      "classes": [
+        "Lipopeptídeos"
+      ],
+      "mecanismo": "Daptomicina insere-se na membrana citoplasmática de forma dependente de cálcio, causando despolarização e perda de função.",
+      "efeito": "Bactericida concentração-dependente.",
+      "observacoes": [
+        "Atividade em Gram-positivas."
+      ],
+      "farmacos": [
+        {
+          "classe": "daptomicina",
+          "droga": "daptomicina",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "kohanski2010"
+      ]
+    },
+    "dano_dna_nitroimidazol": {
+      "nome": "Dano ao DNA — nitroimidazólicos",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "gram_aplicavel": [
+        "neg",
+        "pos"
+      ],
+      "classes": [
+        "Nitroimidazólicos"
+      ],
+      "mecanismo": "Metronidazol é pró-fármaco: em microrganismos anaeróbios o grupo nitro é reduzido, gerando intermediários reativos que danificam o DNA.",
+      "efeito": "Bactericida em anaeróbios.",
+      "observacoes": [
+        "Atividade restrita a anaeróbios e alguns protozoários."
+      ],
+      "farmacos": [
+        {
+          "classe": "metronidazol",
+          "droga": "metronidazol",
+          "json_disponivel": false
+        }
+      ],
+      "refs": [
+        "kohanski2010"
+      ]
+    }
+  }
+}
