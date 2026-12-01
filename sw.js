@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v15';
+const CACHE = 'pharmacalc-v16';
  
 const ASSETS = [
   './',
@@ -42,7 +42,7 @@ self.addEventListener('activate', e => {
 // Interceptação de requisições: cache-first, fallback para rede
 self.addEventListener('fetch', e => {
   e.respondWith(
-    caches.match(e.request)
+    caches.match(e.request,{ignoreSearch:true})
       .then(cached => {
         if (cached) return cached;
  

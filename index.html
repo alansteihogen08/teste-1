@@ -208,6 +208,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .mtip.show{opacity:1;}
 .mtip strong{color:#7DD3FA;display:block;font-size:11.5px;margin-bottom:.18rem;}
 .mtip em{color:rgba(255,255,255,.5);font-size:9.5px;font-style:normal;}
+.mech-frame{display:block;width:100%;height:600px;border:0;border-radius:10px;background:var(--s2);}
 .btn3d{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:.65rem;padding:9px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent;}
 .tgt{cursor:pointer;}
 .tgt .hl{opacity:0;transition:opacity .22s;}
@@ -667,122 +668,10 @@ table.brc tr:last-child td{border-bottom:none;}
   <!-- ── SUB: BACTÉRIAS ── -->
   <div id="abx-bact">
 
-    <!-- Mecanismo bacteriano interativo -->
+    <!-- Mecanismo bacteriano interativo (3D) -->
     <div class="mech-box">
       <div class="mech-title">Alvos moleculares — Antibacterianos</div>
-      <div class="mech-hint">Toque em uma região para ver o mecanismo</div>
-      <div class="mech-cont" id="mech-bact-cont">
-        <svg id="msv-bact" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg">
-          <defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-          <rect width="420" height="310" fill="#EBF5FB" rx="10"/>
-          <text x="210" y="294" font-family="Syne" font-size="8" fill="#7A9AB5" text-anchor="middle" font-weight="700" letter-spacing="1">PAREDE CELULAR (PEPTIDOGLICANO)</text>
-          <text x="70" y="108" font-family="Syne" font-size="7.5" fill="#7A9AB5" text-anchor="middle" font-weight="700">DNA/RNA</text>
-          <text x="316" y="38" font-family="Syne" font-size="7.5" fill="#7A9AB5" text-anchor="middle" font-weight="700">SÍNTESE PROTEICA</text>
-          <text x="354" y="195" font-family="Syne" font-size="7.5" fill="#7A9AB5" text-anchor="middle" font-weight="700">MEMBRANA</text>
-          <text x="88" y="242" font-family="Syne" font-size="7.5" fill="#7A9AB5" text-anchor="middle" font-weight="700">FOLATO</text>
-          <!-- outer wall -->
-          <ellipse cx="210" cy="154" rx="164" ry="123" fill="none" stroke="#8EC5A8" stroke-width="9" opacity="0.55"/>
-          <!-- cytoplasm -->
-          <ellipse cx="210" cy="154" rx="148" ry="107" fill="#FFFDE7" stroke="#5BA882" stroke-width="2.5" opacity="0.95"/>
-
-          <!-- TARGET: WALL -->
-          <g class="tgt" id="btgt-wall" onclick="showBactTip(event,'wall')">
-            <ellipse class="hl" cx="210" cy="154" rx="164" ry="123" fill="none" stroke="#0A7EA4" stroke-width="5" filter="url(#glow)"/>
-            <rect x="60" y="110" width="12" height="9" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="60" y="121" width="12" height="4" rx="2" fill="#2980B9" opacity="0.9"/>
-            <rect x="68" y="140" width="12" height="9" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="334" y="110" width="12" height="9" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="326" y="140" width="12" height="9" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="130" y="45" width="9" height="12" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="280" y="45" width="9" height="12" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="163" y="263" width="9" height="12" rx="3" fill="#3498DB" opacity="0.9"/>
-            <rect x="247" y="263" width="9" height="12" rx="3" fill="#3498DB" opacity="0.9"/>
-            <text x="210" y="76" font-family="Syne" font-size="8" fill="#0A7EA4" text-anchor="middle" font-weight="700">Beta-lactâmicos</text>
-            <text x="210" y="67" font-family="Syne" font-size="8" fill="#6D28D9" text-anchor="middle" font-weight="700">Glicopeptídeos</text>
-            <circle cx="210" cy="86" r="8" fill="#E6F4FA" stroke="#0A7EA4" stroke-width="1.5"/>
-            <text x="210" y="89.5" font-size="9" text-anchor="middle" fill="#0A7EA4">⬡</text>
-          </g>
-
-          <!-- TARGET: DNA -->
-          <g class="tgt" id="btgt-dna" onclick="showBactTip(event,'dna')">
-            <ellipse class="hl" cx="142" cy="138" rx="54" ry="44" fill="#EDE9FE" opacity="0.45" filter="url(#glow)"/>
-            <g transform="translate(106,110)">
-              <path d="M0,0 Q18,9 36,0 Q54,9 72,0" fill="none" stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M0,9 Q18,18 36,9 Q54,18 72,9" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="8" y1="1.5" x2="8" y2="10" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="20" y1="7" x2="20" y2="16" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="32" y1="1.5" x2="32" y2="10" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="44" y1="7" x2="44" y2="16" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="56" y1="1.5" x2="56" y2="10" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="68" y1="7" x2="68" y2="16" stroke="#A78BFA" stroke-width="1.5"/>
-              <path d="M0,20 Q18,29 36,20 Q54,29 72,20" fill="none" stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M0,29 Q18,38 36,29 Q54,38 72,29" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="8" y1="22" x2="8" y2="31" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="20" y1="28" x2="20" y2="37" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="32" y1="22" x2="32" y2="31" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="44" y1="28" x2="44" y2="37" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="56" y1="22" x2="56" y2="31" stroke="#A78BFA" stroke-width="1.5"/>
-              <line x1="68" y1="28" x2="68" y2="37" stroke="#A78BFA" stroke-width="1.5"/>
-            </g>
-            <ellipse cx="142" cy="166" rx="14" ry="8" fill="#7C3AED" opacity="0.85"/>
-            <text x="142" y="169" font-size="6.5" fill="white" text-anchor="middle" font-family="Syne" font-weight="700">GYR/TOPO</text>
-            <text x="110" y="110" font-family="Syne" font-size="8" fill="#7C3AED" text-anchor="middle" font-weight="700">Quinolonas</text>
-          </g>
-
-          <!-- TARGET: 50S -->
-          <g class="tgt" id="btgt-50s" onclick="showBactTip(event,'50s')">
-            <ellipse class="hl" cx="280" cy="118" rx="50" ry="38" fill="#FEF3C7" opacity="0.5" filter="url(#glow)"/>
-            <ellipse cx="280" cy="110" rx="27" ry="16" fill="#F59E0B" opacity="0.88"/>
-            <text x="280" y="113" font-size="8.5" fill="white" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">50S</text>
-            <ellipse cx="280" cy="131" rx="21" ry="12" fill="#D97706" opacity="0.88"/>
-            <text x="280" y="134" font-size="8.5" fill="white" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">30S</text>
-            <path d="M252,138 Q268,146 286,138 Q302,130 318,138" fill="none" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="3,2"/>
-            <text x="308" y="93" font-family="Syne" font-size="7.5" fill="#B45309" text-anchor="middle" font-weight="700">Macrolídeos</text>
-            <text x="308" y="103" font-family="Syne" font-size="7.5" fill="#B45309" text-anchor="middle" font-weight="700">Linezolida · Clinda</text>
-          </g>
-
-          <!-- TARGET: 30S -->
-          <g class="tgt" id="btgt-30s" onclick="showBactTip(event,'30s')">
-            <ellipse class="hl" cx="272" cy="178" rx="46" ry="32" fill="#E6F4EE" opacity="0.5" filter="url(#glow)"/>
-            <path d="M298,158 Q314,168 306,182 Q298,196 286,188" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="306" cy="172" r="5" fill="#10B981" opacity="0.8"/>
-            <text x="318" y="176" font-size="7" fill="#10B981" font-family="JetBrains Mono">aa</text>
-            <text x="252" y="206" font-family="Syne" font-size="7.5" fill="#1A6B4A" text-anchor="middle" font-weight="700">Aminoglicosídeos</text>
-            <text x="252" y="216" font-family="Syne" font-size="7.5" fill="#1A6B4A" text-anchor="middle" font-weight="700">Tetraciclinas</text>
-          </g>
-
-          <!-- TARGET: FOLATE -->
-          <g class="tgt" id="btgt-folate" onclick="showBactTip(event,'folate')">
-            <ellipse class="hl" cx="140" cy="210" rx="50" ry="32" fill="#FEF3C7" opacity="0.5" filter="url(#glow)"/>
-            <rect x="103" y="196" width="27" height="15" rx="5" fill="#0891B2" opacity="0.9"/>
-            <text x="116" y="207" font-size="7.5" fill="white" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">DHPS</text>
-            <rect x="143" y="196" width="27" height="15" rx="5" fill="#0A7EA4" opacity="0.9"/>
-            <text x="156" y="207" font-size="7.5" fill="white" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">DHFR</text>
-            <text x="91" y="207" font-size="6.5" fill="#0891B2" font-family="JetBrains Mono">PABA</text>
-            <text x="130" y="222" font-size="6.5" fill="#0891B2" font-family="JetBrains Mono">DHP→DHF→THF</text>
-            <text x="116" y="238" font-family="Syne" font-size="8" fill="#0891B2" text-anchor="middle" font-weight="700">SMX-TMP</text>
-          </g>
-
-          <!-- TARGET: MEMBRANE -->
-          <g class="tgt" id="btgt-mem" onclick="showBactTip(event,'mem')">
-            <ellipse class="hl" cx="358" cy="174" rx="32" ry="46" fill="#FAEAEA" opacity="0.5" filter="url(#glow)"/>
-            <ellipse cx="358" cy="170" rx="13" ry="38" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4,3" opacity="0.8"/>
-            <circle cx="350" cy="142" r="4" fill="#EF4444" opacity="0.7"/>
-            <circle cx="358" cy="136" r="4" fill="#EF4444" opacity="0.7"/>
-            <circle cx="366" cy="142" r="4" fill="#EF4444" opacity="0.7"/>
-            <circle cx="350" cy="200" r="4" fill="#EF4444" opacity="0.7"/>
-            <circle cx="358" cy="206" r="4" fill="#EF4444" opacity="0.7"/>
-            <circle cx="366" cy="200" r="4" fill="#EF4444" opacity="0.7"/>
-            <line x1="345" y1="158" x2="372" y2="168" stroke="#EF4444" stroke-width="1.5" opacity="0.6"/>
-            <line x1="345" y1="178" x2="372" y2="188" stroke="#EF4444" stroke-width="1.5" opacity="0.6"/>
-            <text x="358" y="226" font-family="Syne" font-size="8" fill="#C0392B" text-anchor="middle" font-weight="700">Polimixinas</text>
-          </g>
-          <rect x="8" y="288" width="126" height="17" rx="4" fill="rgba(255,255,255,0.75)"/>
-          <text x="14" y="299" font-size="8" fill="#627D98" font-family="Syne">👆 Toque para detalhes</text>
-        </svg>
-        <div class="mtip" id="mtip-bact"></div>
-      </div>
-      <a class="btn3d" href="mecanismos3d.html?t=bact"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/></svg>Explorar em 3D</a>
+      <iframe class="mech-frame" src="mecanismos3d.html?embed=1&t=bact" title="Alvos moleculares — Antibacterianos — mapa 3D interativo" loading="lazy" scrolling="no"></iframe>
     </div>
 
     <!-- Fichas antibacterianos -->
@@ -1012,125 +901,10 @@ table.brc tr:last-child td{border-bottom:none;}
   <!-- ── SUB: ANTIFÚNGICOS ── -->
   <div id="abx-fungi" style="display:none">
 
-    <!-- Mecanismo fúngico interativo -->
+    <!-- Mecanismo fúngico interativo (3D) -->
     <div class="mech-box">
       <div class="mech-title">Alvos moleculares — Antifúngicos</div>
-      <div class="mech-hint">Toque em uma região para ver o mecanismo</div>
-      <div class="mech-cont" id="mech-fungi-cont">
-        <svg id="msv-fungi" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
-          <defs><filter id="glowf"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-          <rect width="420" height="320" fill="#F3E8FF" rx="10"/>
-
-          <!-- Zone labels -->
-          <text x="210" y="309" font-family="Syne" font-size="8" fill="#7A5FA5" text-anchor="middle" font-weight="700" letter-spacing="1">PAREDE CELULAR FÚNGICA (β-1,3-GLUCANA)</text>
-          <text x="210" y="55" font-family="Syne" font-size="8" fill="#7A5FA5" text-anchor="middle" font-weight="700">MEMBRANA CELULAR (ERGOSTEROL)</text>
-          <text x="72" y="125" font-family="Syne" font-size="7.5" fill="#7A5FA5" text-anchor="middle" font-weight="700">SÍNTESE DE ERGOSTEROL</text>
-          <text x="354" y="125" font-family="Syne" font-size="7.5" fill="#7A5FA5" text-anchor="middle" font-weight="700">DNA / RNA</text>
-
-          <!-- Outer cell wall (β-1,3-glucan) -->
-          <ellipse cx="210" cy="165" rx="168" ry="130" fill="none" stroke="#9333EA" stroke-width="10" opacity="0.5"/>
-          <!-- Chitin layer -->
-          <ellipse cx="210" cy="165" rx="155" ry="117" fill="none" stroke="#7C3AED" stroke-width="4" stroke-dasharray="6,3" opacity="0.35"/>
-          <!-- Membrane (ergosterol) -->
-          <ellipse cx="210" cy="165" rx="140" ry="102" fill="#FDF4FF" stroke="#C084FC" stroke-width="3" opacity="0.9"/>
-          <!-- Cytoplasm -->
-          <ellipse cx="210" cy="165" rx="126" ry="88" fill="#FAF5FF" opacity="0.8"/>
-
-          <!-- Ergosterol molecules in membrane -->
-          <g opacity="0.7">
-            <ellipse cx="82" cy="145" rx="8" ry="5" fill="#C084FC" transform="rotate(-30,82,145)"/>
-            <ellipse cx="80" cy="162" rx="8" ry="5" fill="#C084FC" transform="rotate(-25,80,162)"/>
-            <ellipse cx="85" cy="179" rx="8" ry="5" fill="#C084FC" transform="rotate(-20,85,179)"/>
-            <ellipse cx="335" cy="145" rx="8" ry="5" fill="#C084FC" transform="rotate(30,335,145)"/>
-            <ellipse cx="337" cy="162" rx="8" ry="5" fill="#C084FC" transform="rotate(25,337,162)"/>
-            <ellipse cx="332" cy="179" rx="8" ry="5" fill="#C084FC" transform="rotate(20,332,179)"/>
-            <ellipse cx="148" cy="72" rx="8" ry="5" fill="#C084FC" transform="rotate(60,148,72)"/>
-            <ellipse cx="165" cy="67" rx="8" ry="5" fill="#C084FC" transform="rotate(70,165,67)"/>
-            <ellipse cx="255" cy="67" rx="8" ry="5" fill="#C084FC" transform="rotate(110,255,67)"/>
-            <ellipse cx="272" cy="72" rx="8" ry="5" fill="#C084FC" transform="rotate(120,272,72)"/>
-          </g>
-
-          <!-- TARGET 1: MEMBRANE / POLYENES (amphotericin B) -->
-          <g class="tgt" id="ftgt-mem" onclick="showFungiTip(event,'mem')">
-            <ellipse class="hl" cx="210" cy="165" rx="140" ry="102" fill="none" stroke="#9333EA" stroke-width="5" filter="url(#glowf)"/>
-            <!-- Pore formation visualization -->
-            <g transform="translate(90,150)">
-              <rect x="0" y="0" width="5" height="20" rx="2" fill="#9333EA" opacity="0.8"/>
-              <rect x="7" y="0" width="5" height="20" rx="2" fill="#9333EA" opacity="0.8"/>
-              <rect x="14" y="0" width="5" height="20" rx="2" fill="#9333EA" opacity="0.8"/>
-            </g>
-            <g transform="translate(316,150)">
-              <rect x="0" y="0" width="5" height="20" rx="2" fill="#9333EA" opacity="0.8"/>
-              <rect x="7" y="0" width="5" height="20" rx="2" fill="#9333EA" opacity="0.8"/>
-              <rect x="14" y="0" width="5" height="20" rx="2" fill="#9333EA" opacity="0.8"/>
-            </g>
-            <text x="210" y="90" font-family="Syne" font-size="8" fill="#7C3AED" text-anchor="middle" font-weight="700">Polienos (Anfotericina B)</text>
-            <circle cx="210" cy="100" r="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
-            <text x="210" y="103.5" font-size="9" text-anchor="middle" fill="#7C3AED">◎</text>
-          </g>
-
-          <!-- TARGET 2: ERGOSTEROL SYNTHESIS / AZOLES (CYP51) -->
-          <g class="tgt" id="ftgt-azol" onclick="showFungiTip(event,'azol')">
-            <ellipse class="hl" cx="108" cy="170" rx="60" ry="65" fill="#FEF3C7" opacity="0.45" filter="url(#glowf)"/>
-            <!-- CYP51 enzyme -->
-            <rect x="68" y="148" width="36" height="22" rx="8" fill="#F59E0B" opacity="0.9"/>
-            <text x="86" y="162" font-size="8" fill="white" text-anchor="middle" font-family="Syne" font-weight="700">CYP51</text>
-            <!-- Lanosterol → Ergosterol pathway -->
-            <text x="68" y="182" font-size="6.5" fill="#B45309" font-family="JetBrains Mono">Lanosterol</text>
-            <text x="78" y="194" font-size="6.5" fill="#B45309" font-family="JetBrains Mono">↓ bloqueio</text>
-            <text x="68" y="206" font-size="6.5" fill="#9333EA" font-family="JetBrains Mono">Ergosterol ✗</text>
-            <!-- X mark -->
-            <line x1="104" y1="158" x2="114" y2="168" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="114" y1="158" x2="104" y2="168" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="80" y="128" font-family="Syne" font-size="8" fill="#B45309" text-anchor="middle" font-weight="700">Azóis</text>
-          </g>
-
-          <!-- TARGET 3: CELL WALL / ECHINOCANDINS (FKS1 - β-glucan synthase) -->
-          <g class="tgt" id="ftgt-wall" onclick="showFungiTip(event,'wall')">
-            <ellipse class="hl" cx="210" cy="165" rx="168" ry="130" fill="none" stroke="#10B981" stroke-width="6" filter="url(#glowf)"/>
-            <!-- β-glucan synthase complex -->
-            <rect x="176" y="253" width="68" height="20" rx="6" fill="#10B981" opacity="0.9"/>
-            <text x="210" y="266" font-size="7.5" fill="white" text-anchor="middle" font-family="Syne" font-weight="700">FKS1 (β-glucana sintase)</text>
-            <!-- Glucan chains -->
-            <path d="M185,253 Q188,242 192,253" fill="none" stroke="#059669" stroke-width="2"/>
-            <path d="M200,253 Q203,240 207,253" fill="none" stroke="#059669" stroke-width="2"/>
-            <path d="M215,253 Q218,242 222,253" fill="none" stroke="#059669" stroke-width="2"/>
-            <path d="M228,253 Q231,240 235,253" fill="none" stroke="#059669" stroke-width="2"/>
-            <!-- X on glucan -->
-            <line x1="202" y1="285" x2="218" y2="297" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="218" y1="285" x2="202" y2="297" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="210" y="283" font-family="Syne" font-size="8" fill="#047857" text-anchor="middle" font-weight="700">Equinocandinas</text>
-          </g>
-
-          <!-- TARGET 4: DNA / FLUCYTOSINE (5-FC) -->
-          <g class="tgt" id="ftgt-dna" onclick="showFungiTip(event,'dna-f')">
-            <ellipse class="hl" cx="312" cy="170" rx="58" ry="62" fill="#E0F2FE" opacity="0.45" filter="url(#glowf)"/>
-            <!-- DNA helix simplified -->
-            <g transform="translate(282,135)">
-              <path d="M0,0 Q15,8 30,0" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
-              <path d="M0,8 Q15,16 30,8" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round"/>
-              <line x1="6" y1="1.5" x2="6" y2="9.5" stroke="#7DD3FA" stroke-width="1.5"/>
-              <line x1="15" y1="7" x2="15" y2="15" stroke="#7DD3FA" stroke-width="1.5"/>
-              <line x1="24" y1="1.5" x2="24" y2="9.5" stroke="#7DD3FA" stroke-width="1.5"/>
-              <path d="M0,18 Q15,26 30,18" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
-              <path d="M0,26 Q15,34 30,26" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round"/>
-              <line x1="6" y1="19.5" x2="6" y2="27.5" stroke="#7DD3FA" stroke-width="1.5"/>
-              <line x1="15" y1="25" x2="15" y2="33" stroke="#7DD3FA" stroke-width="1.5"/>
-              <line x1="24" y1="19.5" x2="24" y2="27.5" stroke="#7DD3FA" stroke-width="1.5"/>
-            </g>
-            <!-- Enzyme conversion -->
-            <rect x="290" y="192" width="42" height="14" rx="5" fill="#0891B2" opacity="0.9"/>
-            <text x="311" y="202" font-size="7" fill="white" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">5-FC → 5-FU</text>
-            <text x="312" y="225" font-size="6.5" fill="#0891B2" font-family="JetBrains Mono" text-anchor="middle">→ inibe TS + RNA</text>
-            <text x="312" y="125" font-family="Syne" font-size="8" fill="#0891B2" text-anchor="middle" font-weight="700">Flucitosina (5-FC)</text>
-          </g>
-
-          <rect x="8" y="298" width="126" height="16" rx="4" fill="rgba(255,255,255,0.75)"/>
-          <text x="14" y="309" font-size="8" fill="#7A5FA5" font-family="Syne">👆 Toque para detalhes</text>
-        </svg>
-        <div class="mtip" id="mtip-fungi"></div>
-      </div>
-      <a class="btn3d" href="mecanismos3d.html?t=fungi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/></svg>Explorar em 3D</a>
+      <iframe class="mech-frame" src="mecanismos3d.html?embed=1&t=fungi" title="Alvos moleculares — Antifúngicos — mapa 3D interativo" loading="lazy" scrolling="no"></iframe>
     </div>
 
     <!-- Heat map espectro antifúngico -->
@@ -1245,8 +1019,7 @@ table.brc tr:last-child td{border-bottom:none;}
   <div id="abx-viral" style="display:none">
     <div class="mech-box">
       <div class="mech-title">Alvos moleculares — Antivirais</div>
-      <div class="mech-hint">Entrada, transcrição reversa, integração, protease, polimerases e neuraminidase</div>
-      <a class="btn3d" href="mecanismos3d.html?t=viral"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/></svg>Explorar em 3D</a>
+      <iframe class="mech-frame" src="mecanismos3d.html?embed=1&t=viral" title="Alvos moleculares — Antivirais — mapa 3D interativo" loading="lazy" scrolling="no"></iframe>
     </div>
     <div class="slabel">Fichas por classe</div>
     <div class="abx-list">
@@ -2126,60 +1899,6 @@ function renderDrug(d){
   document.getElementById('drug-body').innerHTML = html;
 }
 
-
-// ── MECHANISM TOOLTIPS ────────────────────────
-const BACT_TIPS={
-  wall:{t:'Parede celular — Beta-lactâmicos & Glicopeptídeos',b:'Beta-lactâmicos bloqueiam as PBPs → inibem transpeptidação do peptidoglicano. Glicopeptídeos ligam-se ao D-ala-D-ala → bloqueiam transglicosilação.',s:'%T>MIC (beta-lactâmicos) · AUC/MIC (glicopeptídeos)'},
-  dna:{t:'DNA / RNA — Quinolonas',b:'Inibem DNA girase (topoisomerase II) e topoisomerase IV → bloqueio da replicação e transcrição do DNA bacteriano.',s:'AUC₂₄/MIC ≥ 125 · Cmax/MIC ≥ 10'},
-  '50s':{t:'Ribossomo 50S — Macrolídeos, Clindamicina & Linezolida',b:'Macrolídeos e clindamicina: bloqueiam o canal de saída peptídico (sítio P, RNA 23S). Linezolida liga-se ao RNA 23S → inibe o complexo de iniciação.',s:'AUC/MIC (linezolida)'},
-  '30s':{t:'Ribossomo 30S — Aminoglicosídeos & Tetraciclinas',b:'Aminoglicosídeos: ligação irreversível à 30S → leitura errônea do mRNA → proteínas defeituosas. Tetraciclinas: bloqueiam aminoacil-tRNA no sítio A.',s:'Cmax/MIC ≥ 8–10 (aminoglicosídeos)'},
-  folate:{t:'Síntese de folato — SMX-TMP',b:'SMX inibe DHPS (PABA→DHP). TMP inibe DHFR (DHF→THF). Dupla inibição sequencial → bloqueio de síntese de purinas e DNA. Sinergia bactericida.',s:'AUC/MIC · Droga de escolha para Stenotrophomonas maltophilia'},
-  mem:{t:'Membrana externa — Polimixinas',b:'Peptídeos catiônicos que se ligam ao LPS da membrana externa de Gram– → desestabilização → extravasamento do conteúdo celular → morte rápida.',s:'AUC/MIC · Reservadas para MDR/XDR Gram-negativos'}
-};
-
-const FUNGI_TIPS={
-  mem:{t:'Membrana celular — Polienos (Anfotericina B)',b:'Anfotericina B liga-se diretamente ao ergosterol da membrana fúngica → forma poros → extravasamento de K⁺, Mg²⁺ e outros íons → morte celular. Fungicida de amplo espectro.',s:'Cmax/MIC · Espectro mais amplo de todos os antifúngicos'},
-  azol:{t:'Biossíntese de ergosterol — Azóis',b:'Azóis inibem o CYP51 (lanosterol 14α-desmetilase) → bloqueio da conversão lanosterol→ergosterol → acúmulo de metilesteróis tóxicos → alteração da membrana. Fungistático.',s:'AUC/MIC · TDM recomendado para voriconazol'},
-  wall:{t:'Parede celular fúngica — Equinocandinas',b:'Equinocandinas inibem a β-1,3-glucana sintase (FKS1/FKS2) → bloqueio da síntese de β-glucana → fragilização da parede → lise osmótica. Fungicida para Candida, fungistático para Aspergillus.',s:'AUC/MIC · 1ª linha para candidemia grave em UTI'},
-  'dna-f':{t:'DNA / RNA — Flucitosina (5-FC)',b:'5-FC é convertida em 5-FU pela citosina desaminase fúngica → inibe timidilato sintase (síntese de DNA) e incorpora-se ao RNA → bloqueio da replicação. Sempre em combinação (evitar resistência).',s:'AUC/MIC · Padrão ouro com AnfoB para meningite criptocócica'}
-};
-
-let activeBactTip=null, activeFungiTip=null;
-
-function showBactTip(evt,id){
-  evt.stopPropagation();
-  const tip=document.getElementById('mtip-bact');
-  const d=BACT_TIPS[id]; if(!d)return;
-  document.querySelectorAll('#msv-bact .tgt').forEach(g=>g.classList.remove('lit'));
-  document.getElementById('btgt-'+id).classList.add('lit');
-  tip.innerHTML=`<strong>${d.t}</strong>${d.b}<br><em>${d.s}</em>`;
-  positionTip(tip, evt, document.getElementById('mech-bact-cont'));
-  tip.classList.add('show'); activeBactTip=id;
-}
-function showFungiTip(evt,id){
-  evt.stopPropagation();
-  const tip=document.getElementById('mtip-fungi');
-  const d=FUNGI_TIPS[id]; if(!d)return;
-  document.querySelectorAll('#msv-fungi .tgt').forEach(g=>g.classList.remove('lit'));
-  document.getElementById('ftgt-'+id).classList.add('lit');
-  tip.innerHTML=`<strong>${d.t}</strong>${d.b}<br><em>${d.s}</em>`;
-  positionTip(tip, evt, document.getElementById('mech-fungi-cont'));
-  tip.classList.add('show'); activeFungiTip=id;
-}
-function positionTip(tip, evt, cont){
-  const cr=cont.getBoundingClientRect();
-  const cx=evt.touches?evt.touches[0].clientX:evt.clientX;
-  const cy=evt.touches?evt.touches[0].clientY:evt.clientY;
-  let tx=cx-cr.left+12, ty=cy-cr.top-115;
-  if(tx+215>cr.width)tx=cr.width-220;
-  if(tx<0)tx=4;
-  if(ty<0)ty=cy-cr.top+18;
-  tip.style.left=tx+'px'; tip.style.top=ty+'px';
-}
-document.addEventListener('click',()=>{
-  if(activeBactTip){document.getElementById('mtip-bact').classList.remove('show');document.querySelectorAll('#msv-bact .tgt').forEach(g=>g.classList.remove('lit'));activeBactTip=null;}
-  if(activeFungiTip){document.getElementById('mtip-fungi').classList.remove('show');document.querySelectorAll('#msv-fungi .tgt').forEach(g=>g.classList.remove('lit'));activeFungiTip=null;}
-});
 
 // ── SOBRE MODAL ───────────────────────────────
 function showSobre(){
