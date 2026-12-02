@@ -1,7 +1,7 @@
 {
   "_aviso": "Conteúdo rascunhado pelo assistente a partir de conhecimento geral de microbiologia/farmacologia. Conferir cada afirmação nas referências antes de publicar.",
   "_legenda": {
-    "gram": "neg = Gram-negativas · pos = Gram-positivas",
+    "gram": "neg = Gram-negativas · pos = Gram-positivas · atipicas = atípicas (Mycoplasma, Chlamydia, Legionella) · micobacterias = micobactérias. Chaves 'atipicas'/'micobacterias' só aparecem em estruturas específicas; para esses grupos a lista de estruturas da própria espécie é a referência.",
     "presenca": "sempre = presente na categoria · variavel = depende de espécie/cepa · ausente = não existe",
     "tipo_representacao": "real_esquematica = estrutura real desenhada de forma simplificada · conceitual = recurso visual sem forma física real"
   },
@@ -242,6 +242,182 @@
       },
       "relevancia_antimicrobianos": "Alvos de sulfonamidas (DHPS) e trimetoprima (DHFR).",
       "tipo_representacao": "real_esquematica"
+    },
+    "acidos_teicoicos": {
+      "nome": "Ácidos teicoicos (de parede e lipoteicoicos)",
+      "composicao": "Polímeros aniônicos de poliol-fosfato ancorados ao peptidoglicano (parede) ou à membrana (lipoteicoicos).",
+      "funcao": "Rigidez e carga da superfície, adesão, regulação de enzimas da parede e interação com o hospedeiro.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "sempre"
+      },
+      "relevancia_antimicrobianos": "Contribuem para a carga da superfície, que influencia a interação com lipopeptídeos e peptídeos catiônicos. Não são alvo de antimicrobianos de uso corrente.",
+      "refs": [
+        "weidenmaier2008"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Variam entre espécies; em S. pyogenes o carboidrato do grupo A cumpre papel análogo ao dos ácidos teicoicos de parede."
+    },
+    "esporo": {
+      "nome": "Endósporo",
+      "composicao": "Estrutura dormente de múltiplas camadas (córtex de peptidoglicano modificado, capas proteicas) com DNA desidratado.",
+      "funcao": "Sobrevivência a calor, dessecação e desinfetantes; disseminação ambiental.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Esporos não são afetados pelos antimicrobianos que atuam em células vegetativas; sua persistência contribui para recorrência e transmissão (ex.: Clostridioides difficile).",
+      "refs": [
+        "smits2016"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Restrito a alguns gêneros (ex.: Clostridioides, Bacillus). Representar como estágio alternativo à célula vegetativa."
+    },
+    "camada_s": {
+      "nome": "Camada S (S-layer)",
+      "composicao": "Arranjo cristalino bidimensional de proteínas de superfície.",
+      "funcao": "Proteção, adesão e interação com o hospedeiro.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Sem relevância como alvo de antimicrobianos de uso corrente.",
+      "refs": [
+        "smits2016"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Em C. difficile é constituída principalmente por SlpA."
+    },
+    "proteina_m": {
+      "nome": "Proteína M",
+      "composicao": "Proteína fibrilar ancorada à parede, que se projeta para fora da célula.",
+      "funcao": "Fator de virulência: antifagocítico e de adesão.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "variavel"
+      },
+      "relevancia_antimicrobianos": "Sem relevância como alvo; importante para virulência.",
+      "refs": [
+        "walker2014"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Específica de Streptococcus pyogenes (grupo A), codificada por emm, com grande diversidade de tipos."
+    },
+    "organela_adesao": {
+      "nome": "Organela de adesão (ponta)",
+      "composicao": "Estrutura polar com adesinas (ex.: P1) e citoesqueleto interno.",
+      "funcao": "Adesão às células epiteliais respiratórias e motilidade por deslizamento.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "ausente",
+        "atipicas": "variavel"
+      },
+      "relevancia_antimicrobianos": "Sem relevância como alvo de antimicrobianos de uso corrente; importante para virulência.",
+      "refs": [
+        "waites2017"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Específica de Mycoplasma pneumoniae e alguns outros Mollicutes."
+    },
+    "corpo_elementar": {
+      "nome": "Corpo elementar (Chlamydia)",
+      "composicao": "Forma infecciosa pequena e compacta; envelope rígido com proteínas ricas em cisteína ligadas por pontes dissulfeto.",
+      "funcao": "Sobrevivência extracelular e entrada na célula hospedeira.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "ausente",
+        "atipicas": "variavel"
+      },
+      "relevancia_antimicrobianos": "Metabolicamente pouco ativo; antimicrobianos atuam sobretudo na fase replicativa intracelular.",
+      "refs": [
+        "elwell2016"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Forma alternativa do ciclo; representar junto com o corpo reticulado."
+    },
+    "corpo_reticulado": {
+      "nome": "Corpo reticulado (Chlamydia)",
+      "composicao": "Forma replicativa, maior e metabolicamente ativa, dentro da inclusão.",
+      "funcao": "Replicação e diferenciação de volta a corpos elementares.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "ausente",
+        "atipicas": "variavel"
+      },
+      "relevancia_antimicrobianos": "Fase em que os antimicrobianos de ação intracelular atuam.",
+      "refs": [
+        "elwell2016",
+        "liechti2014"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Peptidoglicano detectado como anel no septo de divisão."
+    },
+    "compartimento_intracelular": {
+      "nome": "Compartimento intracelular (vacúolo/inclusão/fagossomo modificado)",
+      "composicao": "Membrana derivada do hospedeiro modificada pelo patógeno (ex.: inclusão de Chlamydia, vacúolo de Legionella).",
+      "funcao": "Nicho de replicação e proteção contra defesas do hospedeiro.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel",
+        "atipicas": "variavel"
+      },
+      "relevancia_antimicrobianos": "O antimicrobiano precisa atravessar a célula hospedeira e o compartimento: favorece macrolídeos, quinolonas e tetraciclinas, que penetram nas células; beta-lactâmicos e aminoglicosídeos penetram pouco.",
+      "refs": [
+        "elwell2016",
+        "newton2010"
+      ],
+      "tipo_representacao": "conceitual"
+    },
+    "sistema_secrecao": {
+      "nome": "Sistema de secreção (tipos III, IV, VII)",
+      "composicao": "Complexos proteicos que atravessam o envelope e injetam efetores (ex.: T3SS de Chlamydia, Dot/Icm de Legionella, ESX-1 de M. tuberculosis).",
+      "funcao": "Entrega de proteínas efetoras na célula hospedeira.",
+      "presenca": {
+        "neg": "variavel",
+        "pos": "variavel",
+        "atipicas": "variavel"
+      },
+      "relevancia_antimicrobianos": "Sem relevância como alvo de antimicrobianos de uso corrente; essencial à virulência.",
+      "refs": [
+        "elwell2016",
+        "newton2010",
+        "gagneux2018"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "O tipo e os efetores são específicos da espécie."
+    },
+    "parede_micobacteriana": {
+      "nome": "Parede micobacteriana (peptidoglicano–arabinogalactano–ácidos micólicos)",
+      "composicao": "Peptidoglicano ligado covalentemente ao arabinogalactano, que por sua vez esterifica ácidos micólicos de cadeia longa.",
+      "funcao": "Barreira de permeabilidade e proteção; contribui para a álcool-ácido resistência e a persistência no hospedeiro.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "ausente",
+        "micobacterias": "sempre"
+      },
+      "relevancia_antimicrobianos": "Alvo de etambutol (arabinogalactano) e de isoniazida (síntese de ácidos micólicos); a baixa permeabilidade limita a entrada de muitos antimicrobianos.",
+      "refs": [
+        "brennan1995"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Específica de Mycobacterium. Etambutol, isoniazida e bedaquilina não estão catalogados nas fichas do PharmaCalc."
+    },
+    "micomembrana": {
+      "nome": "Micomembrana (membrana externa micobacteriana)",
+      "composicao": "Camada externa de ácidos micólicos associada a lipídeos livres (ex.: dimicolato de trealose, PDIM) e proteínas.",
+      "funcao": "Barreira lipídica de baixa permeabilidade; participa da virulência.",
+      "presenca": {
+        "neg": "ausente",
+        "pos": "ausente",
+        "micobacterias": "sempre"
+      },
+      "relevancia_antimicrobianos": "Baixa permeabilidade a muitos antimicrobianos hidrofílicos, contribuindo para a resistência intrínseca.",
+      "refs": [
+        "brennan1995",
+        "gagneux2018"
+      ],
+      "tipo_representacao": "real_esquematica",
+      "observacao": "Estruturalmente distinta da membrana externa com LPS das Gram-negativas."
     }
   }
 }

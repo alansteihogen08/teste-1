@@ -1,0 +1,143 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "streptococcus_pyogenes",
+  "nome_cientifico": "Streptococcus pyogenes",
+  "gram": "positiva",
+  "categoria": "gram_positiva",
+  "tags": [
+    "facultativo_anaerobio",
+    "beta_hemolitico_grupo_a"
+  ],
+  "morfologia": "Cocos com cerca de 0,5 a 1 µm, imóveis, não formadores de esporos; beta-hemolíticos do grupo A de Lancefield; catalase negativos.",
+  "arranjo": "Cadeias de comprimento variável.",
+  "estruturas": [
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Contém o carboidrato do grupo A de Lancefield."
+    },
+    {
+      "id": "acidos_teicoicos",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Ácido lipoteicoico; o carboidrato do grupo A cumpre papel análogo ao dos ácidos teicoicos de parede."
+    },
+    {
+      "id": "proteina_m",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Projeta-se da parede; muitos tipos emm."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "SMX-TMP não é considerado confiável clinicamente em S. pyogenes."
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "mef(A) em parte das cepas."
+    },
+    {
+      "id": "capsula",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Ácido hialurônico; expressão variável."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pili (antígeno T) em muitos tipos emm."
+    }
+  ],
+  "fatores_virulencia": [
+    "Proteína M (antifagocítica)",
+    "Cápsula de ácido hialurônico",
+    "Estreptolisinas O e S",
+    "Exotoxinas pirogênicas (SpeA, SpeB, SpeC; superantígenos)",
+    "Estreptoquinase e DNases",
+    "C5a peptidase",
+    "Pili e adesinas"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "erm(A) e erm(B) (MLSB); tet(M) e tet(O) para tetraciclinas.",
+      "confianca": "alta"
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "mef(A) para macrolídeos.",
+      "confianca": "media"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/parC são raras.",
+      "confianca": "media"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Aminoglicosídeos têm pouca atividade isoladamente (baixa captação em estreptococos)."
+  ],
+  "infeccoes_associadas": [
+    "Faringoamigdalite",
+    "Impetigo e erisipela/celulite",
+    "Fasceíte necrosante",
+    "Síndrome do choque tóxico estreptocócico",
+    "Escarlatina",
+    "Bacteremia e infecção puerperal",
+    "Sequelas imunomediadas (febre reumática, glomerulonefrite pós-estreptocócica)"
+  ],
+  "caracteristicas_relevantes": [
+    "Resistência clinicamente relevante à penicilina não está estabelecida: beta-lactâmicos permanecem ativos",
+    "Resistência a macrolídeos/clindamicina varia por região",
+    "Teste de PYR positivo e bacitracina sensível (identificação laboratorial)"
+  ],
+  "modelo_3d": {
+    "forma": "coco",
+    "arranjo_3d": "cadeias",
+    "camadas_parede": "espessa",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "fichas_pharmacalc_relacionadas": "Sem ficha na aba Patógenos até o momento.",
+  "refs": [
+    "walker2014",
+    "weidenmaier2008",
+    "munita2016"
+  ]
+}

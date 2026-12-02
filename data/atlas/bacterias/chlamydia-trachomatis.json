@@ -1,0 +1,154 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "chlamydia_trachomatis",
+  "nome_cientifico": "Chlamydia trachomatis",
+  "gram": "negativa",
+  "gram_nota": "Envelope do tipo Gram-negativo; parasita intracelular obrigatório, não se identifica pelo Gram.",
+  "categoria": "atipica",
+  "tags": [
+    "intracelular_obrigatorio",
+    "ciclo_bifasico"
+  ],
+  "morfologia": "Ciclo bifásico: corpo elementar (infeccioso, cerca de 0,3 µm) e corpo reticulado (replicativo, maior, cerca de 1 µm), que se multiplica em uma inclusão no citoplasma da célula hospedeira.",
+  "arranjo": "Corpos elementares extracelulares; corpos reticulados agrupados dentro da inclusão.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Contém LPS e a proteína principal da membrana externa (MOMP)."
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "MOMP funciona como porina."
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Envelope do tipo Gram-negativo."
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Peptidoglicano detectado como anel no septo das células em divisão; não forma parede rígida típica."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "PBPs presentes; beta-lactâmicos induzem formas aberrantes em cultura (persistência)."
+    },
+    {
+      "id": "corpo_elementar",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Forma infecciosa."
+    },
+    {
+      "id": "corpo_reticulado",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Forma replicativa."
+    },
+    {
+      "id": "compartimento_intracelular",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Inclusão derivada da célula hospedeira."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Genoma pequeno."
+    },
+    {
+      "id": "sistema_secrecao",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Sistema de secreção do tipo III."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Plasmídeo críptico de cerca de 7,5 kb na grande maioria das cepas clínicas; não é descrito como portador de genes de resistência."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Sulfonamidas têm atividade histórica, hoje pouco usadas."
+    }
+  ],
+  "estruturas_ausentes_relevantes": [
+    {
+      "id": "capsula",
+      "motivo": "Não descrita."
+    },
+    {
+      "id": "flagelo",
+      "motivo": "Não possui flagelos."
+    }
+  ],
+  "fatores_virulencia": [
+    "Ciclo intracelular obrigatório com inclusão",
+    "Sistema de secreção do tipo III e proteínas efetoras (ex.: Tarp, proteínas Inc)",
+    "MOMP e adesinas",
+    "Inibição da fusão fagolisossomal e da apoptose da célula hospedeira",
+    "Pgp3 (codificada pelo plasmídeo)"
+  ],
+  "mecanismos_resistencia": [],
+  "resistencia_intrinseca": [],
+  "infeccoes_associadas": [
+    "Uretrite e cervicite",
+    "Doença inflamatória pélvica",
+    "Epididimite",
+    "Proctite",
+    "Linfogranuloma venéreo (sorovares L1–L3)",
+    "Tracoma (sorovares A–C)",
+    "Conjuntivite de inclusão e pneumonia neonatal"
+  ],
+  "caracteristicas_relevantes": [
+    "Antimicrobianos precisam atingir o ambiente intracelular: tetraciclinas e macrolídeos penetram; beta-lactâmicos e aminoglicosídeos penetram pouco",
+    "Diagnóstico por testes de amplificação de ácidos nucleicos",
+    "Infecção frequentemente assintomática"
+  ],
+  "modelo_3d": {
+    "forma": "coco_pequeno_forma_alternada",
+    "arranjo_3d": "inclusao_intracelular",
+    "camadas_parede": "fina_sem_parede_rigida",
+    "notas": "Representar corpo elementar e corpo reticulado como estágios; sem parede rígida de peptidoglicano."
+  },
+  "fichas_pharmacalc_relacionadas": "Sem ficha na aba Patógenos até o momento.",
+  "refs": [
+    "elwell2016",
+    "liechti2014",
+    "poehlsgaard2005"
+  ],
+  "nota_resistencia": "Resistência clinicamente estabelecida aos antimicrobianos de primeira linha é rara; relatos de falha terapêutica (sobretudo infecção retal com azitromicina) são debatidos e sem mecanismo genético claro."
+}

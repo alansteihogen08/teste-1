@@ -1,0 +1,187 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "staphylococcus_aureus",
+  "nome_cientifico": "Staphylococcus aureus",
+  "gram": "positiva",
+  "categoria": "gram_positiva",
+  "tags": [
+    "facultativo_anaerobio",
+    "coagulase_positivo"
+  ],
+  "morfologia": "Cocos com cerca de 0,5 a 1 µm de diâmetro, imóveis, não formadores de esporos; facultativos anaeróbios.",
+  "arranjo": "Agrupados em cachos irregulares (divisão em planos sucessivos).",
+  "estruturas": [
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Espessa; ligações cruzadas com ponte de pentaglicina."
+    },
+    {
+      "id": "acidos_teicoicos",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Ácidos teicoicos de parede e lipoteicoicos."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "PBP1–4; PBP2a em cepas mecA/mecC (MRSA)."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Sistemas como NorA e Tet(K) descritos; ver mecanismos."
+    },
+    {
+      "id": "capsula",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Polissacarídeo; sorotipos 5 e 8 são os mais associados a doença; varia entre cepas."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Biofilme conforme cepa e condição."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    }
+  ],
+  "fatores_virulencia": [
+    "Proteína A (liga a porção Fc de IgG)",
+    "Adesinas de superfície (MSCRAMMs: proteínas ligadoras de fibronectina e fibrinogênio, fator de agregação)",
+    "Coagulase e estafiloquinase",
+    "Toxinas citolíticas (alfa-hemolisina, leucocidina de Panton-Valentine em parte das cepas)",
+    "Superantígenos (TSST-1, enterotoxinas)",
+    "Toxinas esfoliativas (parte das cepas)",
+    "Cápsula polissacarídica (variável)",
+    "Formação de biofilme"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "Penicilinase codificada por blaZ.",
+      "confianca": "alta"
+    },
+    {
+      "id": "pbp_alterada",
+      "detalhe": "PBP2a (mecA/mecC), em elemento SCCmec: MRSA.",
+      "confianca": "alta"
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "NorA (quinolonas hidrofílicas) e Tet(K) (tetraciclinas), entre outros.",
+      "confianca": "alta"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em grlA/grlB (topoisomerase IV) e gyrA/gyrB.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "erm (MLSB), tet(M), e mutações no 23S ou cfr para linezolida (raros).",
+      "confianca": "alta"
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "AAC(6')-APH(2'') e outras enzimas modificadoras de aminoglicosídeos.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alteracao_precursor_glicopeptideo",
+      "detalhe": "VRSA por aquisição de vanA (raro).",
+      "confianca": "alta"
+    },
+    {
+      "id": "parede_espessada_visa",
+      "detalhe": "VISA/hVISA: parede espessada associada à menor suscetibilidade à vancomicina.",
+      "confianca": "media"
+    },
+    {
+      "id": "alteracao_membrana_lipopeptideo",
+      "detalhe": "Alterações como mutações em mprF associadas à menor suscetibilidade à daptomicina.",
+      "confianca": "media"
+    },
+    {
+      "id": "via_folato",
+      "detalhe": "Genes dfr (ex.: dfrA, dfrG).",
+      "confianca": "media"
+    },
+    {
+      "id": "plasmideos",
+      "detalhe": "blaZ, ermC e outros genes podem estar em plasmídeos; o SCCmec é elemento cromossômico.",
+      "confianca": "media"
+    },
+    {
+      "id": "biofilme_tolerancia",
+      "detalhe": "Biofilme em dispositivos e tecidos reduz a suscetibilidade (tolerância).",
+      "confianca": "alta"
+    }
+  ],
+  "resistencia_intrinseca": [],
+  "infeccoes_associadas": [
+    "Pele e partes moles (furúnculo, abscesso, celulite, impetigo)",
+    "Bacteremia e endocardite",
+    "Osteomielite e artrite séptica",
+    "Pneumonia (incluindo associada à ventilação)",
+    "Infecção de sítio cirúrgico e de dispositivos",
+    "Síndrome do choque tóxico",
+    "Intoxicação alimentar por enterotoxina"
+  ],
+  "caracteristicas_relevantes": [
+    "Colonização nasal frequente",
+    "MRSA com perfis hospitalar e comunitário",
+    "Catalase e coagulase positivas"
+  ],
+  "modelo_3d": {
+    "forma": "coco",
+    "arranjo_3d": "cachos",
+    "camadas_parede": "espessa",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de S. aureus/MRSA).",
+  "refs": [
+    "lowy1998",
+    "chambers2009",
+    "weidenmaier2008",
+    "munita2016"
+  ]
+}

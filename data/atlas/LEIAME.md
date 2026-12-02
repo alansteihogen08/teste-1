@@ -1,15 +1,38 @@
-# data/atlas — dados do Atlas 3D (Etapa 1)
+# data/atlas — Atlas 3D (pacote consolidado)
 
-Extraia o zip na raiz do projeto (a estrutura já vem como `data/atlas/...`). Nenhum arquivo existente é alterado.
+Extraia o zip na raiz do projeto (estrutura `data/atlas/...`). Nenhum arquivo fora de `data/atlas/` é alterado.
 
-| Arquivo | Conteúdo |
-|---|---|
-| `estruturas.json` | Catálogo de estruturas bacterianas (composição, função, presença em Gram-neg/pos, relevância para antimicrobianos) |
-| `alvos.json` | Alvo farmacológico → estruturas do modelo → classes e fármacos (`classe:droga`, com `json_disponivel`) |
-| `resistencia.json` | Mecanismos de resistência → estrutura em destaque → espécies com descrição na literatura |
-| `bacterias/escherichia-coli.json` | Ficha da E. coli: estruturas (sempre/variável), virulência, resistência, infecções |
-| `animacoes/ceftriaxona-escherichia-coli.json` | Passos didáticos da animação ceftriaxona × E. coli |
-| `referencias.json` | Referências citadas pelos demais arquivos (conferir antes de publicar) |
+## Conteúdo
+- `estruturas.json`, `resistencia.json`, `referencias.json`, `alvos.json`: arquivos compartilhados JÁ MESCLADOS (base + Gram-positivas + atípicas + micobactérias).
+- `bacterias/` — 12 fichas de espécie:
+  - Gram-negativa: *E. coli*.
+  - Gram-positivas: *S. aureus*, *S. epidermidis*, *S. pneumoniae*, *S. pyogenes*, *E. faecalis*, *E. faecium*, *C. difficile*.
+  - Atípicas: *M. pneumoniae*, *C. trachomatis*, *L. pneumophila*.
+  - Micobactérias: *M. tuberculosis* (`categoria: "micobacteria"`).
+- `grupos/micobacterias.json` — ficha GERAL do grupo Micobactérias (complexo *M. tuberculosis*, não tuberculosas de crescimento lento e rápido, *M. leprae*), com características comuns, resistência intrínseca, mecanismos comuns e tabela de mecanismos por antimicrobiano.
+- `animacoes/ceftriaxona-escherichia-coli.json`.
+- `adicoes_gram_positivas/`, `adicoes_atipicas/`, `adicoes_micobacterias/`: os mesmos acréscimos em separado, para mesclar por id se os arquivos compartilhados do projeto já tiverem sido alterados.
 
-Convenções: ids em ASCII com `_`; `presente`: sempre / variavel / ausente; `confianca`: alta / media. Todo texto é rascunho para revisão do farmacêutico.
-Adicionar nova bactéria = novo arquivo em `bacterias/` (mesmo formato do de E. coli).
+## Se o projeto já tem versões dos arquivos compartilhados
+NÃO sobrescrever. Mesclar por id (estruturas e mecanismos novos; espécies novas em mecanismos existentes; referências). Comparar com a versão do projeto antes de substituir a ficha de E. coli. Os textos de `detalhe` de resistência das fichas de espécie são a fonte de verdade: `resistencia.json` foi sincronizado com eles.
+
+## Categorias
+`categoria`: gram_positiva · gram_negativa · atipica · micobacteria. Atípicas = Mycoplasma, Chlamydia, Legionella. Micobactérias são categoria própria (ficha de grupo + ficha de espécie quando existir).
+
+## Convenções
+- `gram`: "positiva", "negativa" ou "indeterminada" (com `gram_nota`).
+- `estruturas_ausentes_relevantes`: `{id, motivo}` para o visualizador explicar por que uma estrutura esperada não é desenhada (ex.: Mycoplasma sem parede).
+- Chaves de presença `atipicas` e `micobacterias` aparecem só em estruturas específicas; nesses grupos a lista `estruturas` da espécie é a referência.
+- `alvo_afetado: "nao_catalogado"` (mutacao_rpob, ativacao_profarmaco, alteracao_alvo_micobacteriana): mostrar o texto sem destacar alvo; os fármacos antituberculose não estão em alvos.json.
+- Ficha de grupo (`grupos/micobacterias.json`): `grupos_documentados` limita cada mecanismo aos grupos em que está descrito; `mecanismos_por_antimicrobiano` traz `ficha` (classe:droga) quando o fármaco já existe no PharmaCalc.
+- Grupos sem ficha de espécie podem usar o modelo 3D esquemático de M. tuberculosis, rotulado como genérico.
+- `nota_resistencia` (opcional) e `resistencia_intrinseca` (lista de texto) por espécie.
+
+## Pendências conhecidas
+- Gram-negativas citadas em resistencia.json (Klebsiella, Pseudomonas, Acinetobacter, Enterobacter, Neisseria) sem ficha aqui; ficam por conta de quem as gerar. Proteus mirabilis também pendente.
+- Fidaxomicina e fármacos antituberculose não estão catalogados em alvos.json.
+- Fichas de fármacos (bulas) pendentes em data/.
+- Todo texto é rascunho para revisão do farmacêutico; referências citadas de memória.
+
+## Gram-negativas adicionadas no repositório (2026-12-02)
+Klebsiella pneumoniae, Pseudomonas aeruginosa, Acinetobacter baumannii, Enterobacter cloacae, Proteus mirabilis e Neisseria meningitidis estão em `bacterias/`. Proteus mirabilis foi acrescentado a `betalactamases` e `alteracao_lps` em resistencia.json (conferir).

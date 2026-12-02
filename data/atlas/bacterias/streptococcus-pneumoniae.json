@@ -1,0 +1,146 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "streptococcus_pneumoniae",
+  "nome_cientifico": "Streptococcus pneumoniae",
+  "gram": "positiva",
+  "categoria": "gram_positiva",
+  "tags": [
+    "facultativo_anaerobio",
+    "alfa_hemolitico"
+  ],
+  "morfologia": "Cocos ovais/lanceolados com cerca de 0,5 a 1,25 µm, imóveis, não formadores de esporos; catalase negativos.",
+  "arranjo": "Diplococos (em pares), às vezes em cadeias curtas.",
+  "estruturas": [
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Contém ácido teicoico e lipoteicoico com fosforilcolina."
+    },
+    {
+      "id": "acidos_teicoicos",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Fosforilcolina em ambos os tipos."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "PBPs em mosaico em cepas com sensibilidade diminuída."
+    },
+    {
+      "id": "capsula",
+      "presente": "variavel",
+      "exibir_por_padrao": true,
+      "nota": "Principal fator de virulência; cepas invasivas são em geral encapsuladas; existem cepas não encapsuladas."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "mef(A) descrito para macrolídeos."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pilus em parte das cepas."
+    }
+  ],
+  "fatores_virulencia": [
+    "Cápsula polissacarídica (mais de 90 sorotipos)",
+    "Pneumolisina (toxina formadora de poros)",
+    "Autolisina LytA",
+    "Protease de IgA1",
+    "Proteínas de superfície (PspA, PspC)",
+    "Neuraminidases",
+    "Pilus em parte das cepas"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "pbp_alterada",
+      "detalhe": "PBPs em mosaico com afinidade reduzida (pbp2x, pbp2b, pbp1a).",
+      "confianca": "alta"
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "mef(A) para macrolídeos; sistemas descritos para quinolonas (ex.: PmrA).",
+      "confianca": "media"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "erm(B) (MLSB) e tet(M) (proteção ribossomal).",
+      "confianca": "alta"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em parC e gyrA; o alvo primário varia conforme a quinolona.",
+      "confianca": "alta"
+    },
+    {
+      "id": "via_folato",
+      "detalhe": "Alterações em folA (DHFR) e em sul (DHPS) associadas à resistência a SMX-TMP.",
+      "confianca": "media"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Aminoglicosídeos têm pouca atividade isoladamente (baixa captação em estreptococos)."
+  ],
+  "infeccoes_associadas": [
+    "Pneumonia adquirida na comunidade",
+    "Otite média e sinusite",
+    "Meningite",
+    "Bacteremia",
+    "Endocardite (menos frequente)"
+  ],
+  "caracteristicas_relevantes": [
+    "Competência natural para transformação genética, o que favorece PBPs em mosaico",
+    "Colonizador da nasofaringe",
+    "Lise por bile e sensibilidade à optoquina (identificação laboratorial)"
+  ],
+  "modelo_3d": {
+    "forma": "coco_lanceolado",
+    "arranjo_3d": "diplococo",
+    "camadas_parede": "espessa",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de S. pneumoniae).",
+  "refs": [
+    "kadioglu2008",
+    "weidenmaier2008",
+    "munita2016",
+    "hooper2016"
+  ]
+}

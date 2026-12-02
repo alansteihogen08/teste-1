@@ -1,0 +1,148 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "staphylococcus_epidermidis",
+  "nome_cientifico": "Staphylococcus epidermidis",
+  "gram": "positiva",
+  "categoria": "gram_positiva",
+  "tags": [
+    "facultativo_anaerobio",
+    "coagulase_negativo"
+  ],
+  "morfologia": "Cocos com cerca de 0,5 a 1,5 µm, imóveis, não formadores de esporos.",
+  "arranjo": "Agrupados em cachos.",
+  "estruturas": [
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Espessa."
+    },
+    {
+      "id": "acidos_teicoicos",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "PBP2a em cepas mecA."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Sistemas de efluxo descritos em estafilococos; detalhes variam."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Matriz de biofilme (incluindo adesina polissacarídica intercelular, PIA); frequente em isolados de dispositivos."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    }
+  ],
+  "fatores_virulencia": [
+    "Formação de biofilme em superfícies de dispositivos (operon ica/PIA, adesinas como Aap)",
+    "Adesinas de superfície",
+    "Modulinas solúveis em fenol (PSMs)",
+    "Poucas toxinas clássicas (patogenicidade principalmente por biofilme)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "Produção de penicilinase (blaZ), frequente.",
+      "confianca": "media"
+    },
+    {
+      "id": "pbp_alterada",
+      "detalhe": "PBP2a (mecA); proporção elevada de isolados clínicos meticilina-resistentes.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "erm (MLSB); cfr/mutações no 23S para linezolida descritos em surtos.",
+      "confianca": "media"
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "AAC(6')-APH(2'') descrita.",
+      "confianca": "media"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA e grlA (parC).",
+      "confianca": "media"
+    },
+    {
+      "id": "plasmideos",
+      "detalhe": "Genes como blaZ e erm podem estar em plasmídeos.",
+      "confianca": "media"
+    },
+    {
+      "id": "biofilme_tolerancia",
+      "detalhe": "Biofilme em cateteres e próteses é a principal causa de tolerância.",
+      "confianca": "alta"
+    }
+  ],
+  "resistencia_intrinseca": [],
+  "infeccoes_associadas": [
+    "Bacteremia associada a cateter",
+    "Infecção de prótese articular e de válvula cardíaca (endocardite de prótese)",
+    "Infecção de derivação do líquor",
+    "Infecção de outros dispositivos implantados"
+  ],
+  "caracteristicas_relevantes": [
+    "Comensal da pele e mucosas",
+    "Frequente contaminante de hemoculturas: interpretar com o contexto clínico",
+    "Coagulase negativa"
+  ],
+  "modelo_3d": {
+    "forma": "coco",
+    "arranjo_3d": "cachos",
+    "camadas_parede": "espessa",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "fichas_pharmacalc_relacionadas": "Sem ficha na aba Patógenos até o momento.",
+  "refs": [
+    "otto2009",
+    "donlan2002",
+    "weidenmaier2008",
+    "munita2016"
+  ]
+}

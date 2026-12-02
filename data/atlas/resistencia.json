@@ -15,7 +15,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "ESBL (principalmente CTX-M), AmpC plasmidial e, mais raramente, carbapenemases (KPC, NDM, OXA-48).",
+          "detalhe": "ESBL (principalmente CTX-M), AmpC plasmidial, carbapenemases (KPC, NDM, OXA-48) de forma menos frequente.",
           "confianca": "alta"
         },
         {
@@ -45,7 +45,17 @@
         },
         {
           "especie": "mycobacterium_tuberculosis",
-          "detalhe": "Beta-lactamase cromossômica (BlaC).",
+          "detalhe": "Beta-lactamase cromossômica BlaC.",
+          "confianca": "media"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "Produção de penicilinase (blaZ), frequente.",
+          "confianca": "media"
+        },
+        {
+          "especie": "legionella_pneumophila",
+          "detalhe": "Beta-lactamases cromossômicas descritas.",
           "confianca": "media"
         },
         {
@@ -71,7 +81,7 @@
       "especies": [
         {
           "especie": "staphylococcus_aureus",
-          "detalhe": "PBP2a (mecA/mecC): MRSA, resistência à maioria dos beta-lactâmicos (exceto cefalosporinas anti-MRSA).",
+          "detalhe": "PBP2a (mecA/mecC), em elemento SCCmec: MRSA.",
           "confianca": "alta"
         },
         {
@@ -81,13 +91,18 @@
         },
         {
           "especie": "enterococcus_faecium",
-          "detalhe": "PBP5 com baixa afinidade/superexpressão: resistência a ampicilina.",
+          "detalhe": "PBP5 com baixa afinidade/superexpressão: resistência à ampicilina.",
           "confianca": "alta"
         },
         {
           "especie": "neisseria_meningitidis",
           "detalhe": "Alteração de PBP2 (penA) com sensibilidade diminuída à penicilina.",
           "confianca": "media"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "PBP2a (mecA); proporção elevada de isolados clínicos meticilina-resistentes.",
+          "confianca": "alta"
         }
       ],
       "refs": [
@@ -107,7 +122,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "Redução/perda de OmpF e OmpC.",
+          "detalhe": "Redução de OmpF/OmpC.",
           "confianca": "alta"
         },
         {
@@ -142,7 +157,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "AcrAB-TolC (família RND), amplo espectro de substratos.",
+          "detalhe": "AcrAB-TolC.",
           "confianca": "alta"
         },
         {
@@ -162,17 +177,27 @@
         },
         {
           "especie": "staphylococcus_aureus",
-          "detalhe": "NorA (quinolonas), entre outras.",
+          "detalhe": "NorA (quinolonas hidrofílicas) e Tet(K) (tetraciclinas), entre outros.",
           "confianca": "alta"
         },
         {
           "especie": "streptococcus_pneumoniae",
-          "detalhe": "Efluxo de macrolídeos mediado por mef(A).",
+          "detalhe": "mef(A) para macrolídeos; sistemas descritos para quinolonas (ex.: PmrA).",
           "confianca": "media"
         },
         {
           "especie": "streptococcus_pyogenes",
-          "detalhe": "Efluxo de macrolídeos mediado por mef(A).",
+          "detalhe": "mef(A) para macrolídeos.",
+          "confianca": "media"
+        },
+        {
+          "especie": "legionella_pneumophila",
+          "detalhe": "LpeAB associada a menor suscetibilidade a macrolídeos.",
+          "confianca": "media"
+        },
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "Bombas de efluxo contribuem para menor suscetibilidade; mutações em Rv0678 aumentam a expressão de MmpS5-MmpL5, com resistência cruzada entre bedaquilina e clofazimina.",
           "confianca": "media"
         }
       ],
@@ -193,32 +218,32 @@
       "especies": [
         {
           "especie": "staphylococcus_aureus",
-          "detalhe": "erm (resistência MLSB); Tet(M) em cepas; cfr/mutações no 23S para linezolida (raros).",
+          "detalhe": "erm (MLSB), tet(M), e mutações no 23S ou cfr para linezolida (raros).",
           "confianca": "alta"
         },
         {
           "especie": "streptococcus_pyogenes",
-          "detalhe": "erm(A/B) (resistência MLSB).",
+          "detalhe": "erm(A) e erm(B) (MLSB); tet(M) e tet(O) para tetraciclinas.",
           "confianca": "alta"
         },
         {
           "especie": "streptococcus_pneumoniae",
-          "detalhe": "erm(B) e tet(M).",
+          "detalhe": "erm(B) (MLSB) e tet(M) (proteção ribossomal).",
           "confianca": "alta"
         },
         {
           "especie": "enterococcus_faecium",
-          "detalhe": "erm(B); mutações no 23S e cfr (linezolida), raras.",
+          "detalhe": "erm(B); mutações no 23S, cfr, optrA e poxtA para linezolida (raros).",
           "confianca": "media"
         },
         {
           "especie": "mycoplasma_pneumoniae",
-          "detalhe": "Mutações no 23S (ex.: A2063G) associadas à resistência a macrolídeos.",
+          "detalhe": "Mutações no rRNA 23S (ex.: A2063G, A2064G) associadas à resistência a macrolídeos.",
           "confianca": "alta"
         },
         {
           "especie": "escherichia_coli",
-          "detalhe": "16S rRNA metilases (armA, rmtB) em Enterobacterales, resistência de alto nível a aminoglicosídeos.",
+          "detalhe": "16S rRNA metilases (armA, rmtB).",
           "confianca": "alta"
         },
         {
@@ -230,6 +255,26 @@
           "especie": "acinetobacter_baumannii",
           "detalhe": "armA descrita.",
           "confianca": "media"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "erm (MLSB); cfr/mutações no 23S para linezolida descritos em surtos.",
+          "confianca": "media"
+        },
+        {
+          "especie": "enterococcus_faecalis",
+          "detalhe": "erm(B), tet(M); optrA/poxtA e mutações no 23S para linezolida (raros).",
+          "confianca": "media"
+        },
+        {
+          "especie": "clostridioides_difficile",
+          "detalhe": "erm(B) (clindamicina) e tet(M) (tetraciclinas), em geral em elementos móveis.",
+          "confianca": "media"
+        },
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "rrs (aminoglicosídeos e capreomicina), rpsL (estreptomicina), rrl e rplC (linezolida).",
+          "confianca": "alta"
         }
       ],
       "refs": [
@@ -249,7 +294,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "AAC, ANT e APH; AAC(6')-Ib e variante -cr (também inativa ciprofloxacino).",
+          "detalhe": "Enzimas modificadoras de aminoglicosídeos; AAC(6')-Ib-cr.",
           "confianca": "alta"
         },
         {
@@ -269,13 +314,28 @@
         },
         {
           "especie": "staphylococcus_aureus",
-          "detalhe": "AAC(6')-APH(2''), entre outras.",
+          "detalhe": "AAC(6')-APH(2'') e outras enzimas modificadoras de aminoglicosídeos.",
           "confianca": "alta"
         },
         {
           "especie": "enterococcus_faecalis",
-          "detalhe": "AAC(6')-APH(2''): resistência de alto nível à gentamicina.",
+          "detalhe": "AAC(6')-APH(2''): alto nível de resistência à gentamicina, com perda de sinergia com beta-lactâmicos.",
           "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "AAC(6')-APH(2'') descrita.",
+          "confianca": "media"
+        },
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "AAC(6')-APH(2'') (alto nível de gentamicina) e AAC(6')-Ii (cromossômica).",
+          "confianca": "media"
+        },
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "Acetiltransferase Eis (mutações no promotor): resistência de baixo nível a canamicina.",
+          "confianca": "media"
         }
       ],
       "refs": [
@@ -294,7 +354,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "Mutações em gyrA (ex.: S83L, D87N) e parC; qnr plasmidial.",
+          "detalhe": "Mutações em gyrA e parC; qnr plasmidial.",
           "confianca": "alta"
         },
         {
@@ -309,12 +369,52 @@
         },
         {
           "especie": "staphylococcus_aureus",
-          "detalhe": "Mutações em grlA (topoisomerase IV) e gyrA.",
+          "detalhe": "Mutações em grlA/grlB (topoisomerase IV) e gyrA/gyrB.",
           "confianca": "alta"
         },
         {
           "especie": "streptococcus_pneumoniae",
-          "detalhe": "Mutações em parC e gyrA.",
+          "detalhe": "Mutações em parC e gyrA; o alvo primário varia conforme a quinolona.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "Mutações em gyrA e grlA (parC).",
+          "confianca": "media"
+        },
+        {
+          "especie": "streptococcus_pyogenes",
+          "detalhe": "Mutações em gyrA/parC são raras.",
+          "confianca": "media"
+        },
+        {
+          "especie": "enterococcus_faecalis",
+          "detalhe": "Mutações em gyrA e parC.",
+          "confianca": "media"
+        },
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "Mutações em gyrA e parC.",
+          "confianca": "media"
+        },
+        {
+          "especie": "clostridioides_difficile",
+          "detalhe": "Mutações em gyrA/gyrB associadas à resistência a fluoroquinolonas.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "mycoplasma_pneumoniae",
+          "detalhe": "Mutações em gyrA/parC, raras, associadas à menor suscetibilidade a quinolonas.",
+          "confianca": "media"
+        },
+        {
+          "especie": "legionella_pneumophila",
+          "detalhe": "Mutações em gyrA descritas, raras.",
+          "confianca": "media"
+        },
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "Mutações em gyrA/gyrB associadas à resistência a fluoroquinolonas.",
           "confianca": "alta"
         }
       ],
@@ -334,7 +434,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "Plasmídeos com ESBL, AmpC (ex.: CMY), carbapenemases, qnr, mcr, sul/dfr.",
+          "detalhe": "Disseminação de vários dos mecanismos acima.",
           "confianca": "alta"
         },
         {
@@ -344,12 +444,22 @@
         },
         {
           "especie": "enterococcus_faecium",
-          "detalhe": "vanA frequentemente em elemento transponível (Tn1546), em plasmídeo.",
+          "detalhe": "vanA em Tn1546, transferível por conjugação.",
           "confianca": "alta"
         },
         {
           "especie": "staphylococcus_aureus",
-          "detalhe": "Plasmídeos com blaZ, ermC e outros.",
+          "detalhe": "blaZ, ermC e outros genes podem estar em plasmídeos; o SCCmec é elemento cromossômico.",
+          "confianca": "media"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "Genes como blaZ e erm podem estar em plasmídeos.",
+          "confianca": "media"
+        },
+        {
+          "especie": "enterococcus_faecalis",
+          "detalhe": "Plasmídeos conjugativos disseminam genes como vanA/vanB e de resistência a aminoglicosídeos.",
           "confianca": "media"
         }
       ],
@@ -369,7 +479,7 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "mcr (plasmidial).",
+          "detalhe": "mcr plasmidial (polimixinas).",
           "confianca": "alta"
         },
         {
@@ -413,7 +523,7 @@
         },
         {
           "especie": "enterococcus_faecalis",
-          "detalhe": "vanA e vanB (menos frequentes).",
+          "detalhe": "vanA e vanB; menos frequentes que em E. faecium.",
           "confianca": "alta"
         },
         {
@@ -437,18 +547,160 @@
       "especies": [
         {
           "especie": "escherichia_coli",
-          "detalhe": "sul1/sul2/sul3 e dfr; frequentes em plasmídeos e integrons.",
+          "detalhe": "sul e dfr.",
           "confianca": "alta"
         },
         {
           "especie": "staphylococcus_aureus",
           "detalhe": "Genes dfr (ex.: dfrA, dfrG).",
           "confianca": "media"
+        },
+        {
+          "especie": "streptococcus_pneumoniae",
+          "detalhe": "Alterações em folA (DHFR) e em sul (DHPS) associadas à resistência a SMX-TMP.",
+          "confianca": "media"
         }
       ],
       "refs": [
         "blair2015",
         "munita2016"
+      ]
+    },
+    "parede_espessada_visa": {
+      "nome": "Parede espessada (VISA/hVISA)",
+      "estrutura_destaque": [
+        "parede_peptidoglicano"
+      ],
+      "alvo_afetado": "precursores_peptidoglicano",
+      "como_interfere": "Em cepas com menor suscetibilidade à vancomicina a parede é mais espessa; acredita-se que o excesso de resíduos D-Ala-D-Ala livres retenha o glicopeptídeo antes de atingir os precursores no local de síntese.",
+      "observacoes": "Não envolve os genes van; é distinto da resistência de alto nível (vanA).",
+      "refs": [
+        "hiramatsu1997",
+        "chambers2009"
+      ],
+      "especies": [
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "VISA/hVISA: parede espessada associada à menor suscetibilidade à vancomicina.",
+          "confianca": "media"
+        }
+      ]
+    },
+    "alteracao_membrana_lipopeptideo": {
+      "nome": "Alteração da membrana/superfície (daptomicina)",
+      "estrutura_destaque": [
+        "membrana_citoplasmatica",
+        "acidos_teicoicos"
+      ],
+      "alvo_afetado": "membrana_citoplasmatica",
+      "como_interfere": "Alterações que aumentam a carga positiva da superfície ou modificam a membrana reduzem a ligação da daptomicina (ex.: mprF e dltABCD em S. aureus; sistemas reguladores do envelope e cardiolipina sintase em enterococos).",
+      "observacoes": "Mecanismos multifatoriais, ainda em estudo; a descrição varia por espécie.",
+      "refs": [
+        "bender2018",
+        "chambers2009"
+      ],
+      "especies": [
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "Alterações como mutações em mprF associadas à menor suscetibilidade à daptomicina.",
+          "confianca": "media"
+        },
+        {
+          "especie": "enterococcus_faecium",
+          "detalhe": "Alterações em sistemas reguladores do envelope (ex.: liaFSR) e cls, associadas à menor suscetibilidade à daptomicina.",
+          "confianca": "media"
+        }
+      ]
+    },
+    "biofilme_tolerancia": {
+      "nome": "Biofilme (tolerância fenotípica)",
+      "estrutura_destaque": [
+        "glicocalice"
+      ],
+      "alvo_afetado": "varia",
+      "como_interfere": "A matriz extracelular e o metabolismo reduzido das células do biofilme diminuem a penetração e a eficácia de antimicrobianos, sem mutação de resistência.",
+      "observacoes": "Tolerância não é o mesmo que resistência genética: a CIM de células planctônicas pode permanecer baixa.",
+      "refs": [
+        "donlan2002",
+        "otto2009"
+      ],
+      "especies": [
+        {
+          "especie": "staphylococcus_aureus",
+          "detalhe": "Biofilme em dispositivos e tecidos reduz a suscetibilidade (tolerância).",
+          "confianca": "alta"
+        },
+        {
+          "especie": "staphylococcus_epidermidis",
+          "detalhe": "Biofilme em cateteres e próteses é a principal causa de tolerância.",
+          "confianca": "alta"
+        },
+        {
+          "especie": "enterococcus_faecalis",
+          "detalhe": "Biofilme associado a endocardite e a dispositivos.",
+          "confianca": "media"
+        }
+      ]
+    },
+    "mutacao_rpob": {
+      "nome": "Mutação na RNA polimerase (rpoB)",
+      "estrutura_destaque": [
+        "citoplasma"
+      ],
+      "alvo_afetado": "nao_catalogado",
+      "como_interfere": "Mutações em rpoB, na região determinante de resistência à rifampicina, reduzem a ligação do fármaco à subunidade beta da RNA polimerase.",
+      "observacoes": "Mutação isolada confere resistência de alto nível. Também descrita em M. kansasii e M. leprae. Rifampicina e seu alvo ainda não estão catalogados em alvos.json.",
+      "refs": [
+        "gygli2017",
+        "zhang2015"
+      ],
+      "especies": [
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "Mutações em rpoB: resistência à rifampicina.",
+          "confianca": "alta"
+        }
+      ]
+    },
+    "ativacao_profarmaco": {
+      "nome": "Perda da ativação de pró-fármacos",
+      "estrutura_destaque": [
+        "citoplasma"
+      ],
+      "alvo_afetado": "nao_catalogado",
+      "como_interfere": "Vários antimicrobianos são pró-fármacos que precisam ser ativados por enzimas da micobactéria: isoniazida (catalase-peroxidase KatG), pirazinamida (pirazinamidase PncA), etionamida (EthA) e pretomanid/delamanida (via cofator F420, enzima Ddn). Mutações nesses genes impedem a ativação.",
+      "observacoes": "Característico de micobactérias do complexo M. tuberculosis. Os fármacos citados não estão catalogados nas fichas do PharmaCalc.",
+      "refs": [
+        "gygli2017",
+        "zhang2015"
+      ],
+      "especies": [
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "Mutações em katG (isoniazida), pncA (pirazinamida), ethA (etionamida) e genes da via F420 (pretomanid/delamanida).",
+          "confianca": "alta"
+        }
+      ]
+    },
+    "alteracao_alvo_micobacteriana": {
+      "nome": "Alteração de alvos específicos de micobactérias",
+      "estrutura_destaque": [
+        "parede_micobacteriana",
+        "membrana_citoplasmatica"
+      ],
+      "alvo_afetado": "nao_catalogado",
+      "como_interfere": "Mutações nos genes dos alvos reduzem a ligação ou alteram a expressão: embCAB (arabinosiltransferases; etambutol), inhA e seu promotor (enoil-ACP redutase; isoniazida e etionamida) e atpE (subunidade c da ATP sintase; bedaquilina).",
+      "observacoes": "Etambutol, isoniazida e bedaquilina não estão catalogados nas fichas do PharmaCalc.",
+      "refs": [
+        "gygli2017",
+        "andries2014"
+      ],
+      "especies": [
+        {
+          "especie": "mycobacterium_tuberculosis",
+          "detalhe": "embB/embCAB (etambutol), inhA e promotor (isoniazida/etionamida), atpE (bedaquilina).",
+          "confianca": "alta"
+        }
       ]
     }
   }

@@ -1,0 +1,136 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "clostridioides_difficile",
+  "nome_cientifico": "Clostridioides difficile",
+  "gram": "positiva",
+  "categoria": "gram_positiva",
+  "tags": [
+    "anaerobio_estrito",
+    "formador_de_esporos",
+    "toxigenico"
+  ],
+  "morfologia": "Bacilo longo, formador de esporos (esporo subterminal), anaeróbio estrito; pode corar como Gram-variável em culturas mais antigas.",
+  "arranjo": "Bacilos isolados ou em cadeias curtas.",
+  "estruturas": [
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Espessa."
+    },
+    {
+      "id": "acidos_teicoicos",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Ácido lipoteicoico e polissacarídeos de parede análogos aos ácidos teicoicos."
+    },
+    {
+      "id": "camada_s",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Camada S (principalmente SlpA)."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "esporo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Forma-se sob estresse; exibir como estágio alternativo à célula vegetativa."
+    },
+    {
+      "id": "flagelo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Flagelos peritríquios em cepas móveis."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pili tipo IV descritos."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Plasmídeos em parte das cepas; elementos móveis (transposons) são mais relevantes para resistência."
+    }
+  ],
+  "fatores_virulencia": [
+    "Toxina A (TcdA) e toxina B (TcdB)",
+    "Toxina binária (CDT) em parte das cepas, incluindo o ribotipo 027",
+    "Esporos (transmissão e recorrência)",
+    "Camada S e adesinas",
+    "Flagelos e pili em parte das cepas"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/gyrB associadas à resistência a fluoroquinolonas.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "erm(B) (clindamicina) e tet(M) (tetraciclinas), em geral em elementos móveis.",
+      "confianca": "media"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Aminoglicosídeos sem atividade (anaeróbio)",
+    "Baixa suscetibilidade a cefalosporinas"
+  ],
+  "infeccoes_associadas": [
+    "Colite associada a antibióticos (infecção por C. difficile)",
+    "Colite pseudomembranosa e megacólon tóxico (formas graves)",
+    "Recorrência após tratamento"
+  ],
+  "caracteristicas_relevantes": [
+    "Principal fator de risco: exposição prévia a antimicrobianos e hospitalização",
+    "Suscetibilidade reduzida a metronidazol e a vancomicina descrita, com mecanismos pouco estabelecidos",
+    "Tratamento de primeira linha atual (diretriz IDSA/SHEA 2021) inclui fidaxomicina ou vancomicina oral; fidaxomicina atua na RNA polimerase, alvo ainda não catalogado no atlas",
+    "Vancomicina oral atua localmente no lúmen intestinal, pois não é absorvida"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "proporcao_comprimento_largura": 5.0,
+    "arranjo_3d": "isolado",
+    "camadas_parede": "espessa",
+    "notas": "Esporo subterminal opcional."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de C. difficile).",
+  "refs": [
+    "smits2016",
+    "johnson2021",
+    "weidenmaier2008"
+  ]
+}

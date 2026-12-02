@@ -115,39 +115,48 @@
   "mecanismos_resistencia": [
     {
       "id": "betalactamases",
-      "detalhe": "ESBL (principalmente CTX-M), AmpC plasmidial, carbapenemases (KPC, NDM, OXA-48) de forma menos frequente."
+      "detalhe": "ESBL (principalmente CTX-M), AmpC plasmidial, carbapenemases (KPC, NDM, OXA-48) de forma menos frequente.",
+      "confianca": "alta"
     },
     {
       "id": "porinas_permeabilidade",
-      "detalhe": "Redução de OmpF/OmpC."
+      "detalhe": "Redução de OmpF/OmpC.",
+      "confianca": "alta"
     },
     {
       "id": "efluxo",
-      "detalhe": "AcrAB-TolC."
+      "detalhe": "AcrAB-TolC.",
+      "confianca": "alta"
     },
     {
       "id": "topoisomerases",
-      "detalhe": "Mutações em gyrA e parC; qnr plasmidial."
+      "detalhe": "Mutações em gyrA e parC; qnr plasmidial.",
+      "confianca": "alta"
     },
     {
       "id": "modificacao_enzimatica",
-      "detalhe": "Enzimas modificadoras de aminoglicosídeos; AAC(6')-Ib-cr."
+      "detalhe": "Enzimas modificadoras de aminoglicosídeos; AAC(6')-Ib-cr.",
+      "confianca": "alta"
     },
     {
       "id": "alvo_ribossomal",
-      "detalhe": "16S rRNA metilases (armA, rmtB)."
+      "detalhe": "16S rRNA metilases (armA, rmtB).",
+      "confianca": "alta"
     },
     {
       "id": "alteracao_lps",
-      "detalhe": "mcr plasmidial (polimixinas)."
+      "detalhe": "mcr plasmidial (polimixinas).",
+      "confianca": "alta"
     },
     {
       "id": "via_folato",
-      "detalhe": "sul e dfr."
+      "detalhe": "sul e dfr.",
+      "confianca": "alta"
     },
     {
       "id": "plasmideos",
-      "detalhe": "Disseminação de vários dos mecanismos acima."
+      "detalhe": "Disseminação de vários dos mecanismos acima.",
+      "confianca": "alta"
     }
   ],
   "infeccoes_associadas": [

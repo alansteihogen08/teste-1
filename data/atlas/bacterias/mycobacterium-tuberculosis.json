@@ -1,0 +1,199 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "mycobacterium_tuberculosis",
+  "nome_cientifico": "Mycobacterium tuberculosis",
+  "gram": "indeterminada",
+  "gram_nota": "Bacilo álcool-ácido resistente (Ziehl-Neelsen); o Gram não é útil. Envelope do tipo micobacteriano.",
+  "categoria": "micobacteria",
+  "tags": [
+    "aerobio_estrito",
+    "crescimento_lento",
+    "alcool_acido_resistente",
+    "intracelular_facultativo"
+  ],
+  "morfologia": "Bacilo delgado, ligeiramente curvo (cerca de 2 a 4 µm de comprimento e 0,3 a 0,6 µm de largura), imóvel, não formador de esporos; aeróbio estrito de crescimento lento.",
+  "arranjo": "Bacilos isolados ou em cordões (fator corda).",
+  "estruturas": [
+    {
+      "id": "parede_micobacteriana",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Peptidoglicano–arabinogalactano–ácidos micólicos."
+    },
+    {
+      "id": "micomembrana",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Membrana externa de ácidos micólicos."
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Camada ligada ao arabinogalactano (parte da parede micobacteriana)."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "A maioria das ligações cruzadas é 3→3, feita por L,D-transpeptidases (Ldt), também alvo de carbapenêmicos."
+    },
+    {
+      "id": "capsula",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Camada externa semelhante a cápsula (α-glucana e arabinomanana)."
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Canais proteicos descritos (ex.: OmpATb); a permeabilidade da micomembrana é muito baixa."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "sistema_secrecao",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "ESX-1 (tipo VII); secreta ESAT-6 e CFP-10."
+    },
+    {
+      "id": "compartimento_intracelular",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Fagossomo modificado em macrófagos."
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Diversos sistemas descritos."
+    }
+  ],
+  "estruturas_ausentes_relevantes": [
+    {
+      "id": "flagelo",
+      "motivo": "Imóvel."
+    },
+    {
+      "id": "plasmideo",
+      "motivo": "Plasmídeos não são típicos; a resistência é cromossômica."
+    },
+    {
+      "id": "membrana_externa",
+      "motivo": "Tem micomembrana, estruturalmente distinta da membrana externa com LPS."
+    }
+  ],
+  "fatores_virulencia": [
+    "Parede rica em lipídeos (ácidos micólicos, dimicolato de trealose, PDIM, lipoarabinomanano)",
+    "Sistema de secreção ESX-1 (ESAT-6, CFP-10)",
+    "Sobrevivência em macrófagos com bloqueio da maturação do fagossomo",
+    "Formação de granuloma e capacidade de latência",
+    "Fator corda (cordões de bacilos)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "Beta-lactamase cromossômica BlaC.",
+      "confianca": "media"
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "Bombas de efluxo contribuem para menor suscetibilidade; mutações em Rv0678 aumentam a expressão de MmpS5-MmpL5, com resistência cruzada entre bedaquilina e clofazimina.",
+      "confianca": "media"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/gyrB associadas à resistência a fluoroquinolonas.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "rrs (aminoglicosídeos e capreomicina), rpsL (estreptomicina), rrl e rplC (linezolida).",
+      "confianca": "alta"
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "Acetiltransferase Eis (mutações no promotor): resistência de baixo nível a canamicina.",
+      "confianca": "media"
+    },
+    {
+      "id": "mutacao_rpob",
+      "detalhe": "Mutações em rpoB: resistência à rifampicina.",
+      "confianca": "alta"
+    },
+    {
+      "id": "ativacao_profarmaco",
+      "detalhe": "Mutações em katG (isoniazida), pncA (pirazinamida), ethA (etionamida) e genes da via F420 (pretomanid/delamanida).",
+      "confianca": "alta"
+    },
+    {
+      "id": "alteracao_alvo_micobacteriana",
+      "detalhe": "embB/embCAB (etambutol), inhA e promotor (isoniazida/etionamida), atpE (bedaquilina).",
+      "confianca": "alta"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Baixa permeabilidade da micomembrana a muitos antimicrobianos",
+    "Beta-lactamase cromossômica BlaC",
+    "Resistência induzível a macrolídeos (erm(37))"
+  ],
+  "infeccoes_associadas": [
+    "Tuberculose pulmonar",
+    "Tuberculose extrapulmonar (pleural, linfonodal, meníngea, óssea, miliar)",
+    "Infecção latente"
+  ],
+  "caracteristicas_relevantes": [
+    "Transmissão por via aérea",
+    "Crescimento lento: cultura leva semanas",
+    "Tratamento prolongado com associação de fármacos",
+    "Rifampicina, isoniazida, pirazinamida, etambutol e demais fármacos antituberculose não estão catalogados nas fichas do PharmaCalc"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "proporcao_comprimento_largura": 6.0,
+    "arranjo_3d": "isolado_ou_cordoes",
+    "camadas_parede": "micobacteriana",
+    "notas": "Parede com múltiplas camadas lipídicas; modelo esquemático."
+  },
+  "fichas_pharmacalc_relacionadas": "Sem ficha na aba Patógenos até o momento.",
+  "refs": [
+    "andries2014",
+    "brennan1995",
+    "buriankova2004",
+    "gagneux2018",
+    "gygli2017",
+    "kumar2017",
+    "morris2005",
+    "sani2010",
+    "zhang2015"
+  ],
+  "nota_resistencia": "A resistência é cromossômica (mutações espontâneas), sem transferência horizontal por plasmídeos; é selecionada por tratamento inadequado. A tuberculose multirresistente (MDR) é definida por resistência a rifampicina e isoniazida. Ver também a ficha geral do grupo Micobactérias.",
+  "grupo": "micobacterias",
+  "subgrupo": "complexo_m_tuberculosis"
+}

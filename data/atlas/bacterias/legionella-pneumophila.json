@@ -1,0 +1,166 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "legionella_pneumophila",
+  "nome_cientifico": "Legionella pneumophila",
+  "gram": "negativa",
+  "gram_nota": "Cora-se fracamente pelo Gram; cresce em meio com cisteína e ferro.",
+  "categoria": "atipica",
+  "tags": [
+    "aerobio_estrito",
+    "intracelular_facultativo",
+    "ambiental_aquatico"
+  ],
+  "morfologia": "Bacilo delgado (cerca de 0,3 a 0,9 µm de largura e 2 µm ou mais de comprimento), aeróbio estrito, móvel por flagelo polar.",
+  "arranjo": "Bacilos isolados.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "LPS atípico (cadeias de ácidos graxos longas e ramificadas no lipídeo A)."
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Camada fina."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "sistema_secrecao",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Dot/Icm (tipo IVB), essencial à virulência e à sobrevivência intracelular."
+    },
+    {
+      "id": "compartimento_intracelular",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Vacúolo contendo Legionella em macrófagos ou amebas."
+    },
+    {
+      "id": "flagelo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Flagelo polar único, expresso em certas fases de crescimento."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pili do tipo IV."
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "LpeAB descrita para macrolídeos."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    }
+  ],
+  "estruturas_ausentes_relevantes": [
+    {
+      "id": "capsula",
+      "motivo": "Não descrita de forma consistente."
+    }
+  ],
+  "fatores_virulencia": [
+    "Sistema de secreção Dot/Icm e centenas de proteínas efetoras",
+    "Sobrevivência e replicação em macrófagos e amebas (vacúolo contendo Legionella)",
+    "Flagelo e pili (colonização)",
+    "LPS atípico",
+    "Biofilme em sistemas de água"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "Beta-lactamases cromossômicas descritas.",
+      "confianca": "media"
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "LpeAB associada a menor suscetibilidade a macrolídeos.",
+      "confianca": "media"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA descritas, raras.",
+      "confianca": "media"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Penicilinas e cefalosporinas de espectro restrito: beta-lactamases e baixa penetração intracelular"
+  ],
+  "infeccoes_associadas": [
+    "Pneumonia (doença dos legionários)",
+    "Febre de Pontiac (quadro febril autolimitado)"
+  ],
+  "caracteristicas_relevantes": [
+    "Transmissão por aerossóis de água contaminada (torres de resfriamento, sistemas de água); transmissão entre pessoas não é descrita como relevante",
+    "Os antimicrobianos de escolha penetram nas células: macrolídeos e quinolonas respiratórias; beta-lactâmicos e aminoglicosídeos são ineficazes",
+    "Resistência adquirida clinicamente relevante é rara"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "proporcao_comprimento_largura": 5.0,
+    "arranjo_3d": "isolado",
+    "camadas_parede": "fina",
+    "notas": "Flagelo polar opcional."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de L. pneumophila).",
+  "refs": [
+    "newton2010",
+    "massip2017",
+    "silhavy2010",
+    "poehlsgaard2005"
+  ]
+}

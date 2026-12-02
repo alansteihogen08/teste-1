@@ -1,0 +1,427 @@
+{
+  "_aviso": "Ficha de GRUPO (generalizada). Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Mecanismos listam apenas os grupos em que estão descritos.",
+  "id": "micobacterias",
+  "tipo": "grupo",
+  "nome": "Micobactérias",
+  "nome_cientifico": "Gênero Mycobacterium",
+  "categoria": "micobacteria",
+  "gram": "indeterminada",
+  "gram_nota": "Álcool-ácido resistentes (Ziehl-Neelsen); o Gram não é útil. Envelope do tipo micobacteriano.",
+  "caracteristicas_comuns": [
+    "Bacilos álcool-ácido resistentes, aeróbios, imóveis e não formadores de esporos",
+    "Envelope com parede de peptidoglicano–arabinogalactano–ácidos micólicos e micomembrana: barreira de baixa permeabilidade que limita a entrada de muitos antimicrobianos",
+    "Crescimento lento na maioria das espécies; rápido em algumas micobactérias não tuberculosas",
+    "Capacidade de sobreviver dentro de macrófagos",
+    "A resistência adquirida é em geral cromossômica (mutações), sem plasmídeos relevantes",
+    "Tratamento com associação de fármacos por períodos prolongados, pelo risco de seleção de resistência"
+  ],
+  "estruturas_comuns": [
+    "parede_micobacteriana",
+    "micomembrana",
+    "parede_peptidoglicano",
+    "pbps",
+    "capsula",
+    "porinas",
+    "membrana_citoplasmatica",
+    "citoplasma",
+    "ribossomo_30s",
+    "ribossomo_50s",
+    "nucleoide",
+    "bomba_efluxo",
+    "sistema_secrecao",
+    "compartimento_intracelular"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "camadas_parede": "micobacteriana",
+    "notas": "Modelo esquemático genérico (reaproveitar o de M. tuberculosis) para grupos sem ficha de espécie, sempre rotulado como representação genérica."
+  },
+  "grupos": [
+    {
+      "id": "complexo_m_tuberculosis",
+      "nome": "Complexo Mycobacterium tuberculosis",
+      "especies_exemplo": [
+        "M. tuberculosis",
+        "M. bovis (inclui a cepa vacinal BCG)",
+        "M. africanum"
+      ],
+      "ficha_especie": "mycobacterium_tuberculosis",
+      "infeccoes": [
+        "Tuberculose pulmonar e extrapulmonar",
+        "Infecção latente"
+      ],
+      "observacoes": [
+        "Crescimento lento (semanas em cultura)",
+        "M. bovis é intrinsecamente resistente à pirazinamida (variante em pncA)",
+        "Transmissão por via aérea"
+      ]
+    },
+    {
+      "id": "mnt_crescimento_lento",
+      "nome": "Micobactérias não tuberculosas de crescimento lento",
+      "especies_exemplo": [
+        "Complexo M. avium (M. avium, M. intracellulare)",
+        "M. kansasii",
+        "M. marinum",
+        "M. ulcerans",
+        "M. xenopi"
+      ],
+      "ficha_especie": null,
+      "infeccoes": [
+        "Doença pulmonar (complexo M. avium, M. kansasii, M. xenopi)",
+        "Doença disseminada em imunossuprimidos (complexo M. avium)",
+        "Pele e partes moles (M. marinum, M. ulcerans)"
+      ],
+      "observacoes": [
+        "Ambientais (água e solo); transmissão entre pessoas não é a regra",
+        "Resistência a macrolídeos no complexo M. avium está associada a mutações em rrl e a monoterapia",
+        "M. kansasii é naturalmente resistente à pirazinamida"
+      ]
+    },
+    {
+      "id": "mnt_crescimento_rapido",
+      "nome": "Micobactérias não tuberculosas de crescimento rápido",
+      "especies_exemplo": [
+        "Complexo M. abscessus (subespécies abscessus, massiliense e bolletii)",
+        "M. fortuitum",
+        "M. chelonae"
+      ],
+      "ficha_especie": null,
+      "infeccoes": [
+        "Pele e partes moles e infecções pós-procedimento",
+        "Doença pulmonar (sobretudo M. abscessus em fibrose cística e bronquiectasias)",
+        "Infecção de dispositivos"
+      ],
+      "observacoes": [
+        "Resistência intrínseca múltipla, com regulon WhiB7 induzível",
+        "M. abscessus subsp. abscessus e bolletii têm erm(41) funcional; massiliense, em geral, tem o gene truncado e é sensível a macrolídeos",
+        "M. chelonae não possui erm(41)"
+      ]
+    },
+    {
+      "id": "mycobacterium_leprae",
+      "nome": "Mycobacterium leprae",
+      "especies_exemplo": [
+        "M. leprae"
+      ],
+      "ficha_especie": null,
+      "infeccoes": [
+        "Hanseníase"
+      ],
+      "observacoes": [
+        "Não cresce em meios de cultura; crescimento muito lento",
+        "Tropismo por nervos periféricos (células de Schwann)",
+        "Tratamento com poliquimioterapia (rifampicina, dapsona e clofazimina)"
+      ]
+    }
+  ],
+  "mecanismos_resistencia_comuns": [
+    {
+      "id": "betalactamases",
+      "detalhe": "Beta-lactamases cromossômicas: BlaC no complexo M. tuberculosis e Bla_Mab em M. abscessus (inibida por avibactam).",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_rapido"
+      ],
+      "confianca": "media"
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "Bombas de efluxo contribuem para a resistência intrínseca e adquirida; em M. tuberculosis, mutações em Rv0678 elevam MmpS5-MmpL5 (resistência cruzada bedaquilina/clofazimina). O regulador WhiB7 induz genes de resistência em resposta a antimicrobianos.",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_rapido"
+      ],
+      "confianca": "media"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "Metilases de rRNA induzíveis erm(37) (complexo M. tuberculosis), erm(41) (M. abscessus) e erm(39) (M. fortuitum), sob controle de WhiB7; mutações em rrl (23S; macrolídeos e linezolida), rrs (16S; aminoglicosídeos), rpsL (estreptomicina) e rplC (linezolida).",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_lento",
+        "mnt_crescimento_rapido"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "Acetiltransferase Eis: resistência de baixo nível a canamicina por mutações no promotor.",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis"
+      ],
+      "confianca": "media"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/gyrB (fluoroquinolonas).",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis",
+        "mycobacterium_leprae"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "id": "mutacao_rpob",
+      "detalhe": "Mutações em rpoB (rifampicina).",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_lento",
+        "mycobacterium_leprae"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "id": "ativacao_profarmaco",
+      "detalhe": "Perda de ativação de isoniazida (katG), pirazinamida (pncA), etionamida (ethA) e pretomanid/delamanida (via F420).",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "id": "alteracao_alvo_micobacteriana",
+      "detalhe": "embB (etambutol), inhA e promotor (isoniazida/etionamida), atpE (bedaquilina).",
+      "grupos_documentados": [
+        "complexo_m_tuberculosis"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "id": "via_folato",
+      "detalhe": "Mutações em folP1 (DHPS) associadas à resistência à dapsona.",
+      "grupos_documentados": [
+        "mycobacterium_leprae"
+      ],
+      "confianca": "alta"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Baixa permeabilidade da micomembrana a muitos antimicrobianos (todo o gênero)",
+    "Beta-lactamases cromossômicas (BlaC; Bla_Mab)",
+    "Metilação induzível do rRNA 23S por erm: macrolídeos (complexo M. tuberculosis, M. abscessus subsp. abscessus/bolletii, M. fortuitum)",
+    "Rifampicina em M. abscessus: ADP-ribosiltransferase Arr descrita (media)",
+    "Pirazinamida em M. bovis e M. kansasii"
+  ],
+  "mecanismos_por_antimicrobiano": [
+    {
+      "antimicrobiano": "Rifampicina",
+      "alvo": "RNA polimerase (subunidade beta)",
+      "mecanismo_resistencia": "Mutações em rpoB",
+      "mecanismo_id": "mutacao_rpob",
+      "grupos": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_lento",
+        "mycobacterium_leprae"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Isoniazida",
+      "alvo": "InhA (síntese de ácidos micólicos); pró-fármaco ativado por KatG",
+      "mecanismo_resistencia": "Mutações em katG (principal) e em inhA/promotor",
+      "mecanismo_id": "ativacao_profarmaco",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Etionamida",
+      "alvo": "InhA; pró-fármaco ativado por EthA",
+      "mecanismo_resistencia": "Mutações em ethA e inhA/promotor",
+      "mecanismo_id": "ativacao_profarmaco",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "media"
+    },
+    {
+      "antimicrobiano": "Pirazinamida",
+      "alvo": "Pró-fármaco ativado por PncA (mecanismo de ação ainda debatido)",
+      "mecanismo_resistencia": "Mutações em pncA; resistência intrínseca em M. bovis e M. kansasii",
+      "mecanismo_id": "ativacao_profarmaco",
+      "grupos": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_lento"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Etambutol",
+      "alvo": "Arabinosiltransferases (EmbA/B/C): síntese do arabinogalactano",
+      "mecanismo_resistencia": "Mutações em embB (embCAB)",
+      "mecanismo_id": "alteracao_alvo_micobacteriana",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Estreptomicina",
+      "alvo": "Ribossomo 30S",
+      "mecanismo_resistencia": "Mutações em rpsL e rrs",
+      "mecanismo_id": "alvo_ribossomal",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Amicacina",
+      "alvo": "Ribossomo 30S (rRNA 16S)",
+      "mecanismo_resistencia": "Mutações em rrs (ex.: A1401G em M. tuberculosis; A1408G em M. abscessus e complexo M. avium)",
+      "mecanismo_id": "alvo_ribossomal",
+      "grupos": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_lento",
+        "mnt_crescimento_rapido"
+      ],
+      "ficha": {
+        "classe": "amicacina",
+        "droga": "amicacina"
+      },
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Canamicina",
+      "alvo": "Ribossomo 30S",
+      "mecanismo_resistencia": "Mutações em rrs; mutações no promotor de eis (baixo nível)",
+      "mecanismo_id": "modificacao_enzimatica",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "media"
+    },
+    {
+      "antimicrobiano": "Fluoroquinolonas (ex.: levofloxacino, moxifloxacino)",
+      "alvo": "DNA girase",
+      "mecanismo_resistencia": "Mutações em gyrA/gyrB",
+      "mecanismo_id": "topoisomerases",
+      "grupos": [
+        "complexo_m_tuberculosis",
+        "mycobacterium_leprae"
+      ],
+      "ficha": {
+        "classe": "levofloxacino",
+        "droga": "levofloxacino"
+      },
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Bedaquilina",
+      "alvo": "ATP sintase (subunidade c, atpE)",
+      "mecanismo_resistencia": "Mutações em atpE; mutações em Rv0678 (efluxo MmpL5, resistência cruzada com clofazimina)",
+      "mecanismo_id": "alteracao_alvo_micobacteriana",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Pretomanid / delamanida",
+      "alvo": "Pró-fármacos (via cofator F420, enzima Ddn)",
+      "mecanismo_resistencia": "Mutações em ddn, fgd1 e fbiA/B/C",
+      "mecanismo_id": "ativacao_profarmaco",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "media"
+    },
+    {
+      "antimicrobiano": "Linezolida",
+      "alvo": "Ribossomo 50S",
+      "mecanismo_resistencia": "Mutações em rplC e rrl",
+      "mecanismo_id": "alvo_ribossomal",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": {
+        "classe": "linezolida",
+        "droga": "linezolida"
+      },
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Clofazimina",
+      "alvo": "Mecanismo de ação debatido",
+      "mecanismo_resistencia": "Mutações em Rv0678 (efluxo MmpL5)",
+      "mecanismo_id": "efluxo",
+      "grupos": [
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": null,
+      "confianca": "media"
+    },
+    {
+      "antimicrobiano": "Claritromicina / azitromicina",
+      "alvo": "Ribossomo 50S (rRNA 23S)",
+      "mecanismo_resistencia": "erm(41) induzível (M. abscessus subsp. abscessus/bolletii), erm(39) (M. fortuitum), erm(37); mutações em rrl (A2058/A2059) no complexo M. avium e em M. abscessus",
+      "mecanismo_id": "alvo_ribossomal",
+      "grupos": [
+        "mnt_crescimento_lento",
+        "mnt_crescimento_rapido",
+        "complexo_m_tuberculosis"
+      ],
+      "ficha": [
+        {
+          "classe": "claritromicina",
+          "droga": "claritromicina"
+        },
+        {
+          "classe": "azitromicina",
+          "droga": "azitromicina"
+        }
+      ],
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Dapsona",
+      "alvo": "DHPS (folP1)",
+      "mecanismo_resistencia": "Mutações em folP1",
+      "mecanismo_id": "via_folato",
+      "grupos": [
+        "mycobacterium_leprae"
+      ],
+      "ficha": null,
+      "confianca": "alta"
+    },
+    {
+      "antimicrobiano": "Beta-lactâmicos (penicilinas, cefalosporinas)",
+      "alvo": "PBPs e L,D-transpeptidases",
+      "mecanismo_resistencia": "Hidrólise por BlaC (M. tuberculosis) e Bla_Mab (M. abscessus)",
+      "mecanismo_id": "betalactamases",
+      "grupos": [
+        "complexo_m_tuberculosis",
+        "mnt_crescimento_rapido"
+      ],
+      "ficha": null,
+      "confianca": "media"
+    }
+  ],
+  "refs": [
+    "brennan1995",
+    "gygli2017",
+    "zhang2015",
+    "morris2005",
+    "andries2014",
+    "nash2009",
+    "soroka2014",
+    "johansen2020",
+    "daley2020",
+    "hurst2017",
+    "scollard2006",
+    "sani2010",
+    "kumar2017",
+    "buriankova2004"
+  ]
+}

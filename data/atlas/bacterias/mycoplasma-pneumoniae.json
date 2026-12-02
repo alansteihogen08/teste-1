@@ -1,0 +1,127 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "mycoplasma_pneumoniae",
+  "nome_cientifico": "Mycoplasma pneumoniae",
+  "gram": "indeterminada",
+  "gram_nota": "Não possui parede celular: não se cora de forma útil pelo Gram.",
+  "categoria": "atipica",
+  "tags": [
+    "sem_parede",
+    "pleomorfico",
+    "menor_bacteria_de_vida_livre",
+    "requer_esteroides"
+  ],
+  "morfologia": "Pleomórfica, muito pequena (cerca de 0,2 a 0,3 µm de largura), com formato alongado/filamentoso e extremidade com organela de adesão; sem parede celular; cresce em meios enriquecidos com esteróis.",
+  "arranjo": "Células isoladas, aderidas ao epitélio respiratório.",
+  "estruturas": [
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Única membrana (não há parede); contém esteróis obtidos do hospedeiro."
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Genoma muito pequeno (cerca de 0,8 Mb)."
+    },
+    {
+      "id": "organela_adesao",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Estrutura polar de adesão e deslizamento (adesina P1)."
+    }
+  ],
+  "estruturas_ausentes_relevantes": [
+    {
+      "id": "parede_peptidoglicano",
+      "motivo": "Mollicutes não possuem parede celular."
+    },
+    {
+      "id": "pbps",
+      "motivo": "Sem parede, não há PBPs como alvo."
+    },
+    {
+      "id": "membrana_externa",
+      "motivo": "Sem envelope de Gram-negativa."
+    },
+    {
+      "id": "capsula",
+      "motivo": "Não descrita."
+    },
+    {
+      "id": "flagelo",
+      "motivo": "Não possui flagelos."
+    },
+    {
+      "id": "dhps_dhfr",
+      "motivo": "Em geral resistentes a sulfonamidas e trimetoprima (via do folato não utilizada como alvo clínico)."
+    },
+    {
+      "id": "plasmideo",
+      "motivo": "Plasmídeos não são descritos em M. pneumoniae."
+    }
+  ],
+  "fatores_virulencia": [
+    "Organela de adesão e adesina P1 (citoaderência ao epitélio respiratório)",
+    "Toxina CARDS (community-acquired respiratory distress syndrome toxin)",
+    "Produção de peróxido de hidrogênio",
+    "Resposta imune do hospedeiro como componente importante da lesão"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "Mutações no rRNA 23S (ex.: A2063G, A2064G) associadas à resistência a macrolídeos.",
+      "confianca": "alta"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/parC, raras, associadas à menor suscetibilidade a quinolonas.",
+      "confianca": "media"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Beta-lactâmicos e glicopeptídeos: sem parede celular",
+    "Sulfonamidas e trimetoprima: em geral resistentes"
+  ],
+  "infeccoes_associadas": [
+    "Traqueobronquite",
+    "Pneumonia atípica adquirida na comunidade",
+    "Faringite",
+    "Manifestações extrapulmonares (ex.: exantema/mucosite, anemia hemolítica por crioaglutininas)"
+  ],
+  "caracteristicas_relevantes": [
+    "Resistência a macrolídeos varia muito por região",
+    "Sem coloração útil pelo Gram",
+    "Diagnóstico geralmente por PCR ou sorologia"
+  ],
+  "modelo_3d": {
+    "forma": "pleomorfico_alongado",
+    "arranjo_3d": "isolado",
+    "camadas_parede": "ausente",
+    "notas": "Sem parede: representar apenas a membrana citoplasmática e a organela de adesão."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de M. pneumoniae).",
+  "refs": [
+    "waites2017",
+    "pereyre2016",
+    "poehlsgaard2005",
+    "hooper2016"
+  ]
+}

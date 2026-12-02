@@ -1,0 +1,160 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir cada afirmação nas referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "enterococcus_faecium",
+  "nome_cientifico": "Enterococcus faecium",
+  "gram": "positiva",
+  "categoria": "gram_positiva",
+  "tags": [
+    "facultativo_anaerobio",
+    "microbiota_intestinal"
+  ],
+  "morfologia": "Cocos ovoides com cerca de 0,6 a 2 µm, imóveis, não formadores de esporos.",
+  "arranjo": "Pares e cadeias curtas.",
+  "estruturas": [
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Espessa."
+    },
+    {
+      "id": "acidos_teicoicos",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Ácido lipoteicoico e polissacarídeos de parede."
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "PBP5 de baixa afinidade; superexpressão/mutações associadas à resistência à ampicilina."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Cromossomo circular único."
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Enterococos podem captar folato exógeno; SMX-TMP não é considerado confiável clinicamente."
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Sistemas de efluxo descritos; detalhes variam."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Biofilme conforme cepa."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pili em parte das cepas."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "vanA frequentemente em elemento transponível (Tn1546), por vezes em plasmídeo conjugativo."
+    }
+  ],
+  "fatores_virulencia": [
+    "Proteína de superfície Esp (em linhagens hospitalares)",
+    "Adesinas de colágeno (ex.: Acm)",
+    "Pili e formação de biofilme",
+    "Menos fatores citotóxicos que E. faecalis"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "pbp_alterada",
+      "detalhe": "PBP5 com baixa afinidade/superexpressão: resistência à ampicilina.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alteracao_precursor_glicopeptideo",
+      "detalhe": "vanA e vanB.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "erm(B); mutações no 23S, cfr, optrA e poxtA para linezolida (raros).",
+      "confianca": "media"
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "AAC(6')-APH(2'') (alto nível de gentamicina) e AAC(6')-Ii (cromossômica).",
+      "confianca": "media"
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA e parC.",
+      "confianca": "media"
+    },
+    {
+      "id": "plasmideos",
+      "detalhe": "vanA em Tn1546, transferível por conjugação.",
+      "confianca": "alta"
+    },
+    {
+      "id": "alteracao_membrana_lipopeptideo",
+      "detalhe": "Alterações em sistemas reguladores do envelope (ex.: liaFSR) e cls, associadas à menor suscetibilidade à daptomicina.",
+      "confianca": "media"
+    }
+  ],
+  "resistencia_intrinseca": [
+    "Cefalosporinas: PBPs de baixa afinidade",
+    "Aminoglicosídeos em baixo nível (permeabilidade)",
+    "SMX-TMP pouco confiável in vivo (folato exógeno)"
+  ],
+  "infeccoes_associadas": [
+    "Bacteremia e endocardite",
+    "Infecção do trato urinário",
+    "Infecção intra-abdominal",
+    "Infecção associada a cateter"
+  ],
+  "caracteristicas_relevantes": [
+    "Linhagens hospitalares frequentemente resistentes à ampicilina",
+    "Enterococo resistente à vancomicina (VRE) relevante em ambiente hospitalar",
+    "Colonização intestinal precede infecção em pacientes hospitalizados"
+  ],
+  "modelo_3d": {
+    "forma": "coco_ovoide",
+    "arranjo_3d": "pares_cadeias_curtas",
+    "camadas_parede": "espessa",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha única de Enterococcus faecium/faecalis).",
+  "refs": [
+    "arias2012",
+    "bender2018",
+    "courvalin2006"
+  ]
+}
