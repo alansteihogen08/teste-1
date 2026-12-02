@@ -154,7 +154,8 @@
     "proporcao_comprimento_largura": 5.0,
     "arranjo_3d": "isolado",
     "camadas_parede": "fina",
-    "notas": "Flagelo polar opcional."
+    "notas": "Flagelo polar opcional.",
+    "flagelos": "polar"
   },
   "fichas_pharmacalc_relacionadas": "Ver aba Patógenos do PharmaCalc (ficha de L. pneumophila).",
   "refs": [

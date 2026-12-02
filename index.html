@@ -1068,6 +1068,7 @@ table.brc tr:last-child td{border-bottom:none;}
     <button class="bact-btn" onclick="filterPat('pos',this)">Gram+</button>
     <button class="bact-btn" onclick="filterPat('aty',this)">Atípicos</button>
     <button class="bact-btn" onclick="filterPat('ana',this)">Anaeróbios</button>
+    <button class="bact-btn" onclick="filterPat('mic',this)">Micobactérias</button>
   </div>
   <div class="bact-grid">
     <div class="bact-card" data-bug="klebsiella_pneumoniae" data-cat="neg" onclick="toggleBact(this)">
@@ -1156,20 +1157,28 @@ table.brc tr:last-child td{border-bottom:none;}
         <div class="fb"><div class="fl">Morfologia</div><div class="ft">Cocos com cerca de 0,5 a 1 µm, imóveis, não formadores de esporos; beta-hemolíticos do grupo A de Lancefield; catalase negativos.</div></div>
       </div>
     </div>
-    <div class="bact-card" data-cat="aty" onclick="toggleBact(this)">
+    <div class="bact-card" data-bug="mycoplasma_pneumoniae" data-cat="aty" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gaty">AT</div><div class="bact-inf"><h3>Mycoplasma pneumoniae</h3><span>Atípico · Sem parede celular</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
         <div class="fb"><div class="fl">Características</div><div class="ft">Sem parede celular → resistência intrínseca a todos os beta-lactâmicos e glicopeptídeos. Menor bactéria capaz de autorreplicação. Causa pneumonia atípica (walking pneumonia).</div></div>
-        <div class="fb"><div class="fl">Relevância hospitalar</div><div class="ft">PAC atípica, traqueobronquite. Em crianças e adultos jovens principalmente. Surtos em ambientes fechados.</div></div>
-        <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>1ª linha:</strong> Azitromicina, Doxiciclina. <strong>Alternativa:</strong> Levofloxacino, Moxifloxacino.</div></div>
       </div>
     </div>
-    <div class="bact-card" data-cat="aty" onclick="toggleBact(this)">
+    <div class="bact-card" data-bug="legionella_pneumophila" data-cat="aty" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gaty">AT</div><div class="bact-inf"><h3>Legionella pneumophila</h3><span>Atípico · Intracelular · Gram-negativo fraco</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
         <div class="fb"><div class="fl">Características</div><div class="ft">Bacilo Gram-negativo de coloração fraca. Intracelular facultativo (macrófagos). Fonte: sistemas de água (torres de resfriamento, chuveiros). Causa doença dos Legionários (pneumonia grave) e febre de Pontiac.</div></div>
-        <div class="fb"><div class="fl">Relevância hospitalar</div><div class="ft">Pneumonia severa em imunossuprimidos e idosos. Diagnóstico: antígeno urinário (rápido, sensível). Pode causar surtos hospitalares por sistemas de água contaminados.</div></div>
-        <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>1ª linha:</strong> Levofloxacino ou Azitromicina (5–10 dias). <strong>Alternativa:</strong> Doxiciclina. Beta-lactâmicos: sem atividade intracelular efetiva.</div></div>
+      </div>
+    </div>
+    <div class="bact-card" data-bug="chlamydia_trachomatis" data-cat="aty" onclick="toggleBact(this)">
+      <div class="bact-head"><div class="gram-b gaty">AT</div><div class="bact-inf"><h3>Chlamydia trachomatis</h3><span>Atípico · Intracelular obrigatório</span></div><span class="bact-ch">›</span></div>
+      <div class="bact-body">
+        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Ciclo bifásico: corpo elementar (infeccioso, cerca de 0,3 µm) e corpo reticulado (replicativo, maior, cerca de 1 µm), que se multiplica em uma inclusão no citoplasma da célula hospedeira.</div></div>
+      </div>
+    </div>
+    <div class="bact-card" data-bug="mycobacterium_tuberculosis" data-cat="mic" onclick="toggleBact(this)">
+      <div class="bact-head"><div class="gram-b gaty">MB</div><div class="bact-inf"><h3>Mycobacterium tuberculosis</h3><span>Micobactéria · Álcool-ácido resistente</span></div><span class="bact-ch">›</span></div>
+      <div class="bact-body">
+        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo delgado, ligeiramente curvo (cerca de 2 a 4 µm de comprimento e 0,3 a 0,6 µm de largura), imóvel, não formador de esporos; aeróbio estrito de crescimento lento.</div></div>
       </div>
     </div>
     <div class="bact-card" data-cat="ana" onclick="toggleBact(this)">

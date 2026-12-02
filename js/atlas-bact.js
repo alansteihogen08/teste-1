@@ -7,10 +7,13 @@
 
 /* ───────── apresentação por estrutura (ordem = ordem dos chips) ───────── */
 var META = {
+  compartimento_intracelular:{c:'#64748B', chip:'Compart. intracelular', g:'env'},
   capsula:                 {c:'#D97706', chip:'Cápsula',        g:'env'},
   glicocalice:             {c:'#B45309', chip:'Glicocálice',    g:'env'},
   camada_s:                {c:'#CA8A04', chip:'Camada S',       g:'env'},
   proteina_m:              {c:'#B45309', chip:'Proteína M',     g:'env'},
+  micomembrana:            {c:'#C2410C', chip:'Micomembrana',   g:'env'},
+  parede_micobacteriana:   {c:'#0A7EA4', chip:'Parede micobact.',g:'env'},
   membrana_externa:        {c:'#DC2626', chip:'Memb. externa',  g:'env'},
   porinas:                 {c:'#2563EB', chip:'Porinas',        g:'env'},
   bomba_efluxo:            {c:'#C2410C', chip:'Bomba de efluxo',g:'env'},
@@ -18,15 +21,19 @@ var META = {
   parede_peptidoglicano:   {c:'#0A7EA4', chip:'Peptidoglicano', g:'env'},
   acidos_teicoicos:        {c:'#9333EA', chip:'Ác. teicoicos',  g:'env'},
   pbps:                    {c:'#0284C7', chip:'PBPs',           g:'env'},
+  sistema_secrecao:        {c:'#0F766E', chip:'Sist. de secreção',g:'env'},
   membrana_citoplasmatica: {c:'#4D7C0F', chip:'Memb. interna',  g:'env'},
   citoplasma:              {c:'#A16207', chip:'Citoplasma',     g:'int'},
   esporo:                  {c:'#92400E', chip:'Endósporo',      g:'int'},
+  corpo_reticulado:        {c:'#0369A1', chip:'Corpo reticulado',g:'int'},
+  corpo_elementar:         {c:'#9A3412', chip:'Corpo elementar', g:'int'},
   nucleoide:               {c:'#7C3AED', chip:'Nucleoide',      g:'int'},
   plasmideo:               {c:'#E11D48', chip:'Plasmídeos',     g:'int'},
   ribossomo_30s:           {c:'#10B981', chip:'30S',            g:'int'},
   ribossomo_50s:           {c:'#D97706', chip:'50S',            g:'int'},
   dhps_dhfr:               {c:'#0891B2', chip:'DHPS · DHFR',    g:'int'},
   flagelo:                 {c:'#0D9488', chip:'Flagelos',       g:'ape'},
+  organela_adesao:         {c:'#BE185D', chip:'Organela de adesão',g:'ape'},
   fimbrias_pili:           {c:'#DB2777', chip:'Fímbrias · pili',g:'ape'}
 };
 var ORDER = Object.keys(META);
@@ -82,7 +89,7 @@ function geom(){
   var L;
   if(m.comprimento_esquematico!=null) L=m.comprimento_esquematico;
   else if(forma==='bacilo') L=m.proporcao_comprimento_largura?Math.max(1.8,Math.min(3.4,2.2+(m.proporcao_comprimento_largura-3)*0.5)):2.2;
-  else L=({cocobacilo:0.7,coco:0,diplococo:0,coco_ovoide:0.5,coco_lanceolado:0.3}[forma]);
+  else L=({cocobacilo:0.7,coco:0,diplococo:0,coco_ovoide:0.5,coco_lanceolado:0.3,pleomorfico_alongado:1.6,coco_pequeno_forma_alternada:0}[forma]);
   if(L==null) L=2.2;
   var c=[[0,0,0]];
   if(arr==='cachos') c=[[-0.88,-0.51,0],[0.88,-0.51,0],[0,1.01,0]];
@@ -90,10 +97,14 @@ function geom(){
   else if(arr==='pares_cadeias_curtas') c=[[-1.2,0,0],[1.2,0,0]];
   else if(arr==='diplococo') c=[[-1.0,0,0],[1.0,0,0]];
   else if(forma==='diplococo') c=[[-0.88,0,0],[0.88,0,0]];
+  var incl=(arr==='inclusao_intracelular'); if(incl) c=[[-0.5,0,0]]; // Chlamydia: corpo reticulado dentro de inclusão
   var segs=c.map(function(a){return {x:a[0],y:a[1],z:a[2]};});
-  var out=0, outx=0, outy=0;
+  var out=0, outx=0, outy=0, tip=Math.max.apply(null,segs.map(function(q){return q.x;}))+L/2+0.94;
   segs.forEach(function(q){ out=Math.max(out,Math.hypot(q.x,q.y)+L/2+0.94); outx=Math.max(outx,Math.abs(q.x)+L/2+0.94); outy=Math.max(outy,Math.abs(q.y)+0.94); });
-  return {m:m,forma:forma,L:L,segs:segs,out:out,outx:outx,outy:outy,gpos:(m.camadas_parede==='espessa')};
+  if(incl){ out=3.1; outx=3.1; outy=2.4; }
+  if(D.spec&&D.spec.organela_adesao){ out+=0.6; outx+=0.6; }
+  if(D.spec&&D.spec.flagelo&&m.flagelos==='polar'){ out+=0.9; outx+=0.9; }
+  return {m:m,forma:forma,L:L,tip:tip,segs:segs,out:out,outx:outx,outy:outy,gpos:(m.camadas_parede==='espessa'),incl:incl,myco:(m.camadas_parede==='micobacteriana'),semParede:(m.camadas_parede==='ausente')};
 }
 
 function build(A){
@@ -158,9 +169,18 @@ function build(A){
     camada_s:              [[0,1.0,0],4.6,[-0.7,1.3,0.3],'Camada S'],
     proteina_m:            [[0.4,1.0,0.2],4.0,[0.4,1.3,0.3],'Proteína M'],
     acidos_teicoicos:      [[1.0,0.7,0.3],3.4,[1.55,-1.25,0.3],'Ác. teicoicos'],
-    esporo:                [[1.2,0,0],3.4,[1.3,-0.9,0.4],'Endósporo']
+    esporo:                [[1.2,0,0],3.4,[1.3,-0.9,0.4],'Endósporo'],
+    compartimento_intracelular:[[0,1.2,0],5.0,[-1.2,1.6,0.3],'Compartimento'],
+    micomembrana:          [[1.5,0.5,0],4.0,[1.65,1.25,0.3],'Micomembrana'],
+    parede_micobacteriana: [[1.5,-0.2,0],3.8,[1.6,-1.25,0.3],'Parede micobact.'],
+    sistema_secrecao:      [[0.4,0.95,0.3],3.4,[0.5,1.3,0.4],'Sist. de secreção'],
+    corpo_reticulado:      [[-0.5,0,0],3.6,[-0.5,1.35,0.3],'Corpo reticulado'],
+    corpo_elementar:       [[1.5,0,0],3.2,[1.6,-0.85,0.3],'Corpo elementar'],
+    organela_adesao:       [[1.6,0,0],3.0,[1.6,0.9,0.3],'Organela de adesão']
   };
   if(C.gpos) T.parede_peptidoglicano[3]='Parede espessa';
+  if(C.incl) T.parede_peptidoglicano[3]='Anel de PG (septo)';
+  if(C.incl){ T.corpo_reticulado[2]=[-0.5,1.3,0.3]; T.membrana_externa[2]=[0.0,-1.25,0.3]; }
   D.ids.forEach(function(id){
     var t=T[id], sx=function(a){return [a[0]*fx,(Math.abs(a[1])>=1.2?a[1]*fy:a[1]),a[2]];};
     var lbl=(id==='fimbrias_pili'&&D.spec[id])?(m3.fimbrias==='polar'?'Pili tipo IV':'Fímbrias · pili'):t[3];
@@ -173,6 +193,21 @@ function build(A){
   if(has('glicocalice')){
     put('glicocalice',shell(Math.max(1.07,rc>1.2?rc+0.08:1.07),8,20,wireMat('#B45309',0.22,0.7)),-1);
     put('glicocalice',shell(Math.max(1.07,rc>1.2?rc+0.08:1.07),8,20,shellMat('#B45309',0.05,0.22)),1);
+  }
+  if(has('compartimento_intracelular')){ // vacúolo/inclusão/fagossomo que envolve o microrganismo (esquemático)
+    if(C.incl){ var inc=new THREE.Mesh(new THREE.SphereGeometry(2.6,32,24),shellMat('#64748B',0.07,0.24)); inc.position.set(0.6,0,0); put('compartimento_intracelular',inc,1); }
+    else put('compartimento_intracelular',shell(1.4,8,20,shellMat('#64748B',0.07,0.24)),1);
+  }
+  if(has('micomembrana')){ // membrana externa micobacteriana: ácidos micólicos (não é a membrana externa com LPS)
+    put('micomembrana',shell(0.94,10,24,shellMat('#EA580C',0.12,0.34)),1);
+    var my=surf(0.94,90);
+    put('micomembrana',instanced(new THREE.CylinderGeometry(0.02,0.02,0.15,5),phong('#C2410C'),my.length,function(i,d){
+      d.position.copy(my[i].p).addScaledVector(my[i].n,0.06); d.quaternion.setFromUnitVectors(UP,my[i].n); d.scale.set(1,1,1);
+    }),2);
+  }
+  if(has('parede_micobacteriana')){ // peptidoglicano–arabinogalactano–ácidos micólicos
+    [0.87,0.90].forEach(function(r){ put('parede_micobacteriana',shell(r,6,14,wireMat('#0A7EA4',0.32,0.8)),-1); });
+    put('parede_micobacteriana',shell(0.885,8,20,shellMat('#0A7EA4',0.10,0.32)),1);
   }
   if(has('membrana_externa')){
     put('membrana_externa',shell(0.94,10,24,shellMat('#EF4444',0.12,0.34)),1);
@@ -190,7 +225,13 @@ function build(A){
   if(has('espaco_periplasmatico')){
     put('espaco_periplasmatico',shell(0.91,8,20,shellMat('#EAB308',0.10,0.30)),1);
   }
-  if(has('parede_peptidoglicano')){
+  if(has('parede_peptidoglicano')&&C.incl){ // Chlamydia: peptidoglicano detectado como anel no septo de divisão
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.82,0.028,8,40),phong('#0A7EA4')); ring.rotation.y=Math.PI/2; ring.position.set(segs[0].x,0,0);
+    put('parede_peptidoglicano',ring,2);
+  } else if(has('parede_peptidoglicano')&&C.myco){
+    put('parede_peptidoglicano',shell(0.83,6,14,wireMat('#0A7EA4',0.34,0.8)),-1);
+    put('parede_peptidoglicano',shell(0.83,8,20,shellMat('#0A7EA4',0.08,0.30)),1);
+  } else if(has('parede_peptidoglicano')){
     if(C.gpos){ // parede espessa de Gram-positivas: várias camadas de peptidoglicano
       [0.79,0.84,0.89].forEach(function(r){ put('parede_peptidoglicano',shell(r,6,14,wireMat('#0A7EA4',0.30,0.8)),-1); });
       put('parede_peptidoglicano',shell(0.86,8,20,shellMat('#0A7EA4',0.10,0.32)),1);
@@ -244,6 +285,41 @@ function build(A){
       }
       g.position.copy(s.p); g.quaternion.setFromUnitVectors(UP,s.n);
       put('bomba_efluxo',g,2);
+    });
+  }
+
+  /* sistema de secreção (tipos III, IV, VII): complexo que atravessa o envelope; com 'agulha' quando há membrana externa */
+  if(has('sistema_secrecao')){
+    var ndl=has('membrana_externa');
+    placeSites([[-0.5,-0.9],[0.3,-1.5],[0.9,-2.3],[-0.1,1.1],[0.6,0.5]],0.86).forEach(function(s){
+      var g=new THREE.Group();
+      var base=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.22,10),phong('#0F766E')); g.add(base);
+      var disc=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.03,12),phong('#115E59')); disc.position.y=-0.08; g.add(disc);
+      if(ndl){var nd=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.34,6),phong('#14B8A6')); nd.position.y=0.27; g.add(nd);}
+      g.position.copy(s.p); g.quaternion.setFromUnitVectors(UP,s.n); put('sistema_secrecao',g,2);
+    });
+  }
+  /* organela de adesão (Mycoplasma): projeção polar com núcleo denso e adesinas na ponta */
+  if(has('organela_adesao')){
+    var s1=segs[segs.length-1], endx=s1.x+L/2+0.77;
+    var nk=new THREE.CapsuleGeometry(0.2,0.25,6,14); nk.rotateZ(Math.PI/2);
+    var neck=new THREE.Mesh(nk,shellMat('#BE185D',0.35,0.6)); neck.position.set(endx+0.1,s1.y,s1.z); put('organela_adesao',neck,2);
+    var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.7,8),phong('#9D174D')); rod.rotation.z=Math.PI/2; rod.position.set(endx-0.15,s1.y,s1.z); put('organela_adesao',rod,3);
+    var ad=[]; for(var i=0;i<14;i++){var a=i/14*TAU, q=(i%2?0.9:0.55); ad.push(V(1,Math.cos(a)*q*0.5,Math.sin(a)*q*0.5).normalize());}
+    put('organela_adesao',instanced(new THREE.ConeGeometry(0.025,0.16,5),phong('#EC4899'),ad.length,function(i,d){
+      d.position.set(endx+0.42,s1.y,s1.z).addScaledVector(ad[i],0.04); d.quaternion.setFromUnitVectors(UP,ad[i]); d.scale.set(1,1,1);
+    }),2);
+  }
+  /* Chlamydia: corpos reticulado (célula principal) e elementar (formas menores e densas) */
+  if(has('corpo_reticulado')&&C.incl){
+    put('corpo_reticulado',shell(1.0,8,20,wireMat('#0369A1',0.16,0.5)),-1);
+    var pr=proxy(new THREE.SphereGeometry(0.55,10,8)); pr.position.set(segs[0].x,0,0); put('corpo_reticulado',pr,3);
+  }
+  if(has('corpo_elementar')&&C.incl){
+    [[1.65,-0.25,0.3],[1.25,1.0,-0.3]].forEach(function(c){
+      var e=new THREE.Mesh(new THREE.SphereGeometry(0.36,18,14),shellMat('#9A3412',0.22,0.5)); e.position.set(c[0],c[1],c[2]);
+      var k=new THREE.Mesh(new THREE.SphereGeometry(0.2,14,10),phong('#7C2D12')); k.position.copy(e.position);
+      put('corpo_elementar',e,1); put('corpo_elementar',k,3);
     });
   }
 
@@ -308,7 +384,7 @@ function build(A){
   /* flagelos: peritríquios (vários pontos) ou polar (um só, no polo +X) */
   if(has('flagelo')){
     var fl=[];
-    if(m3.flagelos==='polar') fl.push({p:V(C.out,0,0),n:V(1,0,0),side:0,pole:true});
+    if(m3.flagelos==='polar') fl.push({p:V(C.tip,0,0),n:V(1,0,0),side:0,pole:true});
     else {
       var nf=m3.n_flagelos||4, base=[[-0.8,0.6],[-0.2,-2.2],[0.5,2.4],[1.0,-0.5],[-1.0,-1.2],[0.0,1.6],[0.8,-1.8],[-0.5,3.0]];
       placeSites(base.slice(0,nf),0.94).forEach(function(s,k){fl.push({p:s.p,n:s.n,side:(k%2?1:-1)});});
@@ -327,7 +403,7 @@ function build(A){
   /* fímbrias e pili: difusos na superfície ou agrupados no polo (pili tipo IV polares) */
   if(has('fimbrias_pili')){
     if(m3.fimbrias==='polar'){
-      var rods=[]; for(var i=0;i<16;i++){var a=i/16*TAU, sp=0.28+0.12*(i%3), n=V(1,Math.cos(a)*sp,Math.sin(a)*sp).normalize(); rods.push({p:V(C.out-0.02,0,0).addScaledVector(n,0.02),n:n});}
+      var rods=[]; for(var i=0;i<16;i++){var a=i/16*TAU, sp=0.28+0.12*(i%3), n=V(1,Math.cos(a)*sp,Math.sin(a)*sp).normalize(); rods.push({p:V(C.tip-0.02,0,0).addScaledVector(n,0.02),n:n});}
       put('fimbrias_pili',instanced(new THREE.CylinderGeometry(0.012,0.012,0.5,5),phong('#DB2777'),rods.length,function(i,d){
         d.position.copy(rods[i].p).addScaledVector(rods[i].n,0.25); d.quaternion.setFromUnitVectors(UP,rods[i].n); d.scale.set(1,1,1);
       }),2);
@@ -438,6 +514,7 @@ function ui(A){
   if(b.caracteristicas_relevantes) f+='<h4>Características relevantes</h4><ul>'+b.caracteristicas_relevantes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   if(b.fatores_virulencia) f+='<h4>Fatores de virulência</h4><ul>'+b.fatores_virulencia.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   if(b.resistencia_intrinseca&&b.resistencia_intrinseca.length) f+='<h4>Resistência intrínseca</h4><ul>'+b.resistencia_intrinseca.map(function(x){return '<li>'+esc(typeof x==='string'?x:(x.texto||x.detalhe||JSON.stringify(x)))+'</li>';}).join('')+'</ul>';
+  if(b.estruturas_ausentes_relevantes&&b.estruturas_ausentes_relevantes.length) f+='<h4>Estruturas que esta espécie não possui</h4><ul>'+b.estruturas_ausentes_relevantes.map(function(x){var e=D.est[x.id];return '<li><b>'+esc(e?e.nome:x.id)+'.</b> '+esc(x.motivo)+'</li>';}).join('')+'</ul>';
   if(b.mecanismos_resistencia) f+='<h4>Principais mecanismos de resistência</h4><ul>'+b.mecanismos_resistencia.map(function(m){var r=D.res[m.id];return '<li><b>'+esc(r?r.nome:m.id)+'.</b> '+esc(m.detalhe)+'</li>';}).join('')+'</ul>';
   if(b.infeccoes_associadas) f+='<h4>Infecções associadas</h4><ul>'+b.infeccoes_associadas.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   if(b.refs&&b.refs.length) f+='<h4>Referências</h4>'+b.refs.map(function(k){return '<p class="rf">'+esc(D.refs[k]||k)+'</p>';}).join('');
