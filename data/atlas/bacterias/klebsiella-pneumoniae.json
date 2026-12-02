@@ -1,0 +1,170 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "klebsiella_pneumoniae",
+  "nome_cientifico": "Klebsiella pneumoniae",
+  "gram": "negativa",
+  "categoria": "gram_negativa",
+  "morfologia": "Bacilo Gram-negativo curto e espesso, encapsulado e imóvel. Cápsula polissacarídica volumosa (antifagocitária).",
+  "arranjo": "Bacilos isolados ou em pares, envoltos por cápsula.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Principalmente OmpK35 e OmpK36."
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "AcrAB-TolC (família RND)."
+    },
+    {
+      "id": "capsula",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Característica marcante; espessura e tipo capsular (antígeno K) variam por cepa."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Biofilme conforme cepa e condição."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pode carregar genes de ESBL e carbapenemases."
+    },
+    {
+      "id": "flagelo",
+      "presente": "ausente",
+      "exibir_por_padrao": false,
+      "nota": "Espécie imóvel."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Fímbrias tipos 1 e 3."
+    }
+  ],
+  "fatores_virulencia": [
+    "Cápsula polissacarídica (antígenos K; fenótipo hipermucoviscoso em cepas hipervirulentas)",
+    "LPS (endotoxina)",
+    "Fímbrias tipos 1 e 3 (adesão e biofilme)",
+    "Sideróforos (enterobactina; yersiniabactina e aerobactina em algumas cepas)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "ESBL, KPC, NDM e OXA-48 descritas."
+    },
+    {
+      "id": "porinas_permeabilidade",
+      "detalhe": "Perda/alteração de OmpK35 e OmpK36."
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "AcrAB-TolC e outros sistemas."
+    },
+    {
+      "id": "alvo_ribossomal",
+      "detalhe": "16S rRNA metilases descritas."
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "Enzimas modificadoras de aminoglicosídeos descritas."
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/parC; qnr."
+    },
+    {
+      "id": "plasmideos",
+      "detalhe": "Plasmídeos com KPC, NDM, OXA-48, ESBL e outros."
+    },
+    {
+      "id": "alteracao_lps",
+      "detalhe": "Inativação de mgrB, PmrAB; mcr."
+    }
+  ],
+  "infeccoes_associadas": [
+    "Pneumonia, incluindo associada à ventilação mecânica",
+    "Infecção do trato urinário",
+    "Bacteremia/sepse",
+    "Infecção intra-abdominal e abscesso hepático",
+    "Infecção de sítio cirúrgico"
+  ],
+  "caracteristicas_relevantes": [
+    "Enterobacterales, fermentadora de lactose",
+    "Resistência intrínseca à ampicilina (beta-lactamase cromossômica)",
+    "Prevalência de ESBL e KPC relevante no Brasil, conforme ficha do PharmaCalc"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "comprimento_esquematico": 1.8,
+    "capsula_espessura": 1.3,
+    "fimbrias": "difuso",
+    "camadas_parede": "fina",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "refs": [
+    "podschun1998",
+    "silhavy2010",
+    "nikaido2003",
+    "li2015",
+    "munita2016"
+  ]
+}

@@ -1070,40 +1070,28 @@ table.brc tr:last-child td{border-bottom:none;}
     <button class="bact-btn" onclick="filterPat('ana',this)">Anaeróbios</button>
   </div>
   <div class="bact-grid">
-    <div class="bact-card" data-cat="neg" onclick="toggleBact(this)">
+    <div class="bact-card" data-bug="klebsiella_pneumoniae" data-cat="neg" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Klebsiella pneumoniae</h3><span>Enterobacterales · Bacilo encapsulado</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
-        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo encapsulado, não-móvel. Cápsula polissacarídica volumosa (antifagocitária). Alta prevalência de ESBL e KPC no Brasil.</div></div>
-        <div class="fb"><div class="fl">Resistências</div><div class="tags"><span class="pill p-re">ESBL (CTX-M)</span><span class="pill p-re">KPC</span><span class="pill p-re">NDM</span><span class="pill p-re">OXA-48</span></div></div>
-        <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>ESBL:</strong> Meropenem, Ertapenem. <strong>KPC/NDM:</strong> Ceftazidima-avibactam, Meropenem-vaborbactam, Polimixinas.</div></div>
-        <div class="fb"><div class="fl">BrCAST — Meropenem</div><div class="tags"><span class="cat-s">S ≤ 2</span><span class="cat-i">I 4–8</span><span class="cat-r">R > 8 mg/L</span></div></div>
+        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo encapsulado, não-móvel. Cápsula polissacarídica volumosa (antifagocitária).</div></div>
       </div>
     </div>
-    <div class="bact-card" data-cat="neg" onclick="toggleBact(this)">
+    <div class="bact-card" data-bug="pseudomonas_aeruginosa" data-cat="neg" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Pseudomonas aeruginosa</h3><span>Não-fermentador · Aeróbio estrito</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
         <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo, móvel (flagelo polar). Pigmentos: piocianina (azul) e pioverdina (verde). Alta capacidade de biofilme e resistência intrínseca.</div></div>
-        <div class="fb"><div class="fl">Resistências</div><div class="tags"><span class="pill p-re">Perda OprD</span><span class="pill p-re">MexAB/MexCD (efluxo)</span><span class="pill p-re">MBL (NDM, VIM)</span><span class="pill p-re">AmpC constitutiva</span></div></div>
-        <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>Sensível:</strong> Pip-tazo, Ceftazidima, Cipro, Amicacina, Meropenem. <strong>MDR:</strong> Ceftolozana-tazobactam, Imipenem-cilastatina-relebactam, Polimixinas.</div></div>
-        <div class="fb"><div class="fl">BrCAST — Meropenem</div><div class="tags"><span class="cat-s">S ≤ 2</span><span class="cat-i">I 4–8</span><span class="cat-r">R > 8 mg/L</span></div></div>
       </div>
     </div>
-    <div class="bact-card" data-cat="neg" onclick="toggleBact(this)">
+    <div class="bact-card" data-bug="acinetobacter_baumannii" data-cat="neg" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Acinetobacter baumannii</h3><span>Não-fermentador · Cocobacilo</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
         <div class="fb"><div class="fl">Morfologia</div><div class="ft">Cocobacilo Gram-negativo, aeróbio, não-móvel. Alta sobrevida em superfícies (semanas). Principal agente de surtos em UTI. Brasil: alta prevalência CRAB.</div></div>
-        <div class="fb"><div class="fl">Resistências</div><div class="tags"><span class="pill p-re">OXA-23/OXA-24</span><span class="pill p-re">NDM</span><span class="pill p-re">AdeABC (efluxo)</span></div></div>
-        <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>Sensível:</strong> Amp-sulbactam, Meropenem, Amicacina. <strong>CRAB:</strong> Polimixinas + sulbactam, Cefiderocol, Tigeciclina (combinação).</div></div>
-        <div class="fb"><div class="fl">BrCAST — Meropenem</div><div class="tags"><span class="cat-s">S ≤ 2</span><span class="cat-i">I 4–8</span><span class="cat-r">R > 8 mg/L</span></div></div>
       </div>
     </div>
     <div class="bact-card" data-bug="escherichia_coli" data-cat="neg" onclick="toggleBact(this)">
       <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Escherichia coli</h3><span>Enterobacterales · Facultativo</span></div><span class="bact-ch">›</span></div>
       <div class="bact-body">
         <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo facultativo, móvel. Principal causa de ITU hospitalar e bacteriemia de foco urinário/abdominal. Alta prevalência de ESBL CTX-M no Brasil.</div></div>
-        <div class="fb"><div class="fl">Resistências</div><div class="tags"><span class="pill p-re">ESBL (CTX-M-15)</span><span class="pill p-re">AmpC plasmidial</span><span class="pill p-re">Carbapenemases (crescente)</span></div></div>
-        <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>ESBL:</strong> Meropenem/Ertapenem. <strong>ITU simples:</strong> Nitrofurantoína, Fosfomicina, SMX-TMP. <strong>Carbapenemase:</strong> Ceftazidima-avibactam.</div></div>
-        <div class="fb"><div class="fl">BrCAST — Meropenem</div><div class="tags"><span class="cat-s">S ≤ 2</span><span class="cat-i">I 4–8</span><span class="cat-r">R > 8 mg/L</span></div></div>
       </div>
     </div>
     <div class="bact-card" data-cat="neg" onclick="toggleBact(this)">
@@ -1112,6 +1100,24 @@ table.brc tr:last-child td{border-bottom:none;}
         <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo aeróbio, móvel. Resistência intrínseca a carbapenêmicos (MBL L1). Selecionado pelo uso de carbapenêmicos de amplo espectro.</div></div>
         <div class="fb"><div class="fl">Resistências</div><div class="tags"><span class="pill p-re">MBL L1 (carbapenêmicos)</span><span class="pill p-re">β-lactamase L2</span><span class="pill p-re">SmeDEF (efluxo)</span></div></div>
         <div class="fb"><div class="fl">Tratamento</div><div class="ft"><strong>1ª linha:</strong> SMX-TMP (escolha). <strong>Alternativas:</strong> Levofloxacino, Minociclina, Ceftazidima-avibactam. <strong>Meropenem:</strong> resistência intrínseca — evitar.</div></div>
+      </div>
+    </div>
+    <div class="bact-card" data-bug="enterobacter_cloacae" data-cat="neg" onclick="toggleBact(this)">
+      <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Enterobacter cloacae (complexo)</h3><span>Enterobacterales · Bacilo móvel</span></div><span class="bact-ch">›</span></div>
+      <div class="bact-body">
+        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo, em geral móvel (flagelos peritríquios), facultativo anaeróbio. Enterobacterales.</div></div>
+      </div>
+    </div>
+    <div class="bact-card" data-bug="proteus_mirabilis" data-cat="neg" onclick="toggleBact(this)">
+      <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Proteus mirabilis</h3><span>Enterobacterales · Urease positivo</span></div><span class="bact-ch">›</span></div>
+      <div class="bact-body">
+        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Bacilo Gram-negativo pleomórfico, muito móvel (numerosos flagelos peritríquios; enxameamento em ágar). Enterobacterales.</div></div>
+      </div>
+    </div>
+    <div class="bact-card" data-bug="neisseria_meningitidis" data-cat="neg" onclick="toggleBact(this)">
+      <div class="bact-head"><div class="gram-b gneg">G–</div><div class="bact-inf"><h3>Neisseria meningitidis</h3><span>Diplococo · Encapsulado</span></div><span class="bact-ch">›</span></div>
+      <div class="bact-body">
+        <div class="fb"><div class="fl">Morfologia</div><div class="ft">Diplococo Gram-negativo (em grão de café, com faces adjacentes achatadas), aeróbio, oxidase positivo, encapsulado.</div></div>
       </div>
     </div>
     <div class="bact-card" data-cat="pos" onclick="toggleBact(this)">

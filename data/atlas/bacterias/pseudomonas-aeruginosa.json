@@ -1,0 +1,158 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "pseudomonas_aeruginosa",
+  "nome_cientifico": "Pseudomonas aeruginosa",
+  "gram": "negativa",
+  "categoria": "gram_negativa",
+  "morfologia": "Bacilo Gram-negativo reto ou levemente curvo, móvel por flagelo polar único, aeróbio estrito (não fermentador).",
+  "arranjo": "Bacilos isolados ou em pares.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "OprF (principal) e OprD (via de entrada de carbapenêmicos); membrana externa de baixa permeabilidade."
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "MexAB-OprM e outros sistemas RND."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Alginato/biofilme (fenótipo mucoide em infecção crônica)."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Pode carregar genes de resistência."
+    },
+    {
+      "id": "flagelo",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Flagelo polar único; cepas de infecção crônica podem perder a motilidade."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Pili tipo IV polares (motilidade por contração, adesão)."
+    }
+  ],
+  "fatores_virulencia": [
+    "Flagelo e pili tipo IV (motilidade e adesão)",
+    "LPS (endotoxina)",
+    "Formação de biofilme (alginato em cepas mucoides)",
+    "Sistema de secreção do tipo III (ExoS, ExoU, entre outras)",
+    "Piocianina e outras exoenzimas/exotoxinas (elastase, exotoxina A)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "AmpC cromossômica induzível; metalo-beta-lactamases (VIM, IMP, NDM) em cepas."
+    },
+    {
+      "id": "porinas_permeabilidade",
+      "detalhe": "Perda de OprD: resistência ao imipenem."
+    },
+    {
+      "id": "efluxo",
+      "detalhe": "MexAB-OprM, MexCD-OprJ, MexXY-OprM."
+    },
+    {
+      "id": "modificacao_enzimatica",
+      "detalhe": "Enzimas modificadoras de aminoglicosídeos descritas."
+    },
+    {
+      "id": "topoisomerases",
+      "detalhe": "Mutações em gyrA/parC, frequentemente combinadas com efluxo."
+    },
+    {
+      "id": "alteracao_lps",
+      "detalhe": "Alterações em PmrAB/PhoPQ."
+    }
+  ],
+  "infeccoes_associadas": [
+    "Pneumonia associada à ventilação mecânica",
+    "Infecção respiratória crônica em fibrose cística",
+    "Infecção do trato urinário associada a cateter",
+    "Infecção de queimaduras e feridas",
+    "Bacteremia/sepse",
+    "Otite externa e ceratite"
+  ],
+  "caracteristicas_relevantes": [
+    "Não fermentadora, oxidase positiva",
+    "Produz piocianina (pigmento azul-esverdeado)",
+    "Resistência intrínseca a várias classes (baixa permeabilidade da membrana externa e efluxo constitutivo)"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "comprimento_esquematico": 2.4,
+    "flagelos": "polar",
+    "fimbrias": "polar",
+    "camadas_parede": "fina",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "refs": [
+    "lister2009",
+    "silhavy2010",
+    "nikaido2003",
+    "li2015",
+    "munita2016"
+  ]
+}

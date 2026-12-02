@@ -47,6 +47,11 @@
           "especie": "mycobacterium_tuberculosis",
           "detalhe": "Beta-lactamase cromossômica (BlaC).",
           "confianca": "media"
+        },
+        {
+          "especie": "proteus_mirabilis",
+          "detalhe": "ESBL (TEM, CTX-M) e AmpC plasmidial descritas.",
+          "confianca": "media"
         }
       ],
       "refs": [
@@ -381,6 +386,11 @@
           "especie": "acinetobacter_baumannii",
           "detalhe": "Alterações em PmrAB; perda de LPS em cepas.",
           "confianca": "alta"
+        },
+        {
+          "especie": "proteus_mirabilis",
+          "detalhe": "Resistência intrínseca à polimixina B e à colistina, associada a modificações do LPS.",
+          "confianca": "media"
         }
       ],
       "refs": [

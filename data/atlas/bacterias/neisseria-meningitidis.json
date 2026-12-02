@@ -1,0 +1,128 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "neisseria_meningitidis",
+  "nome_cientifico": "Neisseria meningitidis",
+  "gram": "negativa",
+  "categoria": "gram_negativa",
+  "morfologia": "Diplococo Gram-negativo (em grão de café, com faces adjacentes achatadas), aeróbio, oxidase positivo, encapsulado.",
+  "arranjo": "Diplococos.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Contém lipooligossacarídeo (LOS) em vez de LPS com antígeno O."
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "PorA e PorB."
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "A PBP2 é codificada por penA."
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "MtrCDE (família RND)."
+    },
+    {
+      "id": "capsula",
+      "presente": "variavel",
+      "exibir_por_padrao": true,
+      "nota": "Cápsula polissacarídica (sorogrupos A, B, C, W, X, Y); cepas invasivas são encapsuladas."
+    },
+    {
+      "id": "flagelo",
+      "presente": "ausente",
+      "exibir_por_padrao": false,
+      "nota": "Espécie sem flagelos."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Pili tipo IV (adesão ao epitélio da nasofaringe)."
+    }
+  ],
+  "fatores_virulencia": [
+    "Cápsula polissacarídica (sorogrupos)",
+    "Pili tipo IV (adesão)",
+    "LOS (endotoxina)",
+    "Adesinas Opa e Opc",
+    "Evasão do complemento (proteína de ligação ao fator H)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "pbp_alterada",
+      "detalhe": "Alteração de PBP2 (penA) com sensibilidade diminuída à penicilina."
+    }
+  ],
+  "infeccoes_associadas": [
+    "Meningite",
+    "Meningococcemia/sepse",
+    "Colonização assintomática da nasofaringe"
+  ],
+  "caracteristicas_relevantes": [
+    "Diplococo Gram-negativo, oxidase positivo",
+    "Transmissão por gotículas respiratórias"
+  ],
+  "modelo_3d": {
+    "forma": "diplococo",
+    "fimbrias": "difuso",
+    "camadas_parede": "fina",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "refs": [
+    "stephens2007",
+    "silhavy2010",
+    "nikaido2003",
+    "li2015",
+    "munita2016"
+  ]
+}

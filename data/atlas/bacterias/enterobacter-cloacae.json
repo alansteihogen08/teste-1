@@ -1,0 +1,139 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "enterobacter_cloacae",
+  "nome_cientifico": "Enterobacter cloacae (complexo)",
+  "gram": "negativa",
+  "categoria": "gram_negativa",
+  "morfologia": "Bacilo Gram-negativo, em geral móvel (flagelos peritríquios), facultativo anaeróbio. Enterobacterales.",
+  "arranjo": "Bacilos isolados ou em pares.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "AcrAB-TolC (família RND)."
+    },
+    {
+      "id": "capsula",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Biofilme conforme cepa e condição."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "flagelo",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Flagelos peritríquios em cepas móveis."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    }
+  ],
+  "fatores_virulencia": [
+    "Formação de biofilme",
+    "LPS (endotoxina)",
+    "Fímbrias e flagelos (adesão e motilidade)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "AmpC cromossômica induzível (desrepressão por mutação)."
+    },
+    {
+      "id": "porinas_permeabilidade",
+      "detalhe": "Redução de porinas associada a resistência a carbapenêmicos junto com AmpC."
+    }
+  ],
+  "infeccoes_associadas": [
+    "Infecção do trato urinário",
+    "Pneumonia hospitalar",
+    "Bacteremia/sepse",
+    "Infecção de sítio cirúrgico",
+    "Infecções associadas a dispositivos"
+  ],
+  "caracteristicas_relevantes": [
+    "Enterobacterales; patógeno oportunista de ambiente hospitalar",
+    "AmpC cromossômica induzível: ver mecanismos de resistência"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "comprimento_esquematico": 2.0,
+    "n_flagelos": 4,
+    "camadas_parede": "fina",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "refs": [
+    "davinregli2015",
+    "silhavy2010",
+    "nikaido2003",
+    "li2015",
+    "munita2016"
+  ]
+}

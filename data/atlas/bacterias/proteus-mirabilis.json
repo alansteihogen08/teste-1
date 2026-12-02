@@ -1,0 +1,136 @@
+{
+  "_aviso": "Conteúdo rascunhado pelo assistente; conferir referências antes de publicar. Campos 'presente' descrevem a espécie; 'variavel' indica dependência da cepa.",
+  "id": "proteus_mirabilis",
+  "nome_cientifico": "Proteus mirabilis",
+  "gram": "negativa",
+  "categoria": "gram_negativa",
+  "morfologia": "Bacilo Gram-negativo pleomórfico, muito móvel (numerosos flagelos peritríquios; enxameamento em ágar). Enterobacterales.",
+  "arranjo": "Bacilos isolados; células alongadas durante o enxameamento.",
+  "estruturas": [
+    {
+      "id": "membrana_externa",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "porinas",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "espaco_periplasmatico",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "parede_peptidoglicano",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "pbps",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "membrana_citoplasmatica",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "citoplasma",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_30s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "ribossomo_50s",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "nucleoide",
+      "presente": "sempre",
+      "exibir_por_padrao": true
+    },
+    {
+      "id": "dhps_dhfr",
+      "presente": "sempre",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "bomba_efluxo",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "AcrAB-TolC (família RND)."
+    },
+    {
+      "id": "glicocalice",
+      "presente": "variavel",
+      "exibir_por_padrao": false,
+      "nota": "Biofilme em cateteres urinários."
+    },
+    {
+      "id": "plasmideo",
+      "presente": "variavel",
+      "exibir_por_padrao": false
+    },
+    {
+      "id": "flagelo",
+      "presente": "sempre",
+      "exibir_por_padrao": true,
+      "nota": "Numerosos flagelos peritríquios (motilidade por enxameamento)."
+    },
+    {
+      "id": "fimbrias_pili",
+      "presente": "sempre",
+      "exibir_por_padrao": false,
+      "nota": "Várias fímbrias (ex.: MR/P), envolvidas na adesão ao trato urinário."
+    }
+  ],
+  "fatores_virulencia": [
+    "Urease (alcaliniza a urina; cálculos de estruvita)",
+    "Flagelos e enxameamento",
+    "Fímbrias (adesão ao uroepitélio)",
+    "Hemolisina e proteases",
+    "LPS (endotoxina)"
+  ],
+  "mecanismos_resistencia": [
+    {
+      "id": "betalactamases",
+      "detalhe": "ESBL (TEM, CTX-M) e AmpC plasmidial descritas."
+    },
+    {
+      "id": "alteracao_lps",
+      "detalhe": "Resistência intrínseca à polimixina B e à colistina, associada a modificações do LPS."
+    }
+  ],
+  "infeccoes_associadas": [
+    "Infecção do trato urinário, sobretudo associada a cateter",
+    "Cálculos urinários de estruvita",
+    "Bacteremia/sepse",
+    "Infecção de feridas"
+  ],
+  "caracteristicas_relevantes": [
+    "Urease positiva",
+    "Resistência intrínseca à polimixina B/colistina e à nitrofurantoína"
+  ],
+  "modelo_3d": {
+    "forma": "bacilo",
+    "comprimento_esquematico": 2.4,
+    "n_flagelos": 8,
+    "camadas_parede": "fina",
+    "notas": "Modelo esquemático: tamanhos relativos e posições das estruturas não são proporcionais."
+  },
+  "refs": [
+    "armbruster2012",
+    "silhavy2010",
+    "nikaido2003",
+    "li2015",
+    "munita2016"
+  ]
+}

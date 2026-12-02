@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v18';
+const CACHE = 'pharmacalc-v19';
  
 const ASSETS = [
   './',
@@ -17,7 +17,13 @@ const ASSETS = [
   'data/atlas/estruturas.json',
   'data/atlas/resistencia.json',
   'data/atlas/referencias.json',
-  'data/atlas/bacterias/escherichia-coli.json'
+  'data/atlas/bacterias/escherichia-coli.json',
+  'data/atlas/bacterias/klebsiella-pneumoniae.json',
+  'data/atlas/bacterias/pseudomonas-aeruginosa.json',
+  'data/atlas/bacterias/acinetobacter-baumannii.json',
+  'data/atlas/bacterias/enterobacter-cloacae.json',
+  'data/atlas/bacterias/proteus-mirabilis.json',
+  'data/atlas/bacterias/neisseria-meningitidis.json'
 ];
  
 // Instalação: cacheia todos os assets
