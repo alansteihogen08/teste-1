@@ -36,3 +36,11 @@ NÃO sobrescrever. Mesclar por id (estruturas e mecanismos novos; espécies nova
 
 ## Gram-negativas adicionadas no repositório (2026-12-02)
 Klebsiella pneumoniae, Pseudomonas aeruginosa, Acinetobacter baumannii, Enterobacter cloacae, Proteus mirabilis e Neisseria meningitidis estão em `bacterias/`. Proteus mirabilis foi acrescentado a `betalactamases` e `alteracao_lps` em resistencia.json (conferir).
+
+## Etapa 3 — camada de fármacos (2026-12-04)
+Botão "Fármacos" no card 3D (`js/atlas-bact.js`; lê `data/atlas/alvos.json`):
+- Lista os antimicrobianos agrupados por alvo; ao tocar, destaca no modelo as estruturas-alvo na espécie, mostra mecanismo/efeito do alvo, mecanismos de resistência da espécie ligados àquele alvo (`alvo_afetado` em resistencia.json) e atalho para a ficha do fármaco.
+- Um alvo só é listado se todas as suas estruturas existem na espécie e o Gram é compatível (`gram_aplicavel`). Em Gram indeterminado entram só alvos de uso amplo (neg+pos). Alvos com observação "restrita a anaeróbios" só aparecem para anaeróbios estritos.
+- "Resistência intrínseca" é sinalizada por comparação de texto com `resistencia_intrinseca` da ficha da espécie (termos de classe em `DRUG_TERMS`). Só aparece o que já está escrito na ficha; a ausência do alerta NÃO significa atividade clínica.
+- A lista mostra onde o fármaco atua, NÃO é lista de espectro. Cruzamento com o espectro das fichas (bulas) fica para etapa posterior.
+- A disponibilidade da ficha é checada em tempo real (existência de `data/<classe>.json`); `json_disponivel` em alvos.json é só valor inicial e pode estar defasado.

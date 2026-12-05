@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v21';
+const CACHE = 'pharmacalc-v22';
  
 const ASSETS = [
   './',
@@ -17,6 +17,7 @@ const ASSETS = [
   'data/atlas/estruturas.json',
   'data/atlas/resistencia.json',
   'data/atlas/referencias.json',
+  'data/atlas/alvos.json',
   'data/atlas/bacterias/escherichia-coli.json',
   'data/atlas/bacterias/klebsiella-pneumoniae.json',
   'data/atlas/bacterias/pseudomonas-aeruginosa.json',

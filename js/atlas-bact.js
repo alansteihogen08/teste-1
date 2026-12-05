@@ -52,9 +52,10 @@ function load(bug,A){
     jget('data/atlas/bacterias/'+file+'.json'),
     jget('data/atlas/estruturas.json'),
     jget('data/atlas/resistencia.json'),
-    jget('data/atlas/referencias.json')
+    jget('data/atlas/referencias.json'),
+    jget('data/atlas/alvos.json').catch(function(){return {alvos:{}};}) // camada de fármacos (etapa 3): se falhar, o resto do Atlas segue
   ]).then(function(r){
-    D.bug=r[0]; D.est=r[1].estruturas; D.res=r[2].mecanismos; D.refs=r[3].referencias||{};
+    D.bug=r[0]; D.est=r[1].estruturas; D.res=r[2].mecanismos; D.refs=r[3].referencias||{}; D.alvos=r[4].alvos||{};
     D.spec={}; D.default={};
     D.bug.estruturas.forEach(function(e){
       if(e.presente==='ausente'||!META[e.id]||!D.est[e.id]) return; // não representar o que não existe na espécie
@@ -466,27 +467,150 @@ var CSS='\
 .fc .sci{font-size:14px;font-weight:800;font-style:italic;color:var(--navy)}\
 .fc .gm{display:inline-block;font-size:9px;font-weight:800;background:#E0F2FE;color:var(--ac);border-radius:6px;padding:2px 7px;margin-left:6px;font-style:normal}\
 .fc .rf{font-size:10px;color:var(--mu);line-height:1.5}\
-.fc .dr{font-size:10px;color:var(--mu);background:var(--s2);border-radius:8px;padding:6px 8px;margin-top:.7rem}';
+.fc .dr{font-size:10px;color:var(--mu);background:var(--s2);border-radius:8px;padding:6px 8px;margin-top:.7rem}\
+.dg{margin:.8rem 0 .15rem}.dg b{display:block;font-size:11px;font-weight:800;color:var(--navy);line-height:1.3}.dg span{font-size:9.5px;color:var(--mu);line-height:1.4}\
+.bdg{font-size:8.5px;font-weight:800;border-radius:6px;padding:2px 6px;flex-shrink:0;background:var(--s2);color:var(--mu);white-space:nowrap}\
+.bdg.ok{background:#DCFCE7;color:#166534}.bdg.wn{background:#FEF3C7;color:#92400E}\
+.nd{font-size:10px;line-height:1.5;color:var(--mu);background:var(--s2);border-radius:8px;padding:6px 8px;margin:.1rem 0 .2rem}\
+.sheet .wr{margin-top:.45rem;font-size:10.5px;line-height:1.5;background:rgba(251,191,36,.14);color:#FDE68A;border-radius:8px;padding:6px 8px}\
+.sheet ul.dl{padding-left:1rem;margin-top:.25rem}.sheet ul.dl li{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.85)}\
+.sheet .fx2{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}';
+
+/* ───────── Etapa 3: camada de fármacos (antimicrobiano → alvo → estruturas desta espécie) ───────── */
+/* termos de classe usados só para sinalizar resistência intrínseca JÁ descrita na ficha da espécie (comparação por texto, sem acentos) */
+var BL=['beta-lact'];
+var DRUG_TERMS={
+  ampicilina:BL.concat('penicilina'), oxacilina:BL.concat('penicilina'), piperacilina_tazobactam:BL.concat('penicilina'),
+  ceftriaxona:BL.concat('cefalosporina'), cefepima:BL.concat('cefalosporina'), cefazolina:BL.concat('cefalosporina'), ceftazidima_avibactam:BL.concat('cefalosporina'),
+  meropenem:BL.concat('carbapen'), ertapenem:BL.concat('carbapen'), aztreonam:BL.concat('monobactam'),
+  amicacina:['aminoglicos'], gentamicina:['aminoglicos'],
+  azitromicina:['macrolide'], claritromicina:['macrolide'], eritromicina:['macrolide'],
+  ciprofloxacino:['quinolona'], levofloxacino:['quinolona'], moxifloxacino:['quinolona'],
+  vancomicina:['glicopeptideo'], teicoplanina:['glicopeptideo'],
+  polimixina_b:['polimixina'], colistina:['polimixina'],
+  doxiciclina:['tetraciclina'], minociclina:['tetraciclina'], tigeciclina:['tetraciclina','glicilciclina'],
+  sulfametoxazol_trimetoprima:['sulfonamida','trimetoprima','smx-tmp'],
+  clindamicina:['lincosamida'], linezolida:['oxazolidinona']
+};
+function norm(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function drugName(d){return d==='polimixina_b'?'Polimixina B':d.charAt(0).toUpperCase()+d.slice(1).replace(/_/g,'-');}
+function riText(x){return typeof x==='string'?x:(x&&(x.texto||x.detalhe))||'';}
+
+/* o alvo se aplica à espécie se todas as suas estruturas existem nela e (quando o Gram é conhecido) o Gram é compatível */
+function gramCode(){var g=D.bug.gram; return g==='positiva'?'pos':g==='negativa'?'neg':null;}
+function anaerobioEstrito(){return /anaerobio[ _]estrito/.test(norm(JSON.stringify(D.bug)));}
+function soAnaerobios(a){return (a.observacoes||[]).some(function(o){return norm(o).indexOf('restrita a anaerobios')>=0;});}
+function alvoAplica(a){
+  if(!a.estruturas||!a.estruturas.every(function(e){return D.spec[e];})) return false;
+  if(soAnaerobios(a)&&!anaerobioEstrito()) return false;   // ex.: nitroimidazólicos só em anaeróbios estritos
+  var gc=gramCode(), g=a.gram_aplicavel||[];
+  if(gc) return g.indexOf(gc)>=0;
+  return g.indexOf('neg')>=0&&g.indexOf('pos')>=0;          // Gram indeterminado: só alvos de uso amplo (exclui os restritos a um Gram)
+}
+function intrinsecas(drug){
+  var terms=(DRUG_TERMS[drug]||[]).concat(drug.split('_').filter(function(t){return t.length>=5;}));
+  return (D.bug.resistencia_intrinseca||[]).map(riText).filter(function(t){var n=norm(t);return t&&terms.some(function(k){return n.indexOf(k)>=0;});});
+}
+function drugGroups(){
+  var out=[];
+  Object.keys(D.alvos||{}).forEach(function(id){
+    var a=D.alvos[id]; if(!alvoAplica(a)) return;
+    out.push({id:id,a:a,drugs:a.farmacos.map(function(f){return {classe:f.classe,droga:f.droga,flag:f.json_disponivel,ri:intrinsecas(f.droga)};})});
+  });
+  return out;
+}
+var FILE_OK={}; // classe -> existe data/<classe>.json? (o json_disponivel de alvos.json pode estar defasado)
+function checkClass(c){
+  if(c in FILE_OK) return Promise.resolve(FILE_OK[c]);
+  return fetch('data/'+c.replace(/_/g,'-')+'.json').then(function(r){return r.ok;}).catch(function(){return false;}).then(function(ok){FILE_OK[c]=ok;return ok;});
+}
+function fichaOk(f){return (f.classe in FILE_OK)?FILE_OK[f.classe]:!!f.flag;}
+
+function drugSheet(alvoId,dr){
+  var a=D.alvos[alvoId], b=D.bug, nm=drugName(dr.droga);
+  var h='<span class="vp">Fármaco × alvo × '+esc(b.nome_cientifico)+'</span><h2>'+esc(nm)+' — '+esc(a.nome)+'</h2><p>'+esc(a.mecanismo)+'</p>';
+  if(a.efeito) h+='<div class="sl"><b>Efeito:</b> '+esc(a.efeito)+'</div>';
+  h+='<div class="sl"><b>Estruturas-alvo nesta espécie:</b> '+a.estruturas.map(function(e){return esc(D.est[e].nome);}).join(' · ')+' (em destaque no modelo)</div>';
+  var ri=intrinsecas(dr.droga);
+  if(ri.length) h+='<div class="wr"><b>Resistência intrínseca descrita para a espécie:</b><br>'+ri.map(esc).join('<br>')+'</div>';
+  var mec=(b.mecanismos_resistencia||[]).filter(function(m){var r=D.res[m.id];return r&&String(r.alvo_afetado||'').split('/').indexOf(alvoId)>=0;});
+  if(mec.length) h+='<div class="sl"><b>Mecanismos de resistência relacionados a este alvo:</b></div><ul class="dl">'+mec.map(function(m){var r=D.res[m.id];return '<li><b>'+esc(r.nome)+'.</b> '+esc(m.detalhe)+'</li>';}).join('')+'</ul>';
+  var amplos=(b.mecanismos_resistencia||[]).filter(function(m){var r=D.res[m.id];return r&&r.alvo_afetado==='varia';});
+  if(amplos.length) h+='<div class="sl">Mecanismos de alcance amplo descritos na espécie (podem afetar vários fármacos): '+amplos.map(function(m){return esc(D.res[m.id].nome);}).join(' · ')+'.</div>';
+  if(a.observacoes&&a.observacoes.length) h+='<ul class="dl">'+a.observacoes.map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>';
+  if(!gramCode()) h+='<div class="sl">Gram indeterminado: a aplicação do alvo foi deduzida apenas pelas estruturas presentes nesta espécie.</div>';
+  var ok=fichaOk(dr);
+  h+='<div class="fx2"><a class="fp'+(ok?'':' off')+'" data-c="'+esc(dr.classe)+'" data-d="'+esc(dr.droga)+'" href="index.html?ficha='+esc(dr.classe)+':'+esc(dr.droga)+'">'+(ok?'Abrir ficha de '+esc(nm):'Ficha de '+esc(nm)+' ainda não disponível')+'</a></div>';
+  if(a.refs&&a.refs.length) h+='<div class="sl">Refs.: '+a.refs.map(refShort).join(' · ')+'</div>';
+  h+='<div class="sl">Alvo presente na espécie não equivale a atividade clínica: conferir espectro, CIM/BrCAST e antibiograma. Conteúdo em revisão pelo farmacêutico.</div>';
+  return h;
+}
 
 function ui(A){
   var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
   var stage=A.stageEl;
   var top=document.createElement('div'); top.className='atlas-top';
-  top.innerHTML='<button class="tool" id="a-est">Estruturas</button><button class="tool" id="a-fic">Ficha</button>';
+  top.innerHTML='<button class="tool" id="a-est">Estruturas</button><button class="tool" id="a-drg">Fármacos</button><button class="tool" id="a-fic">Ficha</button>';
   stage.appendChild(top);
   var ovE=document.createElement('div'); ovE.className='atlas-ov'; ovE.id='a-ovE';
   var ovF=document.createElement('div'); ovF.className='atlas-ov'; ovF.id='a-ovF';
-  stage.appendChild(ovE); stage.appendChild(ovF);
+  var ovD=document.createElement('div'); ovD.className='atlas-ov'; ovD.id='a-ovD';
+  stage.appendChild(ovE); stage.appendChild(ovF); stage.appendChild(ovD);
 
   ovE.innerHTML='<header><h3>Estruturas</h3><button id="a-all">Todas</button><button id="a-def">Padrão</button><button id="a-x1">✕</button></header><div class="bd" id="a-listE"></div>';
   ovF.innerHTML='<header><h3>Ficha microbiológica</h3><button id="a-x2">✕</button></header><div class="bd fc" id="a-listF"></div>';
+  ovD.innerHTML='<header><h3>Antimicrobianos × alvos</h3><button id="a-x3">✕</button></header><div class="bd" id="a-listD"></div>';
 
-  function show(ov){ovE.classList.toggle('show',ov===ovE);ovF.classList.toggle('show',ov===ovF);}
-  function hide(){ovE.classList.remove('show');ovF.classList.remove('show');}
+  function show(ov){ovE.classList.toggle('show',ov===ovE);ovF.classList.toggle('show',ov===ovF);ovD.classList.toggle('show',ov===ovD);}
+  function hide(){ovE.classList.remove('show');ovF.classList.remove('show');ovD.classList.remove('show');}
   document.getElementById('a-est').addEventListener('click',function(){ovE.classList.contains('show')?hide():(refresh(),show(ovE));});
   document.getElementById('a-fic').addEventListener('click',function(){ovF.classList.contains('show')?hide():show(ovF);});
+  document.getElementById('a-drg').addEventListener('click',function(){ovD.classList.contains('show')?hide():(renderDrugs(),show(ovD));});
   document.getElementById('a-x1').addEventListener('click',hide);
   document.getElementById('a-x2').addEventListener('click',hide);
+  document.getElementById('a-x3').addEventListener('click',hide);
+
+  /* painel de fármacos: agrupado por alvo; destaca no modelo as estruturas-alvo na espécie */
+  var groups=drugGroups(), drugState=null;
+  var sheetEl=document.getElementById('sheet'), gapEl=document.getElementById('gap'), bodyEl=document.getElementById('sheet-body');
+  function renderDrugs(){
+    var h='<div class="nd">Toque num fármaco para destacar, no modelo, a(s) estrutura(s)-alvo nesta espécie. Esta lista mostra onde cada fármaco atua e se o alvo existe na espécie; não é lista de espectro (fármacos sem atividade clínica, por exemplo por barreira de membrana, também aparecem). Conferir a ficha e o antibiograma.</div>';
+    if(!groups.length) h+='<p style="font-size:11.5px;color:var(--mu)">Sem alvos catalogados aplicáveis a esta espécie.</p>';
+    groups.forEach(function(g,gi){
+      h+='<div class="dg"><b>'+esc(g.a.nome)+'</b><span>'+g.a.estruturas.map(function(e){return esc(D.est[e].nome);}).join(' · ')+'</span></div>';
+      g.drugs.forEach(function(f,fi){
+        var ok=fichaOk(f);
+        h+='<div class="sr"><button class="nm" data-g="'+gi+'" data-f="'+fi+'">'+esc(drugName(f.droga))+(f.ri.length?'<small>⚠ resistência intrínseca descrita na ficha da espécie</small>':'')+'</button>'+(f.ri.length?'<span class="bdg wn">intrínseca</span>':'')+'<span class="bdg'+(ok?' ok':'')+'">'+(ok?'ficha':'sem ficha')+'</span></div>';
+      });
+    });
+    document.getElementById('a-listD').innerHTML=h;
+    var pend={}; groups.forEach(function(g){g.drugs.forEach(function(f){if(!(f.classe in FILE_OK)) pend[f.classe]=1;});});
+    var ks=Object.keys(pend);
+    if(ks.length) Promise.all(ks.map(checkClass)).then(function(){ if(ovD.classList.contains('show')) renderDrugs(); });
+  }
+  document.getElementById('a-listD').addEventListener('click',function(e){
+    var b=e.target.closest('[data-g]'); if(!b) return;
+    var g=groups[+b.getAttribute('data-g')]; activate(g.id,g.drugs[+b.getAttribute('data-f')]);
+  });
+  function activate(alvoId,dr){
+    var B=A.getBuilt(); if(!B) return;
+    hide(); A.select(null);                       // limpa seleção anterior e fecha a ficha de estrutura
+    var a=D.alvos[alvoId], ids=a.estruturas.filter(function(e){return vis[e];});
+    ids.forEach(function(e){ if(vis[e].t===0) vis[e].t=1; }); // revela as estruturas-alvo se estavam ocultas
+    drugState={ids:ids};
+    var t=B.targets[ids[0]]; if(t){ A.orbit.tTarget.copy(t.focus); A.orbit.tDist=t.dist; }
+    bodyEl.innerHTML=drugSheet(alvoId,dr);
+    var lk=bodyEl.querySelector('a.fp');
+    if(lk) lk.addEventListener('click',function(ev){
+      if(window.parent&&window.parent!==window&&typeof window.parent.openDrug==='function'){ev.preventDefault();window.parent.openDrug(null,lk.getAttribute('data-c'),lk.getAttribute('data-d'));}
+    });
+    sheetEl.classList.add('show'); gapEl.classList.add('hide'); sheetEl.scrollTop=0;
+    A.redraw();
+  }
+  function clearDrug(B){
+    if(drugState&&B) drugState.ids.forEach(function(id){ if(B.targets[id]) B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.setHex(0x000000); }); });
+    drugState=null; A.redraw();
+  }
   document.getElementById('a-all').addEventListener('click',function(){D.ids.forEach(function(id){setVisible(A,id,true);});refresh();});
   document.getElementById('a-def').addEventListener('click',function(){D.ids.forEach(function(id){setVisible(A,id,!!D.default[id]);});refresh();});
 
@@ -520,6 +644,16 @@ function ui(A){
   if(b.refs&&b.refs.length) f+='<h4>Referências</h4>'+b.refs.map(function(k){return '<p class="rf">'+esc(D.refs[k]||k)+'</p>';}).join('');
   f+='<div class="dr">'+esc((b.modelo_3d&&b.modelo_3d.notas)||'Modelo esquemático.')+' Conteúdo em revisão pelo farmacêutico; conferir referências antes de uso clínico.</div>';
   document.getElementById('a-listF').innerHTML=f;
+
+  /* pulsa as estruturas-alvo do fármaco ativo (mesmo efeito da seleção); encerra se a ficha do fármaco for fechada ou outra estrutura for selecionada */
+  A.frameHooks.push(function(dt,now){
+    if(!drugState) return;
+    var B=A.getBuilt(); if(!B||A.state.scene!=='atlas') return;
+    if(A.state.sel!==null||!sheetEl.classList.contains('show')){ clearDrug(B); return; }
+    var k=0.3+0.2*Math.sin(now*0.005);
+    drugState.ids.forEach(function(id){ if(B.targets[id]) B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.copy(m.color).multiplyScalar(k); }); });
+    A.redraw();
+  });
 
   /* esmaece estruturas e revela a que for selecionada */
   var last=null;
