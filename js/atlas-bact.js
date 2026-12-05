@@ -53,9 +53,10 @@ function load(bug,A){
     jget('data/atlas/estruturas.json'),
     jget('data/atlas/resistencia.json'),
     jget('data/atlas/referencias.json'),
-    jget('data/atlas/alvos.json').catch(function(){return {alvos:{}};}) // camada de fármacos (etapa 3): se falhar, o resto do Atlas segue
+    jget('data/atlas/alvos.json').catch(function(){return {alvos:{}};}), // camada de fármacos (etapa 3): se falhar, o resto do Atlas segue
+    jget('data/atlas/animacoes/index.json').catch(function(){return {animacoes:[]};}) // etapa 4: pares fármaco x espécie com animação
   ]).then(function(r){
-    D.bug=r[0]; D.est=r[1].estruturas; D.res=r[2].mecanismos; D.refs=r[3].referencias||{}; D.alvos=r[4].alvos||{};
+    D.bug=r[0]; D.est=r[1].estruturas; D.res=r[2].mecanismos; D.refs=r[3].referencias||{}; D.alvos=r[4].alvos||{}; D.anims=r[5].animacoes||[];
     D.spec={}; D.default={};
     D.bug.estruturas.forEach(function(e){
       if(e.presente==='ausente'||!META[e.id]||!D.est[e.id]) return; // não representar o que não existe na espécie
@@ -474,7 +475,8 @@ var CSS='\
 .nd{font-size:10px;line-height:1.5;color:var(--mu);background:var(--s2);border-radius:8px;padding:6px 8px;margin:.1rem 0 .2rem}\
 .sheet .wr{margin-top:.45rem;font-size:10.5px;line-height:1.5;background:rgba(251,191,36,.14);color:#FDE68A;border-radius:8px;padding:6px 8px}\
 .sheet ul.dl{padding-left:1rem;margin-top:.25rem}.sheet ul.dl li{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.85)}\
-.sheet .fx2{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}';
+.sheet .fx2{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}\
+.sheet button.fp{font-family:var(--font);cursor:pointer}';
 
 /* ───────── Etapa 3: camada de fármacos (antimicrobiano → alvo → estruturas desta espécie) ───────── */
 /* termos de classe usados só para sinalizar resistência intrínseca JÁ descrita na ficha da espécie (comparação por texto, sem acentos) */
@@ -526,6 +528,8 @@ function checkClass(c){
 }
 function fichaOk(f){return (f.classe in FILE_OK)?FILE_OK[f.classe]:!!f.flag;}
 
+function animName(dr){var n=dr.droga.replace(/_/g,'-')+'-'+D.bug.id.replace(/_/g,'-'); return (D.anims||[]).indexOf(n)>=0?n:null;}
+
 function drugSheet(alvoId,dr){
   var a=D.alvos[alvoId], b=D.bug, nm=drugName(dr.droga);
   var h='<span class="vp">Fármaco × alvo × '+esc(b.nome_cientifico)+'</span><h2>'+esc(nm)+' — '+esc(a.nome)+'</h2><p>'+esc(a.mecanismo)+'</p>';
@@ -539,8 +543,8 @@ function drugSheet(alvoId,dr){
   if(amplos.length) h+='<div class="sl">Mecanismos de alcance amplo descritos na espécie (podem afetar vários fármacos): '+amplos.map(function(m){return esc(D.res[m.id].nome);}).join(' · ')+'.</div>';
   if(a.observacoes&&a.observacoes.length) h+='<ul class="dl">'+a.observacoes.map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>';
   if(!gramCode()) h+='<div class="sl">Gram indeterminado: a aplicação do alvo foi deduzida apenas pelas estruturas presentes nesta espécie.</div>';
-  var ok=fichaOk(dr);
-  h+='<div class="fx2"><a class="fp'+(ok?'':' off')+'" data-c="'+esc(dr.classe)+'" data-d="'+esc(dr.droga)+'" href="index.html?ficha='+esc(dr.classe)+':'+esc(dr.droga)+'">'+(ok?'Abrir ficha de '+esc(nm):'Ficha de '+esc(nm)+' ainda não disponível')+'</a></div>';
+  var ok=fichaOk(dr), an=animName(dr);
+  h+='<div class="fx2">'+(an?'<button class="fp" type="button" data-an="start" data-name="'+esc(an)+'">▶ Animação do mecanismo</button>':'')+'<a class="fp'+(ok?'':' off')+'" data-c="'+esc(dr.classe)+'" data-d="'+esc(dr.droga)+'" href="index.html?ficha='+esc(dr.classe)+':'+esc(dr.droga)+'">'+(ok?'Abrir ficha de '+esc(nm):'Ficha de '+esc(nm)+' ainda não disponível')+'</a></div>';
   if(a.refs&&a.refs.length) h+='<div class="sl">Refs.: '+a.refs.map(refShort).join(' · ')+'</div>';
   h+='<div class="sl">Alvo presente na espécie não equivale a atividade clínica: conferir espectro, CIM/BrCAST e antibiograma. Conteúdo em revisão pelo farmacêutico.</div>';
   return h;
@@ -571,7 +575,7 @@ function ui(A){
   document.getElementById('a-x3').addEventListener('click',hide);
 
   /* painel de fármacos: agrupado por alvo; destaca no modelo as estruturas-alvo na espécie */
-  var groups=drugGroups(), drugState=null;
+  var groups=drugGroups(), drugState=null, animState=null, lastDrug=null;
   var sheetEl=document.getElementById('sheet'), gapEl=document.getElementById('gap'), bodyEl=document.getElementById('sheet-body');
   function renderDrugs(){
     var h='<div class="nd">Toque num fármaco para destacar, no modelo, a(s) estrutura(s)-alvo nesta espécie. Esta lista mostra onde cada fármaco atua e se o alvo existe na espécie; não é lista de espectro (fármacos sem atividade clínica, por exemplo por barreira de membrana, também aparecem). Conferir a ficha e o antibiograma.</div>';
@@ -594,6 +598,8 @@ function ui(A){
   });
   function activate(alvoId,dr){
     var B=A.getBuilt(); if(!B) return;
+    if(animState) stopAnim(B);
+    lastDrug={alvoId:alvoId,dr:dr};
     hide(); A.select(null);                       // limpa seleção anterior e fecha a ficha de estrutura
     var a=D.alvos[alvoId], ids=a.estruturas.filter(function(e){return vis[e];});
     ids.forEach(function(e){ if(vis[e].t===0) vis[e].t=1; }); // revela as estruturas-alvo se estavam ocultas
@@ -644,6 +650,82 @@ function ui(A){
   if(b.refs&&b.refs.length) f+='<h4>Referências</h4>'+b.refs.map(function(k){return '<p class="rf">'+esc(D.refs[k]||k)+'</p>';}).join('');
   f+='<div class="dr">'+esc((b.modelo_3d&&b.modelo_3d.notas)||'Modelo esquemático.')+' Conteúdo em revisão pelo farmacêutico; conferir referências antes de uso clínico.</div>';
   document.getElementById('a-listF').innerHTML=f;
+
+
+  /* ───────── Etapa 4: animação didática passo a passo ─────────
+     Formato: data/atlas/animacoes/<farmaco>-<especie>.json com passos[{titulo,texto,estruturas:[ids]}].
+     Em cada passo: câmera foca a 1ª estrutura, as estruturas do passo pulsam e as "moléculas" do fármaco se deslocam até ela. */
+  function stopAnim(B){
+    var S=animState; if(!S) return; animState=null;
+    if(S.grp){ if(B) B.root.remove(S.grp); S.meshes.forEach(function(m){m.geometry.dispose();}); S.mat.dispose(); }
+    if(B) Object.keys(B.targets).forEach(function(id){ B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.setHex(0x000000); }); });
+    A.redraw();
+  }
+  function renderAnim(){
+    var S=animState, st=S.steps[S.i], n=S.steps.length, nm=drugName(lastDrug.dr.droga);
+    var refs=(S.an.refs&&S.an.refs.length)?' Refs.: '+S.an.refs.map(refShort).join(' · ')+'.':'';
+    bodyEl.innerHTML='<span class="vp">Animação didática · passo '+(S.i+1)+' de '+n+'</span><h2>'+esc(nm)+' em '+esc(D.bug.nome_cientifico)+'</h2><p><b>'+esc(st.titulo)+'.</b> '+esc(st.texto)+'</p>'
+      +'<div class="fx2"><button class="fp" type="button" data-an="prev">◀ Anterior</button><button class="fp" type="button" data-an="play">'+(S.playing?'❚❚ Pausar':(S.i===n-1?'↺ Reiniciar':'▶ Continuar'))+'</button><button class="fp" type="button" data-an="next">Próximo ▶</button><button class="fp" type="button" data-an="exit">Voltar ao fármaco</button></div>'
+      +'<div class="sl">Representação didática: não é simulação molecular nem escala real. Conteúdo em revisão pelo farmacêutico.'+refs+'</div>';
+    sheetEl.scrollTop=0;
+  }
+  /* ponto onde o fármaco "está" em cada estrutura: camadas do envelope = raio da casca no topo do corte (z=0); interior = centro da estrutura */
+  var SHELL_R={capsula:1.05,glicocalice:1.07,camada_s:1.0,membrana_externa:0.94,porinas:0.94,micomembrana:0.94,espaco_periplasmatico:0.91,parede_micobacteriana:0.88,acidos_teicoicos:0.88,parede_peptidoglicano:0.84,pbps:0.82,membrana_citoplasmatica:0.77};
+  function waypoint(id){
+    var s0=geom().segs[0], r=SHELL_R[id];
+    if(r!==undefined) return A.V(s0.x,s0.y+r,0);
+    var box=new A.THREE.Box3(), any=false, g=grp[id], c=A.V(s0.x,s0.y,0);
+    if(g){ g.traverse(function(o){ if(o.isMesh){ box.expandByObject(o); any=true; } }); }
+    if(any){ box.getCenter(c); c.z=0; }
+    return c;
+  }
+  function goStep(i){
+    var S=animState, B=A.getBuilt(); if(!S||!B) return;
+    i=Math.max(0,Math.min(S.steps.length-1,i)); var st=S.steps[i];
+    Object.keys(B.targets).forEach(function(id){ B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.setHex(0x000000); }); });
+    S.i=i; S.ids=(st.estruturas||[]).filter(function(id){return B.targets[id]&&vis[id];});
+    S.ids.forEach(function(id){ if(vis[id].t===0) vis[id].t=1; });
+    var f=S.ids.length?waypoint(S.ids[0]):null;
+    if(!S.pos) S.pos=(f||A.V(0,0,0)).clone().add(A.V(0,1.6,0)); // começa fora da célula (lado do corte), de onde o fármaco chega
+    S.from=S.pos.clone(); S.to=f||S.from.clone(); S.t0=S.tStep=performance.now();
+    if(S.ids.length){ var t=B.targets[S.ids[0]]; A.orbit.tTarget.copy(t.focus); A.orbit.tDist=t.dist; }
+    renderAnim(); A.redraw();
+  }
+  function startAnim(name){
+    var B=A.getBuilt(); if(!B||!lastDrug) return;
+    jget('data/atlas/animacoes/'+name+'.json').then(function(an){
+      if(!an.passos||!an.passos.length||animState) return;
+      if(drugState) clearDrug(B);
+      var THREE=A.THREE, grp3=new THREE.Group(); B.root.add(grp3);
+      var mat=new THREE.MeshPhongMaterial({color:0xF59E0B,emissive:0x8A4B00,shininess:60,transparent:true,opacity:0.95,depthTest:false});
+      var offs=[[0,0,0],[.12,.08,0],[-.1,.1,.06],[.05,-.12,.05],[-.08,-.07,-.08]];
+      var meshes=offs.map(function(){var m=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),mat); m.renderOrder=30; grp3.add(m); return m;});
+      animState={an:an,steps:an.passos,i:0,playing:true,grp:grp3,mat:mat,meshes:meshes,offs:offs,pos:null,from:null,to:null,t0:0,tStep:0,ids:[]};
+      goStep(0);
+    }).catch(function(e){console.error(e);});
+  }
+  bodyEl.addEventListener('click',function(e){
+    var b=e.target.closest('[data-an]'); if(!b) return;
+    var k=b.getAttribute('data-an'), S=animState;
+    if(k==='start'){ startAnim(b.getAttribute('data-name')); return; }
+    if(!S) return;
+    if(k==='next') goStep(S.i+1);
+    else if(k==='prev') goStep(S.i-1);
+    else if(k==='play'){ if(!S.playing&&S.i===S.steps.length-1){ S.playing=true; goStep(0); } else { S.playing=!S.playing; S.tStep=performance.now(); renderAnim(); } }
+    else if(k==='exit'){ stopAnim(A.getBuilt()); if(lastDrug) activate(lastDrug.alvoId,lastDrug.dr); }
+  });
+  A.frameHooks.push(function(dt,now){
+    var S=animState; if(!S) return;
+    var B=A.getBuilt(); if(!B||A.state.scene!=='atlas') return;
+    if(A.state.sel!==null||!sheetEl.classList.contains('show')){ stopAnim(B); return; }
+    var k=0.3+0.2*Math.sin(now*0.005), pn=performance.now();
+    S.ids.forEach(function(id){ B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.copy(m.color).multiplyScalar(k); }); });
+    var u=Math.min(1,(pn-S.t0)/1400), e=u*u*(3-2*u);
+    S.pos.copy(S.from).lerp(S.to,e);
+    S.meshes.forEach(function(m,j){ var o=S.offs[j], w=now*0.003+j; m.position.set(S.pos.x+o[0]+0.03*Math.sin(w),S.pos.y+o[1]+0.03*Math.cos(w*1.3),S.pos.z+o[2]); });
+    if(S.playing&&pn-S.tStep>6500){ if(S.i<S.steps.length-1) goStep(S.i+1); else { S.playing=false; renderAnim(); } }
+    A.redraw();
+  });
 
   /* pulsa as estruturas-alvo do fármaco ativo (mesmo efeito da seleção); encerra se a ficha do fármaco for fechada ou outra estrutura for selecionada */
   A.frameHooks.push(function(dt,now){

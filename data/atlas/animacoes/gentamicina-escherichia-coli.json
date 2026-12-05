@@ -1,0 +1,68 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão.",
+  "id": "gentamicina_escherichia_coli",
+  "bacteria": "escherichia_coli",
+  "farmaco": {
+    "classe": "gentamicina",
+    "droga": "gentamicina"
+  },
+  "alvo": "ribossomo_30s",
+  "estruturas_destaque": [
+    "membrana_externa",
+    "espaco_periplasmatico",
+    "membrana_citoplasmatica",
+    "ribossomo_30s"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Interação com a membrana externa",
+      "acao": "fármaco catiônico se aproxima do LPS",
+      "estruturas": [
+        "membrana_externa"
+      ],
+      "texto": "O aminoglicosídeo é policatiônico e interage com o LPS, de carga negativa, deslocando cátions que estabilizam a membrana externa. Isso aumenta a permeabilidade e favorece a própria entrada do fármaco."
+    },
+    {
+      "n": 2,
+      "titulo": "Travessia do periplasma",
+      "acao": "fármaco atravessa o espaço periplasmático",
+      "estruturas": [
+        "espaco_periplasmatico"
+      ],
+      "texto": "Depois de cruzar a membrana externa, o fármaco chega ao periplasma e segue para a membrana interna."
+    },
+    {
+      "n": 3,
+      "titulo": "Transporte pela membrana interna",
+      "acao": "entrada dependente de energia",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "A passagem pela membrana citoplasmática depende de energia (gradiente eletroquímico gerado na respiração aeróbia). Por isso a atividade é reduzida em anaeróbios e em meio ácido ou com baixo oxigênio."
+    },
+    {
+      "n": 4,
+      "titulo": "Ligação ao ribossomo 30S",
+      "acao": "fármaco se liga ao rRNA 16S",
+      "estruturas": [
+        "ribossomo_30s"
+      ],
+      "texto": "No citoplasma o fármaco se liga à subunidade 30S, no rRNA 16S (sítio A), interferindo na leitura do mRNA."
+    },
+    {
+      "n": 5,
+      "titulo": "Proteínas anômalas e morte celular",
+      "acao": "síntese proteica errada e dano à membrana",
+      "estruturas": [
+        "ribossomo_30s",
+        "membrana_citoplasmatica"
+      ],
+      "texto": "A leitura incorreta gera proteínas aberrantes; parte delas se insere na membrana e aumenta a permeabilidade, o que leva a mais entrada de fármaco. O efeito é bactericida e concentração-dependente (por isso o interesse em Cmax/CIM)."
+    }
+  ],
+  "refs": [
+    "kohanski2010",
+    "nikaido2003"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_nota": "Lista dos arquivos de animação (sem extensão). O Atlas só oferece o botão de animação para pares fármaco x espécie listados aqui.",
+  "animacoes": [
+    "ceftriaxona-escherichia-coli",
+    "gentamicina-escherichia-coli",
+    "ciprofloxacino-escherichia-coli"
+  ]
+}

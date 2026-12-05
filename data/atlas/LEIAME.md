@@ -44,3 +44,10 @@ Botão "Fármacos" no card 3D (`js/atlas-bact.js`; lê `data/atlas/alvos.json`):
 - "Resistência intrínseca" é sinalizada por comparação de texto com `resistencia_intrinseca` da ficha da espécie (termos de classe em `DRUG_TERMS`). Só aparece o que já está escrito na ficha; a ausência do alerta NÃO significa atividade clínica.
 - A lista mostra onde o fármaco atua, NÃO é lista de espectro. Cruzamento com o espectro das fichas (bulas) fica para etapa posterior.
 - A disponibilidade da ficha é checada em tempo real (existência de `data/<classe>.json`); `json_disponivel` em alvos.json é só valor inicial e pode estar defasado.
+
+## Etapa 4 — animações didáticas (2026-12-04)
+- Botão "▶ Animação do mecanismo" na ficha do fármaco, só para pares listados em `animacoes/index.json` (nome do arquivo = `<farmaco>-<especie>`, com hífens).
+- Formato (`animacoes/*.json`): `passos[{n,titulo,acao,texto,estruturas:[ids de estruturas.json]}]`, `refs`, `_aviso`. O campo `estruturas` por passo é opcional: define o que pulsa, o foco da câmera e para onde as "moléculas" do fármaco se deslocam (a 1ª estrutura da lista).
+- Controles: anterior, pausar/continuar (avanço automático a cada ~6,5 s), próximo, voltar ao fármaco. Tocar numa estrutura ou fechar a ficha encerra a animação.
+- Animações existentes (todas *E. coli*): ceftriaxona (PBPs), gentamicina (30S), ciprofloxacino (girase). Gentamicina e ciprofloxacino são rascunhos do assistente para revisão do farmacêutico; referências só entre as chaves já existentes em referencias.json.
+- Para criar novas: copiar um JSON, ajustar passos/estruturas e acrescentar o nome em `index.json` e em `sw.js`. Posições das partículas são esquemáticas (raio das camadas do envelope; centro da estrutura para as internas).

@@ -1,0 +1,70 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão.",
+  "id": "ciprofloxacino_escherichia_coli",
+  "bacteria": "escherichia_coli",
+  "farmaco": {
+    "classe": "ciprofloxacino",
+    "droga": "ciprofloxacino"
+  },
+  "alvo": "dna_girase_topo4",
+  "estruturas_destaque": [
+    "membrana_externa",
+    "porinas",
+    "espaco_periplasmatico",
+    "membrana_citoplasmatica",
+    "nucleoide"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Entrada pela membrana externa",
+      "acao": "fármaco atravessa porinas",
+      "estruturas": [
+        "membrana_externa",
+        "porinas"
+      ],
+      "texto": "A fluoroquinolona entra na célula principalmente por difusão através de porinas. Menos porinas ou maior efluxo reduzem a concentração intracelular."
+    },
+    {
+      "n": 2,
+      "titulo": "Travessia do periplasma e da membrana interna",
+      "acao": "fármaco difunde até o citoplasma",
+      "estruturas": [
+        "espaco_periplasmatico",
+        "membrana_citoplasmatica"
+      ],
+      "texto": "O fármaco atravessa o periplasma e a membrana interna e alcança o citoplasma, onde está o cromossomo."
+    },
+    {
+      "n": 3,
+      "titulo": "Chegada ao DNA",
+      "acao": "fármaco encontra o nucleoide",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "texto": "No nucleoide estão a DNA girase e a topoisomerase IV, que controlam o superenovelamento e a separação do DNA durante a replicação."
+    },
+    {
+      "n": 4,
+      "titulo": "Estabilização do complexo enzima-DNA",
+      "acao": "fármaco prende a girase ao DNA cortado",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "texto": "A quinolona se liga ao complexo girase-DNA depois do corte da dupla fita e impede o religamento. Em Gram-negativas a girase costuma ser o alvo primário."
+    },
+    {
+      "n": 5,
+      "titulo": "Quebras de DNA e morte celular",
+      "acao": "replicação bloqueada e DNA fragmentado",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "texto": "A replicação e a transcrição ficam bloqueadas e as quebras de fita dupla se acumulam, com efeito bactericida concentração-dependente."
+    }
+  ],
+  "refs": [
+    "hooper2016",
+    "kohanski2010"
+  ]
+}

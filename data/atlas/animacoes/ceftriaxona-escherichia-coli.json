@@ -19,37 +19,56 @@
       "n": 1,
       "titulo": "Chegada à membrana externa",
       "acao": "fármaco se aproxima da célula",
-      "texto": "A ceftriaxona, molécula hidrofílica, alcança a membrana externa da E. coli."
+      "texto": "A ceftriaxona, molécula hidrofílica, alcança a membrana externa da E. coli.",
+      "estruturas": [
+        "membrana_externa"
+      ]
     },
     {
       "n": 2,
       "titulo": "Passagem pela porina",
       "acao": "fármaco atravessa a porina (OmpF/OmpC)",
-      "texto": "O fármaco atravessa a membrana externa principalmente por difusão através de porinas. Menos porinas significam menor entrada."
+      "texto": "O fármaco atravessa a membrana externa principalmente por difusão através de porinas. Menos porinas significam menor entrada.",
+      "estruturas": [
+        "porinas"
+      ]
     },
     {
       "n": 3,
       "titulo": "Travessia do periplasma",
       "acao": "fármaco se move no espaço periplasmático",
-      "texto": "No periplasma o fármaco pode encontrar beta-lactamases. A ceftriaxona é estável frente a muitas, mas pode ser hidrolisada por ESBL e AmpC."
+      "texto": "No periplasma o fármaco pode encontrar beta-lactamases. A ceftriaxona é estável frente a muitas, mas pode ser hidrolisada por ESBL e AmpC.",
+      "estruturas": [
+        "espaco_periplasmatico"
+      ]
     },
     {
       "n": 4,
       "titulo": "Ligação às PBPs",
       "acao": "fármaco liga-se à PBP",
-      "texto": "O anel beta-lactâmico acila o sítio ativo da PBP, que passa a ficar inativa."
+      "texto": "O anel beta-lactâmico acila o sítio ativo da PBP, que passa a ficar inativa.",
+      "estruturas": [
+        "pbps"
+      ]
     },
     {
       "n": 5,
       "titulo": "Bloqueio da transpeptidação",
       "acao": "ligações cruzadas do peptidoglicano deixam de se formar",
-      "texto": "Sem a transpeptidação, as ligações cruzadas entre as cadeias de peptidoglicano não se completam."
+      "texto": "Sem a transpeptidação, as ligações cruzadas entre as cadeias de peptidoglicano não se completam.",
+      "estruturas": [
+        "pbps",
+        "parede_peptidoglicano"
+      ]
     },
     {
       "n": 6,
       "titulo": "Enfraquecimento da parede e lise",
       "acao": "parede se enfraquece e a célula incha",
-      "texto": "A parede fica estruturalmente fraca e a célula sofre lise osmótica: efeito bactericida."
+      "texto": "A parede fica estruturalmente fraca e a célula sofre lise osmótica: efeito bactericida.",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ]
     }
   ],
   "refs": [
