@@ -58,3 +58,12 @@ Botão "Fármacos" no card 3D (`js/atlas-bact.js`; lê `data/atlas/alvos.json`):
 - Na ficha do fármaco (etapa 3), cada mecanismo relacionado tem o botão "Ver no modelo", que abre a camada de resistência.
 - A lista de fármacos é a do alvo, não a de cada variante: ex.: ESBL não hidrolisa carbapenêmicos. Isso está avisado na tela; refinar por variante (ex.: classe de beta-lactamase x fármaco) fica para depois.
 - Chlamydia trachomatis não tem mecanismos catalogados (painel vazio, por ora).
+
+## Etapa 6 — medição, robustez e economia de bateria (2026-12-06)
+Medição (Chrome headless, renderização por software, tela de celular, 18 espécies): 16 a 46 chamadas de desenho, 26 mil a 83 mil triângulos por quadro, 520 a 830 ms até o card ficar pronto (rede local) e cerca de 10 MB de memória JS. A cena só é redesenhada quando muda (render sob demanda) e há uma espécie por carga da página; portanto NÃO havia gargalo de renderização e nenhum modelo foi simplificado. Não foi possível medir fps em GPU de aparelho real.
+Mudanças:
+- Destaques pulsantes (fármaco, resistência) e animação limitados a ~30 quadros/s (antes, um redesenho por quadro do navegador).
+- `prefers-reduced-motion`: destaques ficam fixos (sem pulsar; o consumo cai a 0 renderizações/s depois que a câmera assenta) e a animação começa pausada, avançando só pelos botões.
+- Ao voltar de outra aba, a animação não pula passo.
+- `sw.js`: v25 e `grupos/micobacterias.json` incluído no cache. Auditoria: nenhum arquivo listado no cache é inexistente; HTML/JSON são rede-primeiro e `.js`/`lib` são cache-primeiro, então toda mudança em `js/atlas-bact.js` exige subir a versão do cache.
+- Observação fora do Atlas: as fichas `data/<classe>.json` não são pré-cacheadas; entram no cache ao serem abertas online.

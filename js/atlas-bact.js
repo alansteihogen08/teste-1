@@ -604,6 +604,11 @@ function ui(A){
 
   /* painel de fármacos: agrupado por alvo; destaca no modelo as estruturas-alvo na espécie */
   var groups=drugGroups(), drugState=null, animState=null, lastDrug=null, resState=null;
+  /* economia de bateria/acessibilidade: destaques pulsantes limitados a ~30 quadros/s; com "reduzir movimento" o destaque é fixo */
+  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches), lastTick=0;
+  function pulseK(now){return RM?0.4:0.3+0.2*Math.sin(now*0.005);}
+  function tick(now,st){ if(RM&&st&&st.applied) return false; if(now-lastTick<30) return false; lastTick=now; if(st) st.applied=true; return true; }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&animState) animState.tStep=performance.now(); }); // não pular passo ao voltar à aba
   var sheetEl=document.getElementById('sheet'), gapEl=document.getElementById('gap'), bodyEl=document.getElementById('sheet-body');
   function renderDrugs(){
     var h='<div class="nd">Toque num fármaco para destacar, no modelo, a(s) estrutura(s)-alvo nesta espécie. Esta lista mostra onde cada fármaco atua e se o alvo existe na espécie; não é lista de espectro (fármacos sem atividade clínica, por exemplo por barreira de membrana, também aparecem). Conferir a ficha e o antibiograma.</div>';
@@ -729,7 +734,7 @@ function ui(A){
       var mat=new THREE.MeshPhongMaterial({color:0xF59E0B,emissive:0x8A4B00,shininess:60,transparent:true,opacity:0.95,depthTest:false});
       var offs=[[0,0,0],[.12,.08,0],[-.1,.1,.06],[.05,-.12,.05],[-.08,-.07,-.08]];
       var meshes=offs.map(function(){var m=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),mat); m.renderOrder=30; grp3.add(m); return m;});
-      animState={an:an,steps:an.passos,i:0,playing:true,grp:grp3,mat:mat,meshes:meshes,offs:offs,pos:null,from:null,to:null,t0:0,tStep:0,ids:[]};
+      animState={an:an,steps:an.passos,i:0,playing:!RM,grp:grp3,mat:mat,meshes:meshes,offs:offs,pos:null,from:null,to:null,t0:0,tStep:0,ids:[]};
       goStep(0);
     }).catch(function(e){console.error(e);});
   }
@@ -747,7 +752,8 @@ function ui(A){
     var S=animState; if(!S) return;
     var B=A.getBuilt(); if(!B||A.state.scene!=='atlas') return;
     if(A.state.sel!==null||!sheetEl.classList.contains('show')){ stopAnim(B); return; }
-    var k=0.3+0.2*Math.sin(now*0.005), pn=performance.now();
+    if(!tick(now,null)) return;
+    var k=pulseK(now), pn=performance.now();
     S.ids.forEach(function(id){ B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.copy(m.color).multiplyScalar(k); }); });
     var u=Math.min(1,(pn-S.t0)/1400), e=u*u*(3-2*u);
     S.pos.copy(S.from).lerp(S.to,e);
@@ -800,7 +806,8 @@ function ui(A){
     if(!resState) return;
     var B=A.getBuilt(); if(!B||A.state.scene!=='atlas') return;
     if(A.state.sel!==null||!sheetEl.classList.contains('show')){ clearRes(B); return; }
-    var k=0.3+0.2*Math.sin(now*0.005);
+    if(!tick(now,resState)) return;
+    var k=pulseK(now);
     resState.ids.forEach(function(id){ if(B.targets[id]) B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.setRGB(k*1.8,k*0.2,k*0.2); }); });
     A.redraw();
   });
@@ -810,7 +817,8 @@ function ui(A){
     if(!drugState) return;
     var B=A.getBuilt(); if(!B||A.state.scene!=='atlas') return;
     if(A.state.sel!==null||!sheetEl.classList.contains('show')){ clearDrug(B); return; }
-    var k=0.3+0.2*Math.sin(now*0.005);
+    if(!tick(now,drugState)) return;
+    var k=pulseK(now);
     drugState.ids.forEach(function(id){ if(B.targets[id]) B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.copy(m.color).multiplyScalar(k); }); });
     A.redraw();
   });
