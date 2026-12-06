@@ -1,0 +1,65 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "daptomicina_staphylococcus_aureus",
+  "bacteria": "staphylococcus_aureus",
+  "farmaco": {
+    "classe": "daptomicina",
+    "droga": "daptomicina"
+  },
+  "alvo": "membrana_citoplasmatica",
+  "estruturas_destaque": [
+    "parede_peptidoglicano",
+    "membrana_citoplasmatica"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Chegada à membrana",
+      "acao": "fármaco atravessa a parede",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "A daptomicina é um lipopeptídeo cíclico. Ela atravessa a parede das Gram-positivas e alcança a membrana citoplasmática. Não atua em Gram-negativas, onde a membrana externa impede o acesso."
+    },
+    {
+      "n": 2,
+      "titulo": "Ligação ao cálcio e à membrana",
+      "acao": "cauda lipídica se insere",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "Na presença de íons cálcio, a daptomicina se liga à membrana e insere sua cauda lipídica, com preferência por regiões ricas em fosfatidilglicerol."
+    },
+    {
+      "n": 3,
+      "titulo": "Oligomerização e despolarização",
+      "acao": "agregados na membrana, perda de K+",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "As moléculas se agregam na membrana e provocam perda de íons (efluxo de potássio), despolarizando a membrana."
+    },
+    {
+      "n": 4,
+      "titulo": "Parada das macromoléculas e morte",
+      "acao": "síntese de DNA, RNA e proteínas cessa",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "A despolarização interrompe a síntese de DNA, RNA e proteínas e leva à morte celular, em geral sem lise importante. O efeito é bactericida e o índice PK/PD associado é a AUC/CIM."
+    },
+    {
+      "n": 5,
+      "titulo": "Limitação clínica",
+      "acao": "inativação pelo surfactante",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "A daptomicina é inativada pelo surfactante pulmonar e, por isso, não deve ser usada para tratar pneumonia. Alterações de carga da superfície (ex.: mprF, dltABCD) reduzem a ligação (ver camada de resistência)."
+    }
+  ],
+  "refs": [
+    "chambers2009",
+    "bender2018"
+  ]
+}

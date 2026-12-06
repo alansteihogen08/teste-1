@@ -54,9 +54,10 @@ function load(bug,A){
     jget('data/atlas/resistencia.json'),
     jget('data/atlas/referencias.json'),
     jget('data/atlas/alvos.json').catch(function(){return {alvos:{}};}), // camada de fármacos (etapa 3): se falhar, o resto do Atlas segue
-    jget('data/atlas/animacoes/index.json').catch(function(){return {animacoes:[]};}) // etapa 4: pares fármaco x espécie com animação
+    jget('data/atlas/animacoes/index.json').catch(function(){return {animacoes:[]};}), // etapa 4: pares fármaco x espécie com animação
+    jget('data/atlas/variantes.json').catch(function(){return {variantes:[]};}) // variantes de mecanismos (opcional)
   ]).then(function(r){
-    D.bug=r[0]; D.est=r[1].estruturas; D.res=r[2].mecanismos; D.refs=r[3].referencias||{}; D.alvos=r[4].alvos||{}; D.anims=r[5].animacoes||[];
+    D.bug=r[0]; D.est=r[1].estruturas; D.res=r[2].mecanismos; D.refs=r[3].referencias||{}; D.alvos=r[4].alvos||{}; D.anims=r[5].animacoes||[]; D.vars=r[6].variantes||[];
     D.spec={}; D.default={};
     D.bug.estruturas.forEach(function(e){
       if(e.presente==='ausente'||!META[e.id]||!D.est[e.id]) return; // não representar o que não existe na espécie
@@ -537,15 +538,28 @@ function resIds(r){
   var ids=f(r.estrutura_destaque);
   return ids.length?ids:f(r.estrutura_alternativa_gram_pos);
 }
+function variantesDe(m){
+  var t=norm(m.detalhe);
+  return (D.vars||[]).filter(function(v){return v.mecanismo===m.id&&v.chaves.some(function(c){return t.indexOf(norm(c))>=0;});});
+}
 function resSheet(m,groups){
   var r=D.res[m.id], b=D.bug, ids=resIds(r);
   var h='<span class="vp">Camada de resistência × '+esc(b.nome_cientifico)+'</span><h2>'+esc(r.nome)+'</h2><p>'+esc(r.como_interfere)+'</p>';
   h+='<div class="sl"><b>Nesta espécie'+(m.confianca?' (confiança '+esc(m.confianca)+')':'')+':</b> '+esc(m.detalhe)+'</div>';
+  var vs=variantesDe(m);
+  if(vs.length){
+    h+='<div class="sl"><b>Variantes citadas nesta espécie:</b></div><ul class="dl">'+vs.map(function(v){
+      var li='<li><b>'+esc(v.nome)+'.</b> '+esc(v.nota);
+      if(v.afeta&&v.afeta.length) li+='<br><b>Afeta:</b> '+v.afeta.map(drugName).map(esc).join(', ');
+      if(v.preserva&&v.preserva.length) li+='<br><b>Em princípio não afetados por esta variante:</b> '+v.preserva.map(drugName).map(esc).join(', ');
+      if(v.refs&&v.refs.length) li+='<br>Refs.: '+v.refs.map(refShort).join(' · ');
+      return li+'</li>';}).join('')+'</ul>';
+  }
   h+='<div class="sl"><b>Estrutura(s) envolvida(s):</b> '+(ids.length?ids.map(function(e){return esc(D.est[e].nome);}).join(' · ')+' (em destaque, em vermelho, no modelo)':'sem estrutura correspondente representada no modelo')+'</div>';
   var alvos=String(r.alvo_afetado||'').split('/'), btn='';
   groups.forEach(function(g,gi){ if(alvos.indexOf(g.id)<0) return;
     g.drugs.forEach(function(f,fi){ btn+='<button class="fp" type="button" data-rd="'+gi+'|'+fi+'">'+esc(drugName(f.droga))+'</button>'; }); });
-  if(btn) h+='<div class="sl"><b>Fármacos cujo alvo é afetado (nesta espécie):</b></div><div class="fx2">'+btn+'</div><div class="sl">Cada variante do mecanismo afeta só parte destes fármacos (ex.: ESBL não hidrolisa carbapenêmicos). Ver observações e o antibiograma.</div>';
+  if(btn) h+='<div class="sl"><b>Fármacos cujo alvo é afetado (nesta espécie):</b></div><div class="fx2">'+btn+'</div><div class="sl">Cada variante do mecanismo afeta só parte destes fármacos (ex.: ESBL não hidrolisa carbapenêmicos). '+(vs.length?'Ver as variantes acima, as observações e o antibiograma.':'Ver observações e o antibiograma.')+'</div>';
   else if(r.alvo_afetado==='varia') h+='<div class="sl">Mecanismo de alcance amplo: pode afetar fármacos de várias classes, conforme o sistema ou a variante.</div>';
   else h+='<div class="sl">Fármacos deste alvo ainda não catalogados no Atlas.</div>';
   if(r.observacoes&&r.observacoes.length) h+='<ul class="dl">'+[].concat(r.observacoes).map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>';

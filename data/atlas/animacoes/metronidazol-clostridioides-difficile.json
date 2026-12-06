@@ -1,0 +1,67 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "metronidazol_clostridioides_difficile",
+  "bacteria": "clostridioides_difficile",
+  "farmaco": {
+    "classe": "metronidazol",
+    "droga": "metronidazol"
+  },
+  "alvo": "dano_dna_nitroimidazol",
+  "estruturas_destaque": [
+    "membrana_citoplasmatica",
+    "citoplasma",
+    "nucleoide"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Entrada por difusão",
+      "acao": "pró-fármaco pequeno difunde",
+      "estruturas": [
+        "parede_peptidoglicano",
+        "membrana_citoplasmatica"
+      ],
+      "texto": "O metronidazol é um pró-fármaco pequeno que atravessa a parede e a membrana por difusão e chega ao citoplasma."
+    },
+    {
+      "n": 2,
+      "titulo": "Ativação redutiva",
+      "acao": "grupo nitro é reduzido",
+      "estruturas": [
+        "citoplasma"
+      ],
+      "texto": "No metabolismo anaeróbio, proteínas de baixo potencial redox reduzem o grupo nitro do fármaco, gerando intermediários reativos. Em células aeróbias essa ativação não ocorre, o que explica a seletividade por anaeróbios."
+    },
+    {
+      "n": 3,
+      "titulo": "Dano ao DNA",
+      "acao": "radicais atacam o DNA",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "texto": "Os intermediários reativos danificam o DNA, com quebras de fita e perda da estrutura helicoidal."
+    },
+    {
+      "n": 4,
+      "titulo": "Morte celular",
+      "acao": "efeito bactericida",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "texto": "O dano ao DNA leva à morte celular; o efeito é bactericida e concentração-dependente."
+    },
+    {
+      "n": 5,
+      "titulo": "Nota clínica",
+      "acao": "a escolha depende da diretriz vigente",
+      "estruturas": [
+        "nucleoide"
+      ],
+      "texto": "Nas diretrizes IDSA/SHEA 2021, a fidaxomicina ou a vancomicina oral são preferidas ao metronidazol na infecção por C. difficile; o metronidazol fica restrito a situações específicas (consultar a diretriz vigente)."
+    }
+  ],
+  "refs": [
+    "smits2016",
+    "johnson2021"
+  ]
+}

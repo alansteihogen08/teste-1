@@ -1,0 +1,71 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "meropenem_pseudomonas_aeruginosa",
+  "bacteria": "pseudomonas_aeruginosa",
+  "farmaco": {
+    "classe": "meropenem",
+    "droga": "meropenem"
+  },
+  "alvo": "sintese_parede_pbp",
+  "estruturas_destaque": [
+    "membrana_externa",
+    "porinas",
+    "espaco_periplasmatico",
+    "pbps",
+    "parede_peptidoglicano"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Entrada pela porina OprD",
+      "acao": "carbapenêmico usa um canal específico",
+      "estruturas": [
+        "membrana_externa",
+        "porinas"
+      ],
+      "texto": "Em P. aeruginosa os carbapenêmicos entram principalmente pela porina OprD. A perda ou redução de OprD diminui a entrada do meropenem."
+    },
+    {
+      "n": 2,
+      "titulo": "Periplasma, AmpC e efluxo",
+      "acao": "fármaco enfrenta enzimas e bombas",
+      "estruturas": [
+        "espaco_periplasmatico"
+      ],
+      "texto": "No periplasma, o meropenem é relativamente estável à AmpC cromossômica, mas é substrato de bombas de efluxo como a MexAB-OprM, que reduzem sua concentração. Carbapenemases (ex.: metalo-beta-lactamases) o hidrolisam."
+    },
+    {
+      "n": 3,
+      "titulo": "Ligação às PBPs",
+      "acao": "anel beta-lactâmico acila a PBP",
+      "estruturas": [
+        "pbps"
+      ],
+      "texto": "O meropenem se liga às PBPs, com alta afinidade por PBP2 e PBP3, e as acila no sítio ativo."
+    },
+    {
+      "n": 4,
+      "titulo": "Bloqueio da parede",
+      "acao": "ligações cruzadas não se formam",
+      "estruturas": [
+        "pbps",
+        "parede_peptidoglicano"
+      ],
+      "texto": "A transpeptidação é interrompida e o peptidoglicano deixa de formar ligações cruzadas."
+    },
+    {
+      "n": 5,
+      "titulo": "Lise e PK/PD",
+      "acao": "parede frágil e lise",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "A parede enfraquecida leva à lise celular. O efeito é tempo-dependente (fT>CIM); estratégias como infusão prolongada buscam aumentar o tempo acima da CIM (ver calculadora de meropenem)."
+    }
+  ],
+  "refs": [
+    "lister2009",
+    "bush2010",
+    "nikaido2003"
+  ]
+}

@@ -67,3 +67,16 @@ Mudanças:
 - Ao voltar de outra aba, a animação não pula passo.
 - `sw.js`: v25 e `grupos/micobacterias.json` incluído no cache. Auditoria: nenhum arquivo listado no cache é inexistente; HTML/JSON são rede-primeiro e `.js`/`lib` são cache-primeiro, então toda mudança em `js/atlas-bact.js` exige subir a versão do cache.
 - Observação fora do Atlas: as fichas `data/<classe>.json` não são pré-cacheadas; entram no cache ao serem abertas online.
+
+## Pendências pós-etapa 6
+
+### Fichas em cache offline
+`sw.js` (cache `pharmacalc-v26`) passou a pré-cachear as 18 fichas existentes em `data/*.json`, além dos arquivos do Atlas.
+
+### Animações para outras espécies (rascunhos para revisão)
+Novas animações em `data/atlas/animacoes/`, listadas em `animacoes/index.json`: oxacilina, vancomicina e daptomicina × *S. aureus*; polimixina B × *P. aeruginosa* e *A. baumannii*; meropenem × *K. pneumoniae* e *P. aeruginosa*; vancomicina × *E. faecium*; ceftriaxona × *S. pneumoniae*; azitromicina × *M. pneumoniae*; metronidazol × *C. difficile*.
+Todas validadas por script: estruturas presentes na espécie, fármaco pertencente ao alvo e compatível com o Gram, referências existentes em `referencias.json`. O texto foi rascunhado pelo assistente e **precisa de revisão pelo farmacêutico** (arquivos trazem `_aviso`).
+
+### Variantes de resistência (`data/atlas/variantes.json`)
+29 variantes (ESBL, AmpC, KPC, MBL, OXA-48, oxacilinases de *Acinetobacter*, blaZ, PBP2a, PBPs em mosaico, PBP5, penA, AAC(6')-Ib, AAC(6')-APH(2''), 16S metilases, erm/MLSB, tet(M)/tet(O), linezolida, A2063G/A2064G, gyrA/parC, Qnr, sul, dfr, mcr, mgrB/PmrAB/PhoPQ, perda de LPS, VanA, VanB, porinas gerais, OprD).
+Cada variante só aparece na ficha do mecanismo quando a descrição do mecanismo na espécie (`detalhe`) cita uma das suas `chaves` (comparação sem acentos). Campos: `afeta`, `preserva` ("em princípio não afetados", sem excluir outros mecanismos), `nota`, `refs`. O arquivo é opcional: se faltar, o Atlas funciona sem as variantes. Conteúdo rascunhado pelo assistente, **a revisar**.

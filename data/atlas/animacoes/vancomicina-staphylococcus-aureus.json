@@ -1,0 +1,65 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "vancomicina_staphylococcus_aureus",
+  "bacteria": "staphylococcus_aureus",
+  "farmaco": {
+    "classe": "vancomicina",
+    "droga": "vancomicina"
+  },
+  "alvo": "precursores_peptidoglicano",
+  "estruturas_destaque": [
+    "parede_peptidoglicano"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Travessia da parede",
+      "acao": "fármaco grande atravessa o peptidoglicano",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "A vancomicina é um glicopeptídeo grande (cerca de 1,45 kDa). Ela atravessa a parede espessa das Gram-positivas, mas não passa pela membrana externa das Gram-negativas, por isso não tem atividade nelas."
+    },
+    {
+      "n": 2,
+      "titulo": "Alvo: precursores do peptidoglicano",
+      "acao": "fármaco chega aos precursores",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "O alvo não é uma enzima, e sim os precursores do peptidoglicano (lipídeo II) cujo terminal é D-Ala-D-Ala, expostos na face externa da membrana, onde a parede é montada."
+    },
+    {
+      "n": 3,
+      "titulo": "Ligação ao D-Ala-D-Ala",
+      "acao": "fármaco forma pontes de hidrogênio",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "O fármaco se liga ao dipeptídeo terminal D-Ala-D-Ala por pontes de hidrogênio, formando um complexo fármaco-substrato."
+    },
+    {
+      "n": 4,
+      "titulo": "Bloqueio estérico",
+      "acao": "transglicosilação e transpeptidação impedidas",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "O complexo impede, por obstrução estérica, a transglicosilação e a transpeptidação: a cadeia não se alonga nem forma ligações cruzadas. Ao contrário dos beta-lactâmicos, a vancomicina não inibe a PBP diretamente."
+    },
+    {
+      "n": 5,
+      "titulo": "Efeito e PK/PD",
+      "acao": "bactericida lento",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "O efeito bactericida é lento e o índice PK/PD associado à eficácia é a AUC24/CIM. Se o terminal for trocado por D-Ala-D-Lac (VanA/VanB) ou D-Ala-D-Ser, a afinidade cai muito. Em S. aureus, parede espessada (VISA/hVISA) também reduz a atividade (ver camada de resistência)."
+    }
+  ],
+  "refs": [
+    "courvalin2006",
+    "lowy1998",
+    "chambers2009"
+  ]
+}

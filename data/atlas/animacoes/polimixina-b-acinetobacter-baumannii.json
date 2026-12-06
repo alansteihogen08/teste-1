@@ -1,0 +1,68 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "polimixina_b_acinetobacter_baumannii",
+  "bacteria": "acinetobacter_baumannii",
+  "farmaco": {
+    "classe": "polimixina_b",
+    "droga": "polimixina_b"
+  },
+  "alvo": "membrana_externa_lps",
+  "estruturas_destaque": [
+    "membrana_externa",
+    "espaco_periplasmatico",
+    "membrana_citoplasmatica"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Atração eletrostática",
+      "acao": "fármaco policatiônico se aproxima do LPS",
+      "estruturas": [
+        "membrana_externa"
+      ],
+      "texto": "A polimixina B é policatiônica e é atraída pelo lipídeo A do LPS, de carga negativa, na face externa da membrana externa."
+    },
+    {
+      "n": 2,
+      "titulo": "Deslocamento de cátions",
+      "acao": "Ca2+ e Mg2+ são deslocados",
+      "estruturas": [
+        "membrana_externa"
+      ],
+      "texto": "O fármaco desloca os cátions divalentes (Ca2+ e Mg2+) que estabilizam o LPS, desorganizando a membrana externa."
+    },
+    {
+      "n": 3,
+      "titulo": "Permeabilização e captação autopromovida",
+      "acao": "a membrana externa deixa de ser barreira",
+      "estruturas": [
+        "membrana_externa"
+      ],
+      "texto": "A membrana externa fica permeável e o próprio fármaco atravessa por captação autopromovida (self-promoted uptake)."
+    },
+    {
+      "n": 4,
+      "titulo": "Periplasma e membrana interna",
+      "acao": "fármaco alcança a membrana citoplasmática",
+      "estruturas": [
+        "espaco_periplasmatico",
+        "membrana_citoplasmatica"
+      ],
+      "texto": "Depois de cruzar a membrana externa, o fármaco chega à membrana citoplasmática e interage com seus fosfolipídeos."
+    },
+    {
+      "n": 5,
+      "titulo": "Dano à membrana e morte",
+      "acao": "perda de integridade e extravasamento",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "A membrana perde a integridade e o conteúdo celular extravasa. O efeito é bactericida e o índice PK/PD associado é a fAUC/CIM. Em A. baumannii, além da modificação do lipídeo A (PmrAB) e do gene mcr plasmidial, a perda do LPS por mutações nos genes lpx também é descrita como mecanismo de resistência (ver camada de resistência)."
+    }
+  ],
+  "refs": [
+    "poirel2017",
+    "nikaido2003",
+    "peleg2008"
+  ]
+}

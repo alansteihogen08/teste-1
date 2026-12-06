@@ -1,0 +1,55 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "vancomicina_enterococcus_faecium",
+  "bacteria": "enterococcus_faecium",
+  "farmaco": {
+    "classe": "vancomicina",
+    "droga": "vancomicina"
+  },
+  "alvo": "precursores_peptidoglicano",
+  "estruturas_destaque": [
+    "parede_peptidoglicano"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Travessia da parede",
+      "acao": "fármaco grande atravessa o peptidoglicano",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "A vancomicina é um glicopeptídeo grande que atravessa a parede das Gram-positivas e chega aos precursores do peptidoglicano na face externa da membrana."
+    },
+    {
+      "n": 2,
+      "titulo": "Ligação ao D-Ala-D-Ala",
+      "acao": "fármaco forma pontes de hidrogênio",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "O fármaco se liga ao terminal D-Ala-D-Ala dos precursores por pontes de hidrogênio."
+    },
+    {
+      "n": 3,
+      "titulo": "Bloqueio estérico",
+      "acao": "transglicosilação e transpeptidação impedidas",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "O complexo impede a transglicosilação e a transpeptidação, e a parede não é montada. Contra enterococos o efeito costuma ser bacteriostático."
+    },
+    {
+      "n": 4,
+      "titulo": "Resistência em enterococos",
+      "acao": "precursor com D-Ala-D-Lac",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "Em E. faecium resistente (VanA/VanB) o terminal passa a ser D-Ala-D-Lac e a afinidade pela vancomicina cai de forma muito acentuada (ver camada de resistência)."
+    }
+  ],
+  "refs": [
+    "arias2012",
+    "courvalin2006"
+  ]
+}

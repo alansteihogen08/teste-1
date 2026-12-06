@@ -1,0 +1,57 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "azitromicina_mycoplasma_pneumoniae",
+  "bacteria": "mycoplasma_pneumoniae",
+  "farmaco": {
+    "classe": "azitromicina",
+    "droga": "azitromicina"
+  },
+  "alvo": "ribossomo_50s",
+  "estruturas_destaque": [
+    "membrana_citoplasmatica",
+    "ribossomo_50s"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Sem parede celular",
+      "acao": "a membrana é o envelope",
+      "estruturas": [
+        "membrana_citoplasmatica"
+      ],
+      "texto": "M. pneumoniae não tem parede celular, por isso os beta-lactâmicos, cujo alvo está na parede, não atuam. A azitromicina atravessa a membrana citoplasmática."
+    },
+    {
+      "n": 2,
+      "titulo": "Entrada no citoplasma",
+      "acao": "fármaco chega aos ribossomos",
+      "estruturas": [
+        "citoplasma"
+      ],
+      "texto": "No citoplasma, o fármaco encontra os ribossomos."
+    },
+    {
+      "n": 3,
+      "titulo": "Ligação à subunidade 50S",
+      "acao": "fármaco se liga ao rRNA 23S",
+      "estruturas": [
+        "ribossomo_50s"
+      ],
+      "texto": "A azitromicina se liga ao rRNA 23S da subunidade 50S, perto do centro de peptidil-transferase, na entrada do túnel de saída do peptídeo nascente."
+    },
+    {
+      "n": 4,
+      "titulo": "Bloqueio da síntese proteica",
+      "acao": "peptídeo nascente não progride",
+      "estruturas": [
+        "ribossomo_50s"
+      ],
+      "texto": "A progressão do peptídeo nascente é bloqueada e a síntese de proteínas cai; o efeito é em geral bacteriostático. Mutações no rRNA 23S (ex.: A2063G e A2064G) causam resistência a macrolídeos e são descritas em M. pneumoniae (ver camada de resistência)."
+    }
+  ],
+  "refs": [
+    "waites2017",
+    "vazquez2018",
+    "pereyre2016"
+  ]
+}

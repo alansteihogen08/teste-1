@@ -1,0 +1,603 @@
+{
+  "_aviso": "Variantes de mecanismos de resistência rascunhadas pelo assistente a partir de conhecimento geral, para revisão do farmacêutico. 'afeta' = fármacos do alvo cuja atividade é reduzida pela variante; 'preserva' = em princípio não afetados por ela, sem excluir outros mecanismos. Exibidas somente quando a descrição do mecanismo na espécie cita a variante. Não substitui antibiograma nem diretriz.",
+  "variantes": [
+    {
+      "id": "esbl",
+      "mecanismo": "betalactamases",
+      "nome": "ESBL (beta-lactamase de espectro estendido)",
+      "chaves": [
+        "esbl",
+        "ctx-m"
+      ],
+      "afeta": [
+        "ampicilina",
+        "ceftriaxona",
+        "aztreonam"
+      ],
+      "preserva": [
+        "meropenem",
+        "ertapenem",
+        "ceftazidima_avibactam"
+      ],
+      "nota": "Hidrolisa penicilinas, cefalosporinas de amplo espectro e aztreonam; carbapenêmicos são estáveis e o avibactam inibe a enzima. Cefepima e piperacilina-tazobactam têm atividade variável (efeito do inóculo): conferir antibiograma e diretriz.",
+      "refs": [
+        "bush2010",
+        "munita2016"
+      ]
+    },
+    {
+      "id": "ampc",
+      "mecanismo": "betalactamases",
+      "nome": "AmpC (cromossômica induzível ou plasmidial)",
+      "chaves": [
+        "ampc"
+      ],
+      "afeta": [
+        "ampicilina",
+        "cefazolina",
+        "ceftriaxona",
+        "piperacilina_tazobactam",
+        "aztreonam"
+      ],
+      "preserva": [
+        "cefepima",
+        "meropenem",
+        "ceftazidima_avibactam"
+      ],
+      "nota": "A AmpC hidrolisa cefalosporinas de 1ª a 3ª geração e é pouco inibida por tazobactam. Cefepima é relativamente estável e carbapenêmicos costumam ser mantidos. Na AmpC induzível, mutantes desreprimidos podem surgir durante o tratamento. Perda de porinas somada à AmpC pode comprometer também carbapenêmicos (ertapenem primeiro).",
+      "refs": [
+        "bush2010",
+        "davinregli2015"
+      ]
+    },
+    {
+      "id": "kpc",
+      "mecanismo": "betalactamases",
+      "nome": "Carbapenemase KPC (classe A)",
+      "chaves": [
+        "kpc"
+      ],
+      "afeta": [
+        "ampicilina",
+        "piperacilina_tazobactam",
+        "cefazolina",
+        "ceftriaxona",
+        "cefepima",
+        "meropenem",
+        "ertapenem",
+        "aztreonam"
+      ],
+      "preserva": [
+        "ceftazidima_avibactam"
+      ],
+      "nota": "Hidrolisa praticamente todos os beta-lactâmicos, inclusive carbapenêmicos. O avibactam inibe a KPC; resistência a ceftazidima-avibactam por mutações em blaKPC é descrita.",
+      "refs": [
+        "bush2010",
+        "munita2016"
+      ]
+    },
+    {
+      "id": "mbl",
+      "mecanismo": "betalactamases",
+      "nome": "Metalo-beta-lactamase (NDM, VIM, IMP; classe B)",
+      "chaves": [
+        "ndm",
+        "vim",
+        "imp",
+        "metalo"
+      ],
+      "afeta": [
+        "ampicilina",
+        "piperacilina_tazobactam",
+        "cefazolina",
+        "ceftriaxona",
+        "cefepima",
+        "ceftazidima_avibactam",
+        "meropenem",
+        "ertapenem"
+      ],
+      "preserva": [
+        "aztreonam"
+      ],
+      "nota": "Hidrolisa carbapenêmicos e cefalosporinas e não é inibida por avibactam. O aztreonam é estável a metalo-beta-lactamases, mas a coprodução de ESBL ou AmpC, e em P. aeruginosa o efluxo, costuma anulá-lo: depende do antibiograma.",
+      "refs": [
+        "bush2010",
+        "munita2016"
+      ]
+    },
+    {
+      "id": "oxa48",
+      "mecanismo": "betalactamases",
+      "nome": "Carbapenemase OXA-48 (classe D)",
+      "chaves": [
+        "oxa-48"
+      ],
+      "afeta": [
+        "ampicilina",
+        "piperacilina_tazobactam",
+        "ertapenem",
+        "meropenem"
+      ],
+      "preserva": [
+        "ceftazidima_avibactam"
+      ],
+      "nota": "Hidrólise fraca de carbapenêmicos: a CIM do meropenem pode ficar baixa e a do ertapenem mais alta. Cefalosporinas de amplo espectro são poupadas, salvo se houver ESBL associada. O avibactam inibe a enzima.",
+      "refs": [
+        "bush2010",
+        "poirel2017"
+      ]
+    },
+    {
+      "id": "oxa_acineto",
+      "mecanismo": "betalactamases",
+      "nome": "Oxacilinases de Acinetobacter (OXA-23, OXA-24/40, OXA-58)",
+      "chaves": [
+        "oxacilinases",
+        "oxa-23"
+      ],
+      "afeta": [
+        "ampicilina",
+        "piperacilina_tazobactam",
+        "meropenem"
+      ],
+      "preserva": [],
+      "nota": "Hidrólise de carbapenêmicos em geral de baixo nível, mas relevante quando associada a promotores fortes (ex.: ISAba1) e a outros mecanismos. Conferir antibiograma.",
+      "refs": [
+        "peleg2008",
+        "bush2010"
+      ]
+    },
+    {
+      "id": "blaz",
+      "mecanismo": "betalactamases",
+      "nome": "Penicilinase estafilocócica (blaZ)",
+      "chaves": [
+        "blaz",
+        "penicilinase"
+      ],
+      "afeta": [
+        "ampicilina"
+      ],
+      "preserva": [
+        "oxacilina",
+        "cefazolina"
+      ],
+      "nota": "Hidrolisa penicilinas sensíveis à penicilinase. A oxacilina é estável a ela. Efeito do inóculo com cefazolina é descrito em algumas cepas produtoras de penicilinase tipo A.",
+      "refs": [
+        "lowy1998",
+        "chambers2009"
+      ]
+    },
+    {
+      "id": "pbp2a",
+      "mecanismo": "pbp_alterada",
+      "nome": "PBP2a (mecA/mecC): MRSA",
+      "chaves": [
+        "pbp2a",
+        "meca"
+      ],
+      "afeta": [
+        "ampicilina",
+        "oxacilina",
+        "piperacilina_tazobactam",
+        "cefazolina",
+        "ceftriaxona",
+        "cefepima",
+        "meropenem",
+        "ertapenem",
+        "aztreonam"
+      ],
+      "preserva": [],
+      "nota": "A PBP2a tem baixa afinidade por quase todos os beta-lactâmicos e mantém a síntese da parede. Cefalosporinas com atividade anti-MRSA (ex.: ceftarolina) ficam fora do catálogo atual.",
+      "refs": [
+        "chambers2009",
+        "lowy1998"
+      ]
+    },
+    {
+      "id": "pbp_mosaico",
+      "mecanismo": "pbp_alterada",
+      "nome": "PBPs em mosaico (S. pneumoniae)",
+      "chaves": [
+        "mosaico"
+      ],
+      "afeta": [
+        "ampicilina",
+        "ceftriaxona"
+      ],
+      "preserva": [],
+      "nota": "O acúmulo de alterações em pbp2x, pbp2b e pbp1a eleva a CIM de forma gradual. A interpretação depende do sítio de infecção (meningite ou não) e do ponto de corte adotado.",
+      "refs": [
+        "kadioglu2008",
+        "typas2012"
+      ]
+    },
+    {
+      "id": "pbp5",
+      "mecanismo": "pbp_alterada",
+      "nome": "PBP5 de baixa afinidade (E. faecium)",
+      "chaves": [
+        "pbp5"
+      ],
+      "afeta": [
+        "ampicilina"
+      ],
+      "preserva": [],
+      "nota": "Superexpressão ou alterações da PBP5 elevam a CIM da ampicilina. Enterococos já têm baixa suscetibilidade intrínseca a cefalosporinas.",
+      "refs": [
+        "arias2012",
+        "munita2016"
+      ]
+    },
+    {
+      "id": "pena",
+      "mecanismo": "pbp_alterada",
+      "nome": "PBP2 alterada (penA, N. meningitidis)",
+      "chaves": [
+        "(pena)"
+      ],
+      "afeta": [
+        "ampicilina"
+      ],
+      "preserva": [
+        "ceftriaxona"
+      ],
+      "nota": "Reduz a sensibilidade à penicilina. A ceftriaxona costuma continuar ativa; conferir CIM e protocolo local.",
+      "refs": [
+        "stephens2007",
+        "typas2012"
+      ]
+    },
+    {
+      "id": "aac_ib",
+      "mecanismo": "modificacao_enzimatica",
+      "nome": "AAC(6')-Ib (acetiltransferase)",
+      "chaves": [
+        "aac(6')-ib"
+      ],
+      "afeta": [
+        "amicacina"
+      ],
+      "preserva": [
+        "gentamicina"
+      ],
+      "nota": "Acetila amicacina (e tobramicina) sem modificar a gentamicina. A variante AAC(6')-Ib-cr também acetila ciprofloxacino, com efeito de baixo nível sobre a quinolona.",
+      "refs": [
+        "ramirez2010"
+      ]
+    },
+    {
+      "id": "aac_aph",
+      "mecanismo": "modificacao_enzimatica",
+      "nome": "AAC(6')-APH(2'') (enzima bifuncional)",
+      "chaves": [
+        "aac(6')-aph(2'')"
+      ],
+      "afeta": [
+        "gentamicina"
+      ],
+      "preserva": [],
+      "nota": "Confere alto nível de resistência à gentamicina. Em enterococos, causa perda da sinergia com beta-lactâmicos e glicopeptídeos. O efeito sobre amicacina é variável: conferir antibiograma.",
+      "refs": [
+        "ramirez2010",
+        "arias2012"
+      ]
+    },
+    {
+      "id": "metilase_16s",
+      "mecanismo": "alvo_ribossomal",
+      "nome": "16S rRNA metilases (armA, rmtB)",
+      "chaves": [
+        "16s rrna metilases",
+        "arma"
+      ],
+      "afeta": [
+        "amicacina",
+        "gentamicina"
+      ],
+      "preserva": [],
+      "nota": "A metilação do 16S rRNA confere resistência de alto nível a praticamente todos os aminoglicosídeos. Os genes costumam ser plasmidiais e podem coexistir com carbapenemases.",
+      "refs": [
+        "ramirez2010",
+        "munita2016"
+      ]
+    },
+    {
+      "id": "mlsb",
+      "mecanismo": "alvo_ribossomal",
+      "nome": "Metilases erm (fenótipo MLSB)",
+      "chaves": [
+        "erm(",
+        "erm (",
+        "mlsb"
+      ],
+      "afeta": [
+        "azitromicina",
+        "claritromicina",
+        "eritromicina",
+        "clindamicina"
+      ],
+      "preserva": [
+        "linezolida"
+      ],
+      "nota": "A metilação do 23S rRNA reduz a ligação de macrolídeos, lincosamidas e estreptogramina B. Na expressão induzível, a clindamicina pode parecer ativa in vitro (teste D) e falhar no tratamento.",
+      "refs": [
+        "poehlsgaard2005",
+        "vazquez2018"
+      ]
+    },
+    {
+      "id": "tetm",
+      "mecanismo": "alvo_ribossomal",
+      "nome": "Proteção ribossomal (tet(M), tet(O))",
+      "chaves": [
+        "tet(m)",
+        "tet(o)"
+      ],
+      "afeta": [
+        "doxiciclina",
+        "minociclina"
+      ],
+      "preserva": [
+        "tigeciclina"
+      ],
+      "nota": "Proteínas de proteção ribossomal liberam a tetraciclina do ribossomo. A tigeciclina evita esse mecanismo.",
+      "refs": [
+        "poehlsgaard2005",
+        "munita2016"
+      ]
+    },
+    {
+      "id": "oxazolidinona",
+      "mecanismo": "alvo_ribossomal",
+      "nome": "Resistência à linezolida (cfr, optrA, poxtA, mutações no 23S)",
+      "chaves": [
+        "cfr",
+        "optra",
+        "poxta",
+        "linezolida"
+      ],
+      "afeta": [
+        "linezolida"
+      ],
+      "preserva": [],
+      "nota": "Mecanismos raros. A metilase cfr também afeta lincosamidas e outras classes (fenótipo PhLOPSA).",
+      "refs": [
+        "bender2018",
+        "arias2012"
+      ]
+    },
+    {
+      "id": "a2063",
+      "mecanismo": "alvo_ribossomal",
+      "nome": "Mutações A2063G/A2064G no 23S rRNA",
+      "chaves": [
+        "a2063g",
+        "a2064g"
+      ],
+      "afeta": [
+        "azitromicina",
+        "claritromicina",
+        "eritromicina"
+      ],
+      "preserva": [
+        "doxiciclina",
+        "minociclina"
+      ],
+      "nota": "Reduzem a ligação de macrolídeos ao ribossomo. Tetraciclinas atuam em outro sítio, mas a escolha terapêutica é decisão clínica e depende da idade e do quadro.",
+      "refs": [
+        "pereyre2016",
+        "waites2017"
+      ]
+    },
+    {
+      "id": "gyra_parc",
+      "mecanismo": "topoisomerases",
+      "nome": "Mutações em gyrA/gyrB e parC/grlA",
+      "chaves": [
+        "gyra",
+        "gyrb",
+        "parc",
+        "grla"
+      ],
+      "afeta": [
+        "ciprofloxacino",
+        "levofloxacino",
+        "moxifloxacino"
+      ],
+      "preserva": [],
+      "nota": "Mutações acumuladas elevam a CIM em degraus. O alvo primário varia com a espécie e com a quinolona; o efluxo costuma somar ao efeito.",
+      "refs": [
+        "hooper2016"
+      ]
+    },
+    {
+      "id": "qnr",
+      "mecanismo": "topoisomerases",
+      "nome": "Proteínas Qnr (plasmidiais)",
+      "chaves": [
+        "qnr"
+      ],
+      "afeta": [
+        "ciprofloxacino",
+        "levofloxacino",
+        "moxifloxacino"
+      ],
+      "preserva": [],
+      "nota": "Protegem a girase e conferem resistência de baixo nível, que facilita a seleção de mutantes de alto nível.",
+      "refs": [
+        "hooper2016"
+      ]
+    },
+    {
+      "id": "sul",
+      "mecanismo": "via_folato",
+      "nome": "Genes sul (DHPS alternativa)",
+      "chaves": [
+        "sul e ",
+        "em sul"
+      ],
+      "afeta": [
+        "sulfametoxazol_trimetoprima"
+      ],
+      "preserva": [],
+      "nota": "Afeta o componente sulfonamídico da associação. O efeito sobre o conjunto depende de o componente trimetoprima continuar ativo.",
+      "refs": [
+        "munita2016",
+        "blair2015"
+      ]
+    },
+    {
+      "id": "dfr",
+      "mecanismo": "via_folato",
+      "nome": "Genes dfr/folA (DHFR alternativa ou alterada)",
+      "chaves": [
+        "dfr",
+        "fola"
+      ],
+      "afeta": [
+        "sulfametoxazol_trimetoprima"
+      ],
+      "preserva": [],
+      "nota": "Afeta o componente trimetoprima da associação. O efeito sobre o conjunto depende de o componente sulfonamídico continuar ativo.",
+      "refs": [
+        "munita2016",
+        "blair2015"
+      ]
+    },
+    {
+      "id": "mcr",
+      "mecanismo": "alteracao_lps",
+      "nome": "mcr plasmidial (fosfoetanolamina no lipídeo A)",
+      "chaves": [
+        "mcr"
+      ],
+      "afeta": [
+        "polimixina_b",
+        "colistina"
+      ],
+      "preserva": [],
+      "nota": "Reduz a carga negativa do lipídeo A e a ligação das polimixinas. É transferível por plasmídeo.",
+      "refs": [
+        "poirel2017"
+      ]
+    },
+    {
+      "id": "pmr_phoq",
+      "mecanismo": "alteracao_lps",
+      "nome": "Mutações cromossômicas (mgrB, PmrAB, PhoPQ)",
+      "chaves": [
+        "mgrb",
+        "pmrab",
+        "phopq"
+      ],
+      "afeta": [
+        "polimixina_b",
+        "colistina"
+      ],
+      "preserva": [],
+      "nota": "Ativam a modificação do lipídeo A, por exemplo com adição de L-Ara4N ou fosfoetanolamina, e reduzem a ligação das polimixinas.",
+      "refs": [
+        "poirel2017",
+        "li2015"
+      ]
+    },
+    {
+      "id": "perda_lps",
+      "mecanismo": "alteracao_lps",
+      "nome": "Perda do LPS (mutações lpx)",
+      "chaves": [
+        "perda de lps"
+      ],
+      "afeta": [
+        "polimixina_b",
+        "colistina"
+      ],
+      "preserva": [],
+      "nota": "Sem LPS não há alvo de ligação para as polimixinas. Descrita em A. baumannii.",
+      "refs": [
+        "poirel2017",
+        "peleg2008"
+      ]
+    },
+    {
+      "id": "vana",
+      "mecanismo": "alteracao_precursor_glicopeptideo",
+      "nome": "VanA (D-Ala-D-Lac, induzida por vancomicina e teicoplanina)",
+      "chaves": [
+        "vana"
+      ],
+      "afeta": [
+        "vancomicina",
+        "teicoplanina"
+      ],
+      "preserva": [],
+      "nota": "Resistência de alto nível a vancomicina e teicoplanina. O operon costuma estar no transposon Tn1546, transferível por conjugação.",
+      "refs": [
+        "courvalin2006",
+        "arias2012"
+      ]
+    },
+    {
+      "id": "vanb",
+      "mecanismo": "alteracao_precursor_glicopeptideo",
+      "nome": "VanB (D-Ala-D-Lac, induzida por vancomicina)",
+      "chaves": [
+        "vanb"
+      ],
+      "afeta": [
+        "vancomicina"
+      ],
+      "preserva": [],
+      "nota": "A teicoplanina costuma permanecer ativa porque não induz o operon, mas mutantes constitutivos podem surgir durante o tratamento.",
+      "refs": [
+        "courvalin2006",
+        "arias2012"
+      ]
+    },
+    {
+      "id": "porinas_gerais",
+      "mecanismo": "porinas_permeabilidade",
+      "nome": "Perda de porinas gerais (OmpF/OmpC, OmpK35/OmpK36)",
+      "chaves": [
+        "ompf",
+        "ompc",
+        "ompk",
+        "porinas"
+      ],
+      "afeta": [
+        "ertapenem",
+        "meropenem",
+        "cefepima",
+        "ceftriaxona"
+      ],
+      "preserva": [],
+      "nota": "Isolada, tem efeito geralmente moderado; somada a ESBL ou AmpC pode levar à resistência a carbapenêmicos (ertapenem primeiro).",
+      "refs": [
+        "nikaido2003",
+        "podschun1998"
+      ]
+    },
+    {
+      "id": "oprd",
+      "mecanismo": "porinas_permeabilidade",
+      "nome": "Perda de OprD (P. aeruginosa)",
+      "chaves": [
+        "oprd"
+      ],
+      "afeta": [
+        "meropenem"
+      ],
+      "preserva": [
+        "cefepima",
+        "piperacilina_tazobactam",
+        "ceftazidima_avibactam"
+      ],
+      "nota": "A OprD é a porina de entrada dos carbapenêmicos (efeito maior sobre imipenem que sobre meropenem). Beta-lactâmicos não carbapenêmicos não dependem dela, mas outros mecanismos podem afetá-los.",
+      "refs": [
+        "lister2009",
+        "nikaido2003"
+      ]
+    }
+  ]
+}

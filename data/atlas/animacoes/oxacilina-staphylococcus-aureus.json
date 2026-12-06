@@ -1,0 +1,58 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "oxacilina_staphylococcus_aureus",
+  "bacteria": "staphylococcus_aureus",
+  "farmaco": {
+    "classe": "oxacilina",
+    "droga": "oxacilina"
+  },
+  "alvo": "sintese_parede_pbp",
+  "estruturas_destaque": [
+    "parede_peptidoglicano",
+    "pbps"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Travessia da parede",
+      "acao": "fármaco atravessa o peptidoglicano",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "S. aureus é Gram-positiva e não tem membrana externa. A oxacilina atravessa a parede espessa de peptidoglicano, que é porosa, e chega às PBPs, ancoradas na face externa da membrana citoplasmática."
+    },
+    {
+      "n": 2,
+      "titulo": "Ligação às PBPs",
+      "acao": "anel beta-lactâmico acila a PBP",
+      "estruturas": [
+        "pbps"
+      ],
+      "texto": "O anel beta-lactâmico imita o terminal D-Ala-D-Ala do precursor do peptidoglicano. A PBP o reconhece e é acilada no sítio ativo, formando um complexo estável."
+    },
+    {
+      "n": 3,
+      "titulo": "Bloqueio da transpeptidação",
+      "acao": "ligações cruzadas não se formam",
+      "estruturas": [
+        "pbps",
+        "parede_peptidoglicano"
+      ],
+      "texto": "Com a PBP inativada, as ligações cruzadas entre as cadeias de peptidoglicano não se formam e a parede nova fica frágil."
+    },
+    {
+      "n": 4,
+      "titulo": "Lise celular",
+      "acao": "parede enfraquecida e autólise",
+      "estruturas": [
+        "parede_peptidoglicano"
+      ],
+      "texto": "A síntese fica comprometida enquanto enzimas autolíticas continuam remodelando a parede, o que leva à lise em bactérias em crescimento. O efeito é tempo-dependente (fT>CIM). Em MRSA, a PBP2a (mecA) tem baixa afinidade pelos beta-lactâmicos e mantém a síntese da parede (ver camada de resistência)."
+    }
+  ],
+  "refs": [
+    "typas2012",
+    "lowy1998",
+    "chambers2009"
+  ]
+}

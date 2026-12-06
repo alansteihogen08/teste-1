@@ -3,6 +3,17 @@
   "animacoes": [
     "ceftriaxona-escherichia-coli",
     "gentamicina-escherichia-coli",
-    "ciprofloxacino-escherichia-coli"
+    "ciprofloxacino-escherichia-coli",
+    "oxacilina-staphylococcus-aureus",
+    "vancomicina-staphylococcus-aureus",
+    "daptomicina-staphylococcus-aureus",
+    "polimixina-b-pseudomonas-aeruginosa",
+    "polimixina-b-acinetobacter-baumannii",
+    "meropenem-klebsiella-pneumoniae",
+    "meropenem-pseudomonas-aeruginosa",
+    "vancomicina-enterococcus-faecium",
+    "ceftriaxona-streptococcus-pneumoniae",
+    "azitromicina-mycoplasma-pneumoniae",
+    "metronidazol-clostridioides-difficile"
   ]
 }

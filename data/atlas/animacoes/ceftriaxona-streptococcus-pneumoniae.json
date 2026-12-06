@@ -1,0 +1,60 @@
+{
+  "_aviso": "Representação DIDÁTICA do mecanismo. Não é simulação molecular nem escala real. Texto rascunhado pelo assistente para revisão do farmacêutico.",
+  "id": "ceftriaxona_streptococcus_pneumoniae",
+  "bacteria": "streptococcus_pneumoniae",
+  "farmaco": {
+    "classe": "ceftriaxona",
+    "droga": "ceftriaxona"
+  },
+  "alvo": "sintese_parede_pbp",
+  "estruturas_destaque": [
+    "capsula",
+    "parede_peptidoglicano",
+    "pbps"
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "Cápsula e parede",
+      "acao": "fármaco chega à parede",
+      "estruturas": [
+        "capsula",
+        "parede_peptidoglicano"
+      ],
+      "texto": "S. pneumoniae é Gram-positiva e não tem membrana externa. A ceftriaxona atravessa a cápsula e a parede de peptidoglicano e alcança as PBPs."
+    },
+    {
+      "n": 2,
+      "titulo": "Ligação às PBPs",
+      "acao": "anel beta-lactâmico acila a PBP",
+      "estruturas": [
+        "pbps"
+      ],
+      "texto": "O fármaco se liga às PBPs do pneumococo (como PBP1a, PBP2x e PBP2b) e as acila no sítio ativo."
+    },
+    {
+      "n": 3,
+      "titulo": "Bloqueio da transpeptidação e lise",
+      "acao": "parede frágil e autólise",
+      "estruturas": [
+        "pbps",
+        "parede_peptidoglicano"
+      ],
+      "texto": "As ligações cruzadas não se formam e a parede fica frágil. A lise é potencializada pela autolisina LytA. O efeito é tempo-dependente (fT>CIM)."
+    },
+    {
+      "n": 4,
+      "titulo": "Resistência por PBPs em mosaico",
+      "acao": "afinidade reduzida",
+      "estruturas": [
+        "pbps"
+      ],
+      "texto": "Mutações nos genes das PBPs, que geram PBPs em mosaico, reduzem a afinidade pelos beta-lactâmicos e elevam a CIM (ver camada de resistência e os pontos de corte do BrCAST por sítio de infecção)."
+    }
+  ],
+  "refs": [
+    "kadioglu2008",
+    "typas2012",
+    "munita2016"
+  ]
+}
