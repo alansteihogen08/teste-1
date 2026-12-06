@@ -476,7 +476,8 @@ var CSS='\
 .sheet .wr{margin-top:.45rem;font-size:10.5px;line-height:1.5;background:rgba(251,191,36,.14);color:#FDE68A;border-radius:8px;padding:6px 8px}\
 .sheet ul.dl{padding-left:1rem;margin-top:.25rem}.sheet ul.dl li{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.85)}\
 .sheet .fx2{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}\
-.sheet button.fp{font-family:var(--font);cursor:pointer}';
+.sheet button.fp{font-family:var(--font);cursor:pointer}\
+.sheet .rs{border-color:rgba(248,113,113,.55)}.bdg.rd{background:#FEE2E2;color:#991B1B}';
 
 /* ───────── Etapa 3: camada de fármacos (antimicrobiano → alvo → estruturas desta espécie) ───────── */
 /* termos de classe usados só para sinalizar resistência intrínseca JÁ descrita na ficha da espécie (comparação por texto, sem acentos) */
@@ -530,6 +531,29 @@ function fichaOk(f){return (f.classe in FILE_OK)?FILE_OK[f.classe]:!!f.flag;}
 
 function animName(dr){var n=dr.droga.replace(/_/g,'-')+'-'+D.bug.id.replace(/_/g,'-'); return (D.anims||[]).indexOf(n)>=0?n:null;}
 
+/* ───────── Etapa 5: camada de resistência (mecanismo → estruturas afetadas → fármacos do alvo) ───────── */
+function resIds(r){
+  var f=function(a){return (a||[]).filter(function(e){return D.spec[e];});};
+  var ids=f(r.estrutura_destaque);
+  return ids.length?ids:f(r.estrutura_alternativa_gram_pos);
+}
+function resSheet(m,groups){
+  var r=D.res[m.id], b=D.bug, ids=resIds(r);
+  var h='<span class="vp">Camada de resistência × '+esc(b.nome_cientifico)+'</span><h2>'+esc(r.nome)+'</h2><p>'+esc(r.como_interfere)+'</p>';
+  h+='<div class="sl"><b>Nesta espécie'+(m.confianca?' (confiança '+esc(m.confianca)+')':'')+':</b> '+esc(m.detalhe)+'</div>';
+  h+='<div class="sl"><b>Estrutura(s) envolvida(s):</b> '+(ids.length?ids.map(function(e){return esc(D.est[e].nome);}).join(' · ')+' (em destaque, em vermelho, no modelo)':'sem estrutura correspondente representada no modelo')+'</div>';
+  var alvos=String(r.alvo_afetado||'').split('/'), btn='';
+  groups.forEach(function(g,gi){ if(alvos.indexOf(g.id)<0) return;
+    g.drugs.forEach(function(f,fi){ btn+='<button class="fp" type="button" data-rd="'+gi+'|'+fi+'">'+esc(drugName(f.droga))+'</button>'; }); });
+  if(btn) h+='<div class="sl"><b>Fármacos cujo alvo é afetado (nesta espécie):</b></div><div class="fx2">'+btn+'</div><div class="sl">Cada variante do mecanismo afeta só parte destes fármacos (ex.: ESBL não hidrolisa carbapenêmicos). Ver observações e o antibiograma.</div>';
+  else if(r.alvo_afetado==='varia') h+='<div class="sl">Mecanismo de alcance amplo: pode afetar fármacos de várias classes, conforme o sistema ou a variante.</div>';
+  else h+='<div class="sl">Fármacos deste alvo ainda não catalogados no Atlas.</div>';
+  if(r.observacoes&&r.observacoes.length) h+='<ul class="dl">'+[].concat(r.observacoes).map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>';
+  if(r.refs&&r.refs.length) h+='<div class="sl">Refs.: '+r.refs.map(refShort).join(' · ')+'</div>';
+  h+='<div class="sl">Espécies listadas = mecanismo descrito na literatura; a ausência de um mecanismo não significa que nunca ocorra. Conteúdo em revisão pelo farmacêutico.</div>';
+  return h;
+}
+
 function drugSheet(alvoId,dr){
   var a=D.alvos[alvoId], b=D.bug, nm=drugName(dr.droga);
   var h='<span class="vp">Fármaco × alvo × '+esc(b.nome_cientifico)+'</span><h2>'+esc(nm)+' — '+esc(a.nome)+'</h2><p>'+esc(a.mecanismo)+'</p>';
@@ -538,7 +562,7 @@ function drugSheet(alvoId,dr){
   var ri=intrinsecas(dr.droga);
   if(ri.length) h+='<div class="wr"><b>Resistência intrínseca descrita para a espécie:</b><br>'+ri.map(esc).join('<br>')+'</div>';
   var mec=(b.mecanismos_resistencia||[]).filter(function(m){var r=D.res[m.id];return r&&String(r.alvo_afetado||'').split('/').indexOf(alvoId)>=0;});
-  if(mec.length) h+='<div class="sl"><b>Mecanismos de resistência relacionados a este alvo:</b></div><ul class="dl">'+mec.map(function(m){var r=D.res[m.id];return '<li><b>'+esc(r.nome)+'.</b> '+esc(m.detalhe)+'</li>';}).join('')+'</ul>';
+  if(mec.length) h+='<div class="sl"><b>Mecanismos de resistência relacionados a este alvo:</b></div><ul class="dl">'+mec.map(function(m){var r=D.res[m.id];return '<li><b>'+esc(r.nome)+'.</b> '+esc(m.detalhe)+' <button class="fp rs" type="button" data-rs="'+esc(m.id)+'">Ver no modelo</button></li>';}).join('')+'</ul>';
   var amplos=(b.mecanismos_resistencia||[]).filter(function(m){var r=D.res[m.id];return r&&r.alvo_afetado==='varia';});
   if(amplos.length) h+='<div class="sl">Mecanismos de alcance amplo descritos na espécie (podem afetar vários fármacos): '+amplos.map(function(m){return esc(D.res[m.id].nome);}).join(' · ')+'.</div>';
   if(a.observacoes&&a.observacoes.length) h+='<ul class="dl">'+a.observacoes.map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>';
@@ -554,28 +578,32 @@ function ui(A){
   var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
   var stage=A.stageEl;
   var top=document.createElement('div'); top.className='atlas-top';
-  top.innerHTML='<button class="tool" id="a-est">Estruturas</button><button class="tool" id="a-drg">Fármacos</button><button class="tool" id="a-fic">Ficha</button>';
+  top.innerHTML='<button class="tool" id="a-est">Estruturas</button><button class="tool" id="a-drg">Fármacos</button><button class="tool" id="a-res">Resistência</button><button class="tool" id="a-fic">Ficha</button>';
   stage.appendChild(top);
   var ovE=document.createElement('div'); ovE.className='atlas-ov'; ovE.id='a-ovE';
   var ovF=document.createElement('div'); ovF.className='atlas-ov'; ovF.id='a-ovF';
   var ovD=document.createElement('div'); ovD.className='atlas-ov'; ovD.id='a-ovD';
-  stage.appendChild(ovE); stage.appendChild(ovF); stage.appendChild(ovD);
+  var ovR=document.createElement('div'); ovR.className='atlas-ov'; ovR.id='a-ovR';
+  stage.appendChild(ovE); stage.appendChild(ovF); stage.appendChild(ovD); stage.appendChild(ovR);
 
   ovE.innerHTML='<header><h3>Estruturas</h3><button id="a-all">Todas</button><button id="a-def">Padrão</button><button id="a-x1">✕</button></header><div class="bd" id="a-listE"></div>';
   ovF.innerHTML='<header><h3>Ficha microbiológica</h3><button id="a-x2">✕</button></header><div class="bd fc" id="a-listF"></div>';
   ovD.innerHTML='<header><h3>Antimicrobianos × alvos</h3><button id="a-x3">✕</button></header><div class="bd" id="a-listD"></div>';
+  ovR.innerHTML='<header><h3>Mecanismos de resistência</h3><button id="a-x4">✕</button></header><div class="bd" id="a-listR"></div>';
 
-  function show(ov){ovE.classList.toggle('show',ov===ovE);ovF.classList.toggle('show',ov===ovF);ovD.classList.toggle('show',ov===ovD);}
-  function hide(){ovE.classList.remove('show');ovF.classList.remove('show');ovD.classList.remove('show');}
+  function show(ov){ovE.classList.toggle('show',ov===ovE);ovF.classList.toggle('show',ov===ovF);ovD.classList.toggle('show',ov===ovD);ovR.classList.toggle('show',ov===ovR);}
+  function hide(){ovE.classList.remove('show');ovF.classList.remove('show');ovD.classList.remove('show');ovR.classList.remove('show');}
   document.getElementById('a-est').addEventListener('click',function(){ovE.classList.contains('show')?hide():(refresh(),show(ovE));});
   document.getElementById('a-fic').addEventListener('click',function(){ovF.classList.contains('show')?hide():show(ovF);});
   document.getElementById('a-drg').addEventListener('click',function(){ovD.classList.contains('show')?hide():(renderDrugs(),show(ovD));});
   document.getElementById('a-x1').addEventListener('click',hide);
   document.getElementById('a-x2').addEventListener('click',hide);
   document.getElementById('a-x3').addEventListener('click',hide);
+  document.getElementById('a-x4').addEventListener('click',hide);
+  document.getElementById('a-res').addEventListener('click',function(){ovR.classList.contains('show')?hide():(renderRes(),show(ovR));});
 
   /* painel de fármacos: agrupado por alvo; destaca no modelo as estruturas-alvo na espécie */
-  var groups=drugGroups(), drugState=null, animState=null, lastDrug=null;
+  var groups=drugGroups(), drugState=null, animState=null, lastDrug=null, resState=null;
   var sheetEl=document.getElementById('sheet'), gapEl=document.getElementById('gap'), bodyEl=document.getElementById('sheet-body');
   function renderDrugs(){
     var h='<div class="nd">Toque num fármaco para destacar, no modelo, a(s) estrutura(s)-alvo nesta espécie. Esta lista mostra onde cada fármaco atua e se o alvo existe na espécie; não é lista de espectro (fármacos sem atividade clínica, por exemplo por barreira de membrana, também aparecem). Conferir a ficha e o antibiograma.</div>';
@@ -599,6 +627,7 @@ function ui(A){
   function activate(alvoId,dr){
     var B=A.getBuilt(); if(!B) return;
     if(animState) stopAnim(B);
+    if(resState) clearRes(B);
     lastDrug={alvoId:alvoId,dr:dr};
     hide(); A.select(null);                       // limpa seleção anterior e fecha a ficha de estrutura
     var a=D.alvos[alvoId], ids=a.estruturas.filter(function(e){return vis[e];});
@@ -724,6 +753,55 @@ function ui(A){
     S.pos.copy(S.from).lerp(S.to,e);
     S.meshes.forEach(function(m,j){ var o=S.offs[j], w=now*0.003+j; m.position.set(S.pos.x+o[0]+0.03*Math.sin(w),S.pos.y+o[1]+0.03*Math.cos(w*1.3),S.pos.z+o[2]); });
     if(S.playing&&pn-S.tStep>6500){ if(S.i<S.steps.length-1) goStep(S.i+1); else { S.playing=false; renderAnim(); } }
+    A.redraw();
+  });
+
+  /* painel + destaque da camada de resistência */
+  var mecs=(D.bug.mecanismos_resistencia||[]).filter(function(m){return D.res[m.id];});
+  function renderRes(){
+    var h='<div class="nd">Toque num mecanismo para destacar em vermelho, no modelo, a(s) estrutura(s) envolvida(s) e ver os fármacos cujo alvo é afetado. Lista conforme a ficha da espécie; não substitui o antibiograma.</div>';
+    if(!mecs.length) h+='<p style="font-size:11.5px;color:var(--mu)">Sem mecanismos catalogados para esta espécie.</p>';
+    mecs.forEach(function(m,i){
+      var r=D.res[m.id];
+      h+='<div class="sr"><button class="nm" data-r="'+i+'">'+esc(r.nome)+'<small>'+esc(m.detalhe)+'</small></button>'+(m.confianca?'<span class="bdg rd">'+esc(m.confianca)+'</span>':'')+'</div>';
+    });
+    document.getElementById('a-listR').innerHTML=h;
+  }
+  document.getElementById('a-listR').addEventListener('click',function(e){
+    var b=e.target.closest('[data-r]'); if(b) activateRes(mecs[+b.getAttribute('data-r')]);
+  });
+  function clearRes(B){
+    if(resState&&B) resState.ids.forEach(function(id){ if(!B.targets[id]) return;
+      B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.setHex(0x000000); if(m.userData._ob!==undefined){ m.userData.baseOpacity=m.userData._ob; delete m.userData._ob; } });
+      applyVis(A,B,id); });
+    resState=null; A.redraw();
+  }
+  function activateRes(m){
+    var B=A.getBuilt(); if(!B||!m) return;
+    if(animState) stopAnim(B);
+    if(drugState) clearDrug(B);
+    if(resState) clearRes(B);
+    hide(); A.select(null);
+    var ids=resIds(D.res[m.id]).filter(function(e){return vis[e];});
+    ids.forEach(function(e){ if(vis[e].t===0) vis[e].t=1; });
+    resState={ids:ids};
+    ids.forEach(function(id){ B.targets[id].mats.forEach(function(m){   // camadas finas e translúcidas ficam mais visíveis enquanto em destaque
+      if(m.userData.baseOpacity<0.5&&m.userData._ob===undefined){ m.userData._ob=m.userData.baseOpacity; m.userData.baseOpacity=0.5; } }); applyVis(A,B,id); });
+    var t=ids.length&&B.targets[ids[0]]; if(t){ A.orbit.tTarget.copy(t.focus); A.orbit.tDist=t.dist; }
+    bodyEl.innerHTML=resSheet(m,groups);
+    sheetEl.classList.add('show'); gapEl.classList.add('hide'); sheetEl.scrollTop=0;
+    A.redraw();
+  }
+  bodyEl.addEventListener('click',function(e){
+    var rs=e.target.closest('[data-rs]'); if(rs){ var m=mecs.filter(function(x){return x.id===rs.getAttribute('data-rs');})[0]; if(m) activateRes(m); return; }
+    var rd=e.target.closest('[data-rd]'); if(rd){ var p=rd.getAttribute('data-rd').split('|'), g=groups[+p[0]]; if(g) activate(g.id,g.drugs[+p[1]]); }
+  });
+  A.frameHooks.push(function(dt,now){
+    if(!resState) return;
+    var B=A.getBuilt(); if(!B||A.state.scene!=='atlas') return;
+    if(A.state.sel!==null||!sheetEl.classList.contains('show')){ clearRes(B); return; }
+    var k=0.3+0.2*Math.sin(now*0.005);
+    resState.ids.forEach(function(id){ if(B.targets[id]) B.targets[id].mats.forEach(function(m){ if(m.emissive) m.emissive.setRGB(k*1.8,k*0.2,k*0.2); }); });
     A.redraw();
   });
 

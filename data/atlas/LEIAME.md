@@ -51,3 +51,10 @@ Botão "Fármacos" no card 3D (`js/atlas-bact.js`; lê `data/atlas/alvos.json`):
 - Controles: anterior, pausar/continuar (avanço automático a cada ~6,5 s), próximo, voltar ao fármaco. Tocar numa estrutura ou fechar a ficha encerra a animação.
 - Animações existentes (todas *E. coli*): ceftriaxona (PBPs), gentamicina (30S), ciprofloxacino (girase). Gentamicina e ciprofloxacino são rascunhos do assistente para revisão do farmacêutico; referências só entre as chaves já existentes em referencias.json.
 - Para criar novas: copiar um JSON, ajustar passos/estruturas e acrescentar o nome em `index.json` e em `sw.js`. Posições das partículas são esquemáticas (raio das camadas do envelope; centro da estrutura para as internas).
+
+## Etapa 5 — camada de resistência (2026-12-05)
+- Botão "Resistência" no card 3D: lista os `mecanismos_resistencia` da ficha da espécie (nome, detalhe e confiança quando existir). Ao tocar: a(s) estrutura(s) de `estrutura_destaque` pulsam em vermelho (para Gram-positivas sem a estrutura, usa `estrutura_alternativa_gram_pos`); camadas finas ganham opacidade temporária enquanto em destaque.
+- A ficha mostra como o mecanismo interfere, o detalhe da espécie, as observações e as referências, e botões para os fármacos cujo alvo é afetado (vindos de `alvo_afetado` → `alvos.json`, só os aplicáveis à espécie). Mecanismos "varia" ou "nao_catalogado" não listam fármacos.
+- Na ficha do fármaco (etapa 3), cada mecanismo relacionado tem o botão "Ver no modelo", que abre a camada de resistência.
+- A lista de fármacos é a do alvo, não a de cada variante: ex.: ESBL não hidrolisa carbapenêmicos. Isso está avisado na tela; refinar por variante (ex.: classe de beta-lactamase x fármaco) fica para depois.
+- Chlamydia trachomatis não tem mecanismos catalogados (painel vazio, por ora).
