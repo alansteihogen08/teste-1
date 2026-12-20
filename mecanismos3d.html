@@ -121,6 +121,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 <div class="bottom-gap" id="gap"></div>
 
 <script src="lib/three.min.js"></script>
+<script src="js/modelos-3d.js"></script>
 <script>
 (function(){
 'use strict';
@@ -323,12 +324,21 @@ function buildBact(){
   }),2,true);
 
   // parede de peptidoglicano (alvo: beta-lactâmicos/glicopeptídeos) + PBPs
-  add(B,'wall',new THREE.Mesh(cap(0.86,6,14),wireMat('#0A7EA4',0.32,0.75)),-1,true);
-  add(B,'wall',new THREE.Mesh(cap(0.86,8,20),shellMat('#0A7EA4',0.10,0.30)),-1,true);
-  const pbp=surf(0.86,34);
-  add(B,'wall',instanced(new THREE.BoxGeometry(0.11,0.11,0.075),phong('#3498DB'),pbp.length,function(i,d){
-    d.position.copy(pbp[i].p); d.quaternion.setFromUnitVectors(V(0,0,1),pbp[i].n); d.scale.set(1,1,1);
-  }),2,true);
+  if(window.Modelos3D&&window.Modelos3D.peptidoglicano){
+    // peptidoglicano esquemático (js/modelos-3d.js): fitas de glicano, pontes peptídicas, D-Ala–D-Ala e PBPs
+    add(B,'wall',new THREE.Mesh(cap(0.86,8,20),shellMat('#0A7EA4',0.06,0.22)),-1,true);
+    const pg=window.Modelos3D.peptidoglicano(THREE,{r:0.86,L:L,rng:R,sitios:surf(0.86,26)});
+    add(B,'wall',pg.glicano,2,true);
+    add(B,'wall',pg.pontes,-1,true); add(B,'wall',pg.pontas,-1,true);
+    add(B,'wall',pg.ancoras,2,true); add(B,'wall',pg.lobosA,2,true); add(B,'wall',pg.lobosB,2,true); add(B,'wall',pg.sitiosAtivos,-1,true);
+  } else {
+    add(B,'wall',new THREE.Mesh(cap(0.86,6,14),wireMat('#0A7EA4',0.32,0.75)),-1,true);
+    add(B,'wall',new THREE.Mesh(cap(0.86,8,20),shellMat('#0A7EA4',0.10,0.30)),-1,true);
+    const pbp=surf(0.86,34);
+    add(B,'wall',instanced(new THREE.BoxGeometry(0.11,0.11,0.075),phong('#3498DB'),pbp.length,function(i,d){
+      d.position.copy(pbp[i].p); d.quaternion.setFromUnitVectors(V(0,0,1),pbp[i].n); d.scale.set(1,1,1);
+    }),2,true);
+  }
 
   // membrana interna + citoplasma (visual)
   deco(B,new THREE.Mesh(cap(0.77,8,20),shellMat('#5BA882',0.12)),true);
