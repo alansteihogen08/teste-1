@@ -132,6 +132,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 <script src="lib/three.min.js"></script>
 <script src="js/modelos-3d.js"></script>
 <script src="js/mecanismos-ribo.js"></script>
+<script src="js/mecanismos-parede.js"></script>
 <script>
 (function(){
 'use strict';
@@ -147,6 +148,16 @@ const SCENES = {
       '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — leitura do mRNA', b:'Toque numa classe para ver como ela age.', s:'Cmax/MIC (aminoglicosídeos) · AUC/MIC (tetraciclinas)'},
       '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — ligação peptídica e túnel de saída', b:'Toque numa classe para ver como ela age.', s:'AUC/MIC (azitromicina, linezolida, clindamicina) · T>MIC também é relevante para alguns'},
       'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA', b:'O mRNA traz a mensagem; os tRNAs trazem os aminoácidos aos sítios A e P, na interface entre 30S e 50S.', s:'—'},
+    },
+  },
+  parede: {
+    note: 'Estruturas moleculares reais; cada fármaco mostrado é um exemplo da classe. Peptidoglicano esquemático.',
+    bg: '#EBF5FB',
+    sLabel: 'PK/PD',
+    home: {dist:6.6, half:1.85},
+    tips: {
+      'pbp':  {c:'#2563EB', chip:'Beta-lactâmicos', t:'Beta-lactâmicos — PBP', b:'Penicilinas, cefalosporinas, carbapenêmicos e monobactâmicos: o anel beta-lactâmico imita o D-Ala-D-Ala e acila a serina do sítio ativo da PBP. Cada fármaco tem afinidade diferente pelas PBPs. Exemplo mostrado: meropenem.', s:'%T>MIC'},
+      'alvo': {c:'#EA580C', chip:'Glicopeptídeos', t:'Glicopeptídeos — D-Ala-D-Ala', b:'Vancomicina e teicoplanina ligam-se ao D-Ala-D-Ala e impedem a transglicosilação e a transpeptidação. São grandes demais para atravessar a membrana externa: não agem em Gram-negativos. Exemplo mostrado: vancomicina.', s:'AUC/MIC (vancomicina)'},
     },
   },
   bact: {
@@ -194,6 +205,7 @@ const SCENES = {
 
 /* Fichas do app ligadas a cada alvo: [rótulo, classeId, drogaId] (mesmos ids usados em openDrug no index.html) */
 const FICHAS = {
+  get parede(){const g=['vancomicina','teicoplanina'];return {pbp:this.bact.wall.filter(function(f){return g.indexOf(f[2])<0;}),alvo:this.bact.wall.filter(function(f){return g.indexOf(f[2])>-1;})};},
   get ribo(){return {'30s':this.bact['30s'],'50s':this.bact['50s']};},
   bact:{
     wall:[['Ampicilina','ampicilina','ampicilina'],['Oxacilina','oxacilina','oxacilina'],['Pip-tazo','piperacilina_tazobactam','piperacilina_tazobactam'],['Cefazolina','beta_lactamicos','cefazolina'],['Ceftriaxona','ceftriaxona','ceftriaxona'],['Cefepima','cefepima','cefepima'],['Ceftaz-avibactam','ceftazidima_avibactam','ceftazidima_avibactam'],['Meropenem','meropenem','meropenem'],['Ertapenem','beta_lactamicos','ertapenem'],['Aztreonam','beta_lactamicos','aztreonam'],['Vancomicina','glicopeptideos','vancomicina'],['Teicoplanina','glicopeptideos','teicoplanina']],
@@ -433,9 +445,14 @@ const RIBO_HD='data/atlas/modelos/ribossomo-70s-hd.glb';
 const RIBO_ESCALA=3.1;
 let riboOk=false, molClip=true, molSep=0, molSepAlvo=0;
 function syncMolTools(){
-  const m=document.getElementById('t-mol'), sp=document.getElementById('t-sep'), in3=state.scene==='ribo';
-  m.hidden=!(riboOk&&(state.scene==='bact'||in3)); m.textContent=in3?'← Célula':'Molécula 70S'; m.classList.toggle('on',in3);
-  sp.hidden=!in3; sp.classList.toggle('on',molSepAlvo>0); sp.textContent=molSepAlvo>0?'Unir':'Separar';
+  const m=document.getElementById('t-mol'), sp=document.getElementById('t-sep'), r=state.scene==='ribo', in3=r||state.scene==='parede';
+  m.hidden=!(in3||(riboOk&&state.scene==='bact')); m.textContent=in3?'← Célula':'Molécula 70S'; m.classList.toggle('on',in3);
+  sp.hidden=!r; sp.classList.toggle('on',molSepAlvo>0); sp.textContent=molSepAlvo>0?'Unir':'Separar';
+  document.getElementById('t-clip').hidden=state.scene==='parede';
+}
+function abrirParede(sel){
+  molClip=state.clip; setClip(false); setScene('parede',sel); if(cur.status) document.getElementById('note').textContent=cur.status;
+  document.getElementById('t-clip').classList.toggle('on',state.clip);
 }
 function buildRibo(){
   const B=newB(), S={scene:'ribo'};
@@ -469,7 +486,8 @@ function moverSubunidades(){
 }
 function abrirMolecula(){
   const sel=(state.sel==='30s'||state.sel==='50s')?state.sel:null;
-  if(state.scene==='ribo'){ setClip(molClip); setScene('bact',sel); }
+  if(state.scene==='parede'){ setClip(molClip); setScene('bact','wall'); }
+  else if(state.scene==='ribo'){ setClip(molClip); setScene('bact',sel); }
   else{ molClip=state.clip; setClip(false); setScene('ribo',sel); if(cur.status) document.getElementById('note').textContent=cur.status; }
   document.getElementById('t-clip').classList.toggle('on',state.clip);
 }
@@ -601,7 +619,7 @@ function placeCam(){
 
 function getScene(key){
   if(!built[key]){
-    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='ribo'?buildRibo():key==='fungi'?buildFungi():buildViral();
+    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='ribo'?buildRibo():key==='parede'?window.MecParede.build(api()):key==='fungi'?buildFungi():buildViral();
     B.root.visible=false; scene.add(B.root); built[key]=B;
   }
   return built[key];
@@ -635,6 +653,7 @@ function buildChips(key){
 
 function select(id,silent){
   if(window.MecRibo) window.MecRibo.parar();
+  if(window.MecParede) window.MecParede.parar();
   state.sel=id||null;
   const tips=SCENES[state.scene].tips;
   // materiais: restaura todos, destaca o alvo
@@ -655,12 +674,14 @@ function select(id,silent){
     document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2><p>'+d.b+'</p><div class="sl"><b>'+SCENES[state.scene].sLabel+':</b> '+d.s+'</div><div class="fx" id="fx"></div>';
     renderFichas();
     if(window.MecRibo) window.MecRibo.painel(state.sel);
+    if(window.MecParede) window.MecParede.painel(state.sel);
     sheet.classList.add('show'); gap.classList.add('hide');
     orbit.tTarget.copy(t.focus); orbit.tDist=t.dist;
   }else{
     sheet.classList.remove('show'); gap.classList.remove('hide');
     orbit.tTarget.set(0,0,0); orbit.tDist=homeDist(state.scene);
   }
+  if(state.scene==='parede'&&window.MecParede) window.MecParede.mostrar(state.sel);
   state.dirty=true;
 }
 
@@ -741,6 +762,7 @@ function frame(now){
   for(let i=0;i<frameHooks.length;i++) frameHooks[i](dt,now);
   moverSubunidades();
   if(window.MecRibo) window.MecRibo.quadro(now);
+  if(window.MecParede) window.MecParede.quadro(now);
   if(!state.dirty) return;
   state.dirty=false; placeCam(); renderer.render(scene,camera);
 }
@@ -763,6 +785,8 @@ if(window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
 
 if(window.MecRibo) window.MecRibo.ligar({state:function(){return state;},orbit:orbit,cur:function(){return cur;},built:built,camera:function(){return camera;},
   select:select,abrir:abrirMolecula,pronto:function(){return riboOk;},escala:RIBO_ESCALA});
+if(window.MecParede) window.MecParede.ligar({state:function(){return state;},orbit:orbit,cur:function(){return cur;},select:select,abrir:abrirParede,
+  nota:function(){return SCENES.parede.note;},camera:function(){return camera;},redraw:function(){state.dirty=true;},remover:function(k,B){scene.remove(B.root);delete built[k];}});
 
 /* ───────────────────────── INÍCIO ───────────────────────── */
 function start(){
