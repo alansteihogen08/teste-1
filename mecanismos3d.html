@@ -45,6 +45,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .hint.off{opacity:0;}
 .tools{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;}
 .tool{font-family:var(--font);font-size:9.5px;font-weight:700;color:var(--mu);background:rgba(255,255,255,.92);border:1px solid var(--bd);border-radius:9px;padding:6px 9px;cursor:pointer;min-width:62px;text-align:center;}
+.tool[hidden]{display:none;}
 .tool.on{color:#fff;background:var(--ac);border-color:var(--ac);}
 .note{position:absolute;left:8px;bottom:8px;max-width:58%;font-size:9px;line-height:1.45;color:var(--mu);background:rgba(255,255,255,.82);border-radius:8px;padding:4px 8px;pointer-events:none;}
 .nogl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1.5rem;font-size:12px;color:var(--mu);line-height:1.6;background:var(--sf);}
@@ -101,6 +102,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
   <div class="hint" id="hint">Arraste para girar · pince para zoom · toque num alvo</div>
   <div class="note" id="note"></div>
   <div class="tools">
+    <button class="tool" id="t-mol" hidden>Molécula 70S</button>
+    <button class="tool" id="t-sep" hidden>Separar</button>
     <button class="tool on" id="t-clip">Corte</button>
     <button class="tool on" id="t-lab">Rótulos</button>
     <button class="tool" id="t-auto">Girar</button>
@@ -128,6 +131,17 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 
 /* ───────────────────────── DADOS (mesmo conteúdo do esquema 2D) ───────────────────────── */
 const SCENES = {
+  ribo: {
+    note: 'Estrutura real PDB 1VY4: ribossomo 70S de Thermus thermophilus (não é E. coli), raios X 2,6 Å. Superfície calculada dos átomos.',
+    bg: '#EBF5FB',
+    sLabel: 'Fonte',
+    home: {dist:6.2, half:1.75},
+    tips: {
+      '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — Aminoglicosídeos & Tetraciclinas', b:'rRNA 16S (verde-claro) e proteínas (verde-escuro). Aminoglicosídeos ligam-se ao centro de decodificação (sítio A do 16S) e induzem leitura errônea; tetraciclinas impedem a acomodação do aminoacil-tRNA no sítio A.', s:'PDB 1VY4, cadeias AA–AU'},
+      '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — Macrolídeos, Clindamicina & Linezolida', b:'rRNA 23S e 5S (âmbar) e proteínas (laranja). Macrolídeos ocluem o túnel de saída do peptídeo; clindamicina e linezolida atuam no centro peptidiltransferase.', s:'PDB 1VY4, cadeias BA–B9'},
+      'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA no interior do ribossomo', b:'Ficam na interface entre 30S e 50S. Use “Separar” ou toque em tRNA · mRNA para vê-los.', s:'PDB 1VY4, cadeias AV–AY'},
+    },
+  },
   bact: {
     bg: '#EBF5FB',
     note: 'Bacilo Gram-negativo esquemático (membrana externa, parede, membrana interna).',
@@ -173,6 +187,7 @@ const SCENES = {
 
 /* Fichas do app ligadas a cada alvo: [rótulo, classeId, drogaId] (mesmos ids usados em openDrug no index.html) */
 const FICHAS = {
+  get ribo(){return {'30s':this.bact['30s'],'50s':this.bact['50s']};},
   bact:{
     wall:[['Ampicilina','ampicilina','ampicilina'],['Oxacilina','oxacilina','oxacilina'],['Pip-tazo','piperacilina_tazobactam','piperacilina_tazobactam'],['Cefazolina','beta_lactamicos','cefazolina'],['Ceftriaxona','ceftriaxona','ceftriaxona'],['Cefepima','cefepima','cefepima'],['Ceftaz-avibactam','ceftazidima_avibactam','ceftazidima_avibactam'],['Meropenem','meropenem','meropenem'],['Ertapenem','beta_lactamicos','ertapenem'],['Aztreonam','beta_lactamicos','aztreonam'],['Vancomicina','glicopeptideos','vancomicina'],['Teicoplanina','glicopeptideos','teicoplanina']],
     dna:[['Ciprofloxacino','ciprofloxacino','ciprofloxacino'],['Levofloxacino','levofloxacino','levofloxacino'],['Moxifloxacino','quinolonas','moxifloxacino']],
@@ -352,12 +367,14 @@ function buildBact(){
   const pd=proxy(new THREE.CylinderGeometry(0.28,0.28,1.5,10)); pd.rotation.z=Math.PI/2; pd.position.set(-0.85,0.1,0);
   add(B,'dna',pd,3);
 
-  // ribossomos: 50S (âmbar) sobre 30S (verde)
+  // ribossomos: modelo procedural (fallback) — substituído pela estrutura molecular real (GLB) quando ela carrega
+  const ribFallback=[];
   [[0.25,0.35,-0.2],[0.75,0.45,0.1],[1.25,0.2,-0.3],[0.95,-0.3,-0.25],[0.4,-0.1,0.38]].forEach(function(p){
     const a=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),phong('#F59E0B',{emissive:0x000000})); a.scale.set(0.2,0.155,0.16); a.position.set(p[0],p[1]+0.1,p[2]);
     const b=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),phong('#10B981',{emissive:0x000000})); b.scale.set(0.15,0.1,0.125); b.position.set(p[0]+0.02,p[1]-0.075,p[2]);
-    add(B,'50s',a,3); add(B,'30s',b,3);
+    add(B,'50s',a,3); add(B,'30s',b,3); ribFallback.push(a,b);
   });
+  carregarRibossomoReal(B,ribFallback);
 
   // folato: DHPS e DHFR
   const e1=new THREE.Mesh(new THREE.CapsuleGeometry(0.075,0.12,4,10),phong('#0891B2',{emissive:0x000000})); e1.rotation.z=Math.PI/2; e1.position.set(-0.05,-0.42,0.15);
@@ -370,6 +387,85 @@ function buildBact(){
   const dh=labelSprite('DHPS','#0891B2'); dh.position.set(-0.15,-0.7,0.2); dh.scale.multiplyScalar(0.75); B.root.add(dh); B.labels.push(dh);
   const df=labelSprite('DHFR','#0A7EA4'); df.position.set(0.5,-0.72,0.12); df.scale.multiplyScalar(0.75); B.root.add(df); B.labels.push(df);
   return B;
+}
+
+
+/* Ribossomo 70S com estrutura molecular real (PDB → GLB, ver tools/pdb_para_glb.py). Carregado sob demanda; se falhar, o modelo procedural permanece. */
+const RIBO_GLB='data/atlas/modelos/ribossomo-70s.glb';
+function carregarRibossomoReal(B,fallback){
+  if(!window.Modelos3D||!window.Modelos3D.carregarGLB) return;
+  window.Modelos3D.carregarGLB(THREE,RIBO_GLB).then(function(r){
+    const g30=r.geos.ribossomo_30s, g50=r.geos.ribossomo_50s, gl=r.geos.ribossomo_ligantes;
+    if(!g30||!g50) throw new Error('GLB sem 30S/50S');
+    // posições (x,y,z), escala e rotação (Euler) de cada cópia; a do meio é a que a câmera enquadra ao tocar em 30S/50S
+    const P=[[0.35,0.2,-0.12,0.54,[0.4,0.9,0.2]],[0.95,0.08,0.1,0.58,[0.05,0.0,0.0]],[1.5,0.02,-0.15,0.5,[-0.3,2.4,0.4]]];
+    const mat=function(){const m=new THREE.MeshPhongMaterial({vertexColors:true,color:0xd4d4d4,shininess:14,specular:0x151515});m.userData.noPulse=true;return m;};
+    const mk3=function(g){return new THREE.InstancedMesh(g,mat(),P.length);};
+    const m30=mk3(g30), m50=mk3(g50), ml=gl?mk3(gl):null, d=new THREE.Object3D();
+    P.forEach(function(p,i){
+      d.position.set(p[0],p[1],p[2]); d.scale.setScalar(p[3]); d.rotation.set(p[4][0],p[4][1],p[4][2]); d.updateMatrix();
+      m30.setMatrixAt(i,d.matrix); m50.setMatrixAt(i,d.matrix); if(ml) ml.setMatrixAt(i,d.matrix);
+    });
+    [m30,m50,ml].forEach(function(m){if(m){m.instanceMatrix.needsUpdate=true; m.computeBoundingSphere&&m.computeBoundingSphere();}});
+    add(B,'30s',m30,3,true); add(B,'50s',m50,3,true); if(ml) deco(B,ml,true);
+    fallback.forEach(function(m){m.visible=false;});
+    B.clipMats.forEach(function(m){m.clippingPlanes=state.clip?[clipPlane]:[];m.needsUpdate=true;});
+    // enquadra a cópia do meio e informa a origem da estrutura na ficha
+    const tp=SCENES.bact.tips, tag='Estrutura molecular real · '+(r.meta.fonte||'PDB')+' · superfície calculada dos átomos';
+    tp['30s'].v=tag; tp['50s'].v=tag;
+    B.targets['30s'].focus.set(P[1][0],P[1][1],P[1][2]); B.targets['30s'].dist=2.1;
+    B.targets['50s'].focus.set(P[1][0],P[1][1],P[1][2]); B.targets['50s'].dist=2.1;
+    document.documentElement.setAttribute('data-ribossomo','real');
+    riboOk=true; syncMolTools();
+    state.dirty=true;
+  }).catch(function(e){console.warn('Ribossomo molecular indisponível; usando modelo procedural.',e);});
+}
+
+
+/* ───────── MODO MOLÉCULA: ribossomo 70S isolado, em alta resolução (carregado só ao abrir) ───────── */
+const RIBO_HD='data/atlas/modelos/ribossomo-70s-hd.glb';
+const RIBO_ESCALA=3.1;
+let riboOk=false, molClip=true, molSep=0, molSepAlvo=0;
+function syncMolTools(){
+  const m=document.getElementById('t-mol'), sp=document.getElementById('t-sep'), in3=state.scene==='ribo';
+  m.hidden=!(riboOk&&(state.scene==='bact'||in3)); m.textContent=in3?'← Célula':'Molécula 70S'; m.classList.toggle('on',in3);
+  sp.hidden=!in3; sp.classList.toggle('on',molSepAlvo>0); sp.textContent=molSepAlvo>0?'Unir':'Separar';
+}
+function buildRibo(){
+  const B=newB(), S={scene:'ribo'};
+  mk(B,'30s',Object.assign({focus:[0,0,0],dist:6.2,label:'30S',lp:[-1.15,1.15,0]},S));
+  mk(B,'50s',Object.assign({focus:[0,0,0],dist:6.2,label:'50S',lp:[-1.15,-1.15,0]},S));
+  mk(B,'lig',Object.assign({focus:[0,0,0],dist:6.2,label:'tRNA · mRNA',lp:[1.15,0.05,0.9]},S));
+  B.partes={}; B.status='Carregando estrutura molecular…';
+  window.Modelos3D.carregarGLB(THREE,RIBO_HD).then(function(r){
+    [['30s','ribossomo_30s',1],['50s','ribossomo_50s',-1],['lig','ribossomo_ligantes',0]].forEach(function(d){
+      const m=new THREE.MeshPhongMaterial({vertexColors:true,color:0xd9d9d9,shininess:14,specular:0x181818,side:THREE.DoubleSide});
+      m.userData.noPulse=true; m.userData.dim=true;
+      const mesh=new THREE.Mesh(r.geos[d[1]],m); mesh.scale.setScalar(RIBO_ESCALA);
+      add(B,d[0],mesh,3,true); B.partes[d[0]]={mesh:mesh,dir:d[2],lab:null};
+    });
+    B.status='';
+    if(state.scene==='ribo'){applyClip(); select(state.sel,true); document.getElementById('note').textContent=SCENES.ribo.note;}
+    document.documentElement.setAttribute('data-molecula','ok');
+    state.dirty=true;
+  }).catch(function(e){
+    console.warn('Modelo detalhado indisponível',e);
+    document.getElementById('note').textContent='Não foi possível carregar a estrutura molecular. Volte à célula.';
+    scene.remove(B.root); delete built.ribo;
+  });
+  return B;
+}
+function moverSubunidades(){
+  if(state.scene!=='ribo'||Math.abs(molSepAlvo-molSep)<0.002) return;
+  molSep+=(molSepAlvo-molSep)*0.14;
+  Object.keys(cur.partes).forEach(function(k){const p=cur.partes[k]; p.mesh.position.y=p.dir*molSep;});
+  state.dirty=true;
+}
+function abrirMolecula(){
+  const sel=(state.sel==='30s'||state.sel==='50s')?state.sel:null;
+  if(state.scene==='ribo'){ setClip(molClip); setScene('bact',sel); }
+  else{ molClip=state.clip; setClip(false); setScene('ribo',sel); if(cur.status) document.getElementById('note').textContent=cur.status; }
+  document.getElementById('t-clip').classList.toggle('on',state.clip);
 }
 
 /* ───────────────────────── CENA: FUNGO ───────────────────────── */
@@ -499,7 +595,7 @@ function placeCam(){
 
 function getScene(key){
   if(!built[key]){
-    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='fungi'?buildFungi():buildViral();
+    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='ribo'?buildRibo():key==='fungi'?buildFungi():buildViral();
     B.root.visible=false; scene.add(B.root); built[key]=B;
   }
   return built[key];
@@ -509,7 +605,7 @@ function setScene(key,sel){
   if(!SCENES[key]) key='bact';
   if(cur) cur.root.visible=false;
   state.scene=key; cur=getScene(key); cur.root.visible=true;
-  applyClip(); applyLabels();
+  applyClip(); applyLabels(); syncMolTools();
   orbit.theta=0.4; orbit.phi=1.2; orbit.dist=orbit.tDist=homeDist(key); orbit.target.set(0,0,0); orbit.tTarget.set(0,0,0);
   document.querySelectorAll('.itab').forEach(function(b){b.classList.toggle('on',b.dataset.s===key);});
   document.getElementById('note').textContent=SCENES[key].note; stageEl.style.background=SCENES[key].bg;
@@ -540,6 +636,9 @@ function select(id,silent){
     cur.targets[k].mats.forEach(function(m){
       if(m.userData.selOpacity!==undefined) m.opacity=on?m.userData.selOpacity:m.userData.baseOpacity;
       if(m.emissive) m.emissive.setHex(0x000000);
+      if(m.userData.dim){ // modo Molécula: destaca escurecendo as outras partes (sem clarear a selecionada)
+        const other=!!state.sel&&!on; m.opacity=other?0.13:1; m.transparent=other; m.depthWrite=!other; m.needsUpdate=true;
+      }
     });
   });
   document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.id===state.sel);});
@@ -628,16 +727,19 @@ function frame(now){
   if(Math.abs(dd)>0.002||dv>0.002){orbit.dist+=dd*0.14;orbit.target.lerp(orbit.tTarget,0.14);state.dirty=true;}
   if(state.sel){ // pulsa o alvo selecionado
     const k=0.3+0.2*Math.sin(now*0.005);
-    cur.targets[state.sel].mats.forEach(function(m){if(m.emissive)m.emissive.copy(m.color).multiplyScalar(k);});
+    cur.targets[state.sel].mats.forEach(function(m){if(m.emissive&&!m.userData.noPulse)m.emissive.copy(m.color).multiplyScalar(k);});
     state.dirty=true;
   }
   for(let i=0;i<frameHooks.length;i++) frameHooks[i](dt,now);
+  moverSubunidades();
   if(!state.dirty) return;
   state.dirty=false; placeCam(); renderer.render(scene,camera);
 }
 
 /* ───────────────────────── BOTÕES ───────────────────────── */
 function bindTool(id,fn){const b=document.getElementById(id);b.addEventListener('click',function(){const on=!b.classList.contains('on');b.classList.toggle('on',on);fn(on);});}
+document.getElementById('t-mol').addEventListener('click',abrirMolecula);
+document.getElementById('t-sep').addEventListener('click',function(){molSepAlvo=molSepAlvo>0?0:0.55;syncMolTools();state.dirty=true;});
 bindTool('t-clip',setClip); bindTool('t-lab',setLabels); bindTool('t-auto',function(v){state.auto=v;state.dirty=true;});
 document.getElementById('t-reset').addEventListener('click',function(){
   orbit.theta=0.4;orbit.phi=1.2;select(null);orbit.tDist=homeDist(state.scene);state.dirty=true;

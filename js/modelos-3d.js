@@ -100,5 +100,43 @@ function peptidoglicano(THREE,o){
   return {glicano:glicano,pontes:pontes,pontas:pontas,ancoras:ancoras,lobosA:lobosA,lobosB:lobosB,sitiosAtivos:ativos,tris:Math.round(total),aneis:rings.length,pontesN:links.length,cadeiasLivres:stubs.length};
 }
 
-window.Modelos3D={peptidoglicano:peptidoglicano};
+/* ───────── modelos moleculares reais (GLB gerado por tools/pdb_para_glb.py) ─────────
+   Leitor mínimo de GLB (um buffer; POSITION, NORMAL, COLOR_0, índices). Carrega sob demanda e guarda a Promise em cache.
+   Retorna {geos:{nome:BufferGeometry}, meta:{fonte,organismo,...}} */
+var _cacheGLB={};
+function lerGLB(THREE,buf){
+  var dv=new DataView(buf);
+  if(dv.getUint32(0,true)!==0x46546C67) throw new Error('GLB inválido');
+  var jl=dv.getUint32(12,true), js=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl)));
+  var bo=20+jl+8, bin=buf.slice(bo,bo+dv.getUint32(20+jl,true));
+  var NC={SCALAR:1,VEC3:3,VEC4:4}, TA={5126:Float32Array,5121:Uint8Array,5123:Uint16Array,5125:Uint32Array};
+  function acc(i){
+    var a=js.accessors[i], v=js.bufferViews[a.bufferView], n=NC[a.type];
+    return {arr:new TA[a.componentType](bin,(v.byteOffset||0)+(a.byteOffset||0),a.count*n),n:n,norm:!!a.normalized,count:a.count};
+  }
+  var geos={};
+  js.nodes.forEach(function(nd){
+    if(nd.mesh==null) return;
+    var pr=js.meshes[nd.mesh].primitives[0], g=new THREE.BufferGeometry(), P=acc(pr.attributes.POSITION), N=acc(pr.attributes.NORMAL), I=acc(pr.indices);
+    g.setAttribute('position',new THREE.BufferAttribute(P.arr,3));
+    g.setAttribute('normal',new THREE.BufferAttribute(N.arr,3));
+    if(pr.attributes.COLOR_0!=null){
+      var C=acc(pr.attributes.COLOR_0), f=new Float32Array(C.count*3), k=C.norm?1/255:1;
+      for(var i=0;i<C.count;i++){f[i*3]=C.arr[i*C.n]*k; f[i*3+1]=C.arr[i*C.n+1]*k; f[i*3+2]=C.arr[i*C.n+2]*k;}
+      g.setAttribute('color',new THREE.BufferAttribute(f,3));
+    }
+    g.setIndex(new THREE.BufferAttribute(I.arr,1));
+    g.computeBoundingSphere();
+    geos[nd.name]=g;
+  });
+  return {geos:geos,meta:(js.asset&&js.asset.extras)||{}};
+}
+function carregarGLB(THREE,url){
+  if(!_cacheGLB[url]) _cacheGLB[url]=fetch(url).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status+' '+url); return r.arrayBuffer();
+  }).then(function(b){return lerGLB(THREE,b);}).catch(function(e){delete _cacheGLB[url]; throw e;});
+  return _cacheGLB[url];
+}
+
+window.Modelos3D={peptidoglicano:peptidoglicano,carregarGLB:carregarGLB};
 })();

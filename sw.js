@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v27';
+const CACHE = 'pharmacalc-v28';
  
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   'calculadoras/peso.html',
   'js/atlas-bact.js',
   'js/modelos-3d.js',
+  'data/atlas/modelos/ribossomo-70s.glb',
   'data/amicacina.json',
   'data/amoxicilina-clavulanato-iv.json',
   'data/ampicilina-sulbactam.json',
