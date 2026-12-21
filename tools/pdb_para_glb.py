@@ -32,9 +32,20 @@ PERFIS = {
              'sigma': 4.0, 'tris': 2600, 'cor_rna': '#4ADE80', 'cor_prot': '#0F766E'},
             {'nome': 'ribossomo_50s', 'cadeias': ['BA', 'BB'] + ['B%s' % c for c in 'DEFGHIJKLMNOPQRSTUVWXYZ0123456789'],
              'sigma': 4.0, 'tris': 4200, 'cor_rna': '#FBBF24', 'cor_prot': '#C2410C'},
-            {'nome': 'ribossomo_ligantes', 'cadeias': ['AV', 'AW', 'AX', 'AY'],
+            {'nome': 'ribossomo_trna_a', 'cadeias': ['AW'],  # tRNA do sítio A
+             'sigma': 3.0, 'tris': 500, 'cor_rna': '#C026D3', 'cor_prot': '#7C3AED'},
+            {'nome': 'ribossomo_ligantes', 'cadeias': ['AV', 'AX', 'AY'],  # mRNA e tRNAs P/E
              'sigma': 3.0, 'tris': 1400, 'cor_rna': '#C026D3', 'cor_prot': '#7C3AED'},
         ],
+        # sítios de ligação: centróide dos resíduos (numeração de rRNA coincide com a usada na literatura)
+        'sitios': {
+            'aminoglicosideo': [('AA', [1408, 1492, 1493])],
+            'tetraciclina': [('AA', [966, 1054])],
+            'macrolideo': [('BA', [2058, 2059])],
+            'ptc': [('BA', [2451, 2452])],
+            'linezolida': [('BA', [2505, 2585])],
+            'saida_tunel': [('BX', None), ('BY', None)],
+        },
         'eixo_30s_50s': ('ribossomo_30s', 'ribossomo_50s'),  # 30S fica acima (+Y) da 50S
         'ligantes_para_z': 'ribossomo_ligantes',             # tRNA/mRNA voltados para +Z (câmera)
     },
@@ -173,7 +184,13 @@ def main():
         p['v'] = ((p['v'] - cen) @ R.T) / (2 * raio)          # diâmetro do conjunto = 1
         p['n'] = p['n'] @ R.T
         p['n'] /= np.maximum(np.linalg.norm(p['n'], axis=1, keepdims=True), 1e-9)
-    meta = {'fonte': P['fonte'], 'organismo': P['organismo'], 'unidade': 'diâmetro do ribossomo = 1',
+    sitios = {}
+    for nome, sel in P.get('sitios', {}).items():
+        pts = []
+        for cad, nums in sel:
+            pts += [[at.pos.x, at.pos.y, at.pos.z] for r in st[0][cad] if nums is None or r.seqid.num in nums for at in r]
+        sitios[nome] = [round(float(x), 4) for x in ((np.mean(pts, 0) - cen) @ R.T) / (2 * raio)]
+    meta = {'sitios': sitios, 'fonte': P['fonte'], 'organismo': P['organismo'], 'unidade': 'diâmetro do ribossomo = 1',
             'representacao': 'superfície gaussiana (σ≈%s Å) calculada dos átomos; cor = RNA x proteína, com oclusão ambiente' % ('2' if a.hd else '3–4')}
     gravar_glb(partes, a.saida, meta)
     tot = sum(len(p['f']) for p in partes)

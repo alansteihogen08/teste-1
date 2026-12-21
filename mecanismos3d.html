@@ -46,6 +46,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .tools{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;}
 .tool{font-family:var(--font);font-size:9.5px;font-weight:700;color:var(--mu);background:rgba(255,255,255,.92);border:1px solid var(--bd);border-radius:9px;padding:6px 9px;cursor:pointer;min-width:62px;text-align:center;}
 .tool[hidden]{display:none;}
+.mec-cap{position:absolute;left:8px;right:8px;top:8px;font-size:11.5px;font-weight:700;line-height:1.4;color:#fff;background:rgba(11,31,58,.9);border-radius:10px;padding:7px 10px;pointer-events:none;}
+.mec-cap[hidden]{display:none;}
+.mec-btns{display:flex;flex-wrap:wrap;gap:6px;margin:.1rem 0 .55rem;}
+.mec-b{font-family:var(--font);font-size:10.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:6px 10px;cursor:pointer;}
+.mec-b.on{background:#E11D48;border-color:#E11D48;}
 .tool.on{color:#fff;background:var(--ac);border-color:var(--ac);}
 .note{position:absolute;left:8px;bottom:8px;max-width:58%;font-size:9px;line-height:1.45;color:var(--mu);background:rgba(255,255,255,.82);border-radius:8px;padding:4px 8px;pointer-events:none;}
 .nogl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1.5rem;font-size:12px;color:var(--mu);line-height:1.6;background:var(--sf);}
@@ -101,6 +106,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
   <canvas id="cv" aria-label="Modelo 3D interativo"></canvas>
   <div class="hint" id="hint">Arraste para girar · pince para zoom · toque num alvo</div>
   <div class="note" id="note"></div>
+  <div class="mec-cap" id="mec-cap" hidden></div>
   <div class="tools">
     <button class="tool" id="t-mol" hidden>Molécula 70S</button>
     <button class="tool" id="t-sep" hidden>Separar</button>
@@ -125,6 +131,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 
 <script src="lib/three.min.js"></script>
 <script src="js/modelos-3d.js"></script>
+<script src="js/mecanismos-ribo.js"></script>
 <script>
 (function(){
 'use strict';
@@ -132,14 +139,14 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 /* ───────────────────────── DADOS (mesmo conteúdo do esquema 2D) ───────────────────────── */
 const SCENES = {
   ribo: {
-    note: 'Estrutura real PDB 1VY4: ribossomo 70S de Thermus thermophilus (não é E. coli), raios X 2,6 Å. Superfície calculada dos átomos.',
+    note: 'Ribossomo bacteriano 70S (estrutura molecular real). O fármaco é representado de forma esquemática.',
     bg: '#EBF5FB',
-    sLabel: 'Fonte',
+    sLabel: 'PK/PD',
     home: {dist:6.2, half:1.75},
     tips: {
-      '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — Aminoglicosídeos & Tetraciclinas', b:'rRNA 16S (verde-claro) e proteínas (verde-escuro). Aminoglicosídeos ligam-se ao centro de decodificação (sítio A do 16S) e induzem leitura errônea; tetraciclinas impedem a acomodação do aminoacil-tRNA no sítio A.', s:'PDB 1VY4, cadeias AA–AU'},
-      '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — Macrolídeos, Clindamicina & Linezolida', b:'rRNA 23S e 5S (âmbar) e proteínas (laranja). Macrolídeos ocluem o túnel de saída do peptídeo; clindamicina e linezolida atuam no centro peptidiltransferase.', s:'PDB 1VY4, cadeias BA–B9'},
-      'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA no interior do ribossomo', b:'Ficam na interface entre 30S e 50S. Use “Separar” ou toque em tRNA · mRNA para vê-los.', s:'PDB 1VY4, cadeias AV–AY'},
+      '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — leitura do mRNA', b:'Toque numa classe para ver como ela age.', s:'Cmax/MIC (aminoglicosídeos) · AUC/MIC (tetraciclinas)'},
+      '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — ligação peptídica e túnel de saída', b:'Toque numa classe para ver como ela age.', s:'AUC/MIC (azitromicina, linezolida, clindamicina) · T>MIC também é relevante para alguns'},
+      'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA', b:'O mRNA traz a mensagem; os tRNAs trazem os aminoácidos aos sítios A e P, na interface entre 30S e 50S.', s:'—'},
     },
   },
   bact: {
@@ -408,11 +415,10 @@ function carregarRibossomoReal(B,fallback){
     });
     [m30,m50,ml].forEach(function(m){if(m){m.instanceMatrix.needsUpdate=true; m.computeBoundingSphere&&m.computeBoundingSphere();}});
     add(B,'30s',m30,3,true); add(B,'50s',m50,3,true); if(ml) deco(B,ml,true);
+    if(r.geos.ribossomo_trna_a){const ma=mk3(r.geos.ribossomo_trna_a); for(let i=0;i<P.length;i++){const x=new THREE.Matrix4(); m30.getMatrixAt(i,x); ma.setMatrixAt(i,x);} deco(B,ma,true);}
     fallback.forEach(function(m){m.visible=false;});
     B.clipMats.forEach(function(m){m.clippingPlanes=state.clip?[clipPlane]:[];m.needsUpdate=true;});
     // enquadra a cópia do meio e informa a origem da estrutura na ficha
-    const tp=SCENES.bact.tips, tag='Estrutura molecular real · '+(r.meta.fonte||'PDB')+' · superfície calculada dos átomos';
-    tp['30s'].v=tag; tp['50s'].v=tag;
     B.targets['30s'].focus.set(P[1][0],P[1][1],P[1][2]); B.targets['30s'].dist=2.1;
     B.targets['50s'].focus.set(P[1][0],P[1][1],P[1][2]); B.targets['50s'].dist=2.1;
     document.documentElement.setAttribute('data-ribossomo','real');
@@ -438,13 +444,13 @@ function buildRibo(){
   mk(B,'lig',Object.assign({focus:[0,0,0],dist:6.2,label:'tRNA · mRNA',lp:[1.15,0.05,0.9]},S));
   B.partes={}; B.status='Carregando estrutura molecular…';
   window.Modelos3D.carregarGLB(THREE,RIBO_HD).then(function(r){
-    [['30s','ribossomo_30s',1],['50s','ribossomo_50s',-1],['lig','ribossomo_ligantes',0]].forEach(function(d){
+    [['30s','ribossomo_30s',1],['50s','ribossomo_50s',-1],['lig','ribossomo_ligantes',0],['lig','ribossomo_trna_a',0]].forEach(function(d){
       const m=new THREE.MeshPhongMaterial({vertexColors:true,color:0xd9d9d9,shininess:14,specular:0x181818,side:THREE.DoubleSide});
       m.userData.noPulse=true; m.userData.dim=true;
       const mesh=new THREE.Mesh(r.geos[d[1]],m); mesh.scale.setScalar(RIBO_ESCALA);
-      add(B,d[0],mesh,3,true); B.partes[d[0]]={mesh:mesh,dir:d[2],lab:null};
+      add(B,d[0],mesh,3,true); B.partes[d[1]==='ribossomo_trna_a'?'trnaA':d[0]]={mesh:mesh,dir:d[2]};
     });
-    B.status='';
+    B.status=''; B.sitios=r.meta.sitios||{};
     if(state.scene==='ribo'){applyClip(); select(state.sel,true); document.getElementById('note').textContent=SCENES.ribo.note;}
     document.documentElement.setAttribute('data-molecula','ok');
     state.dirty=true;
@@ -456,7 +462,7 @@ function buildRibo(){
   return B;
 }
 function moverSubunidades(){
-  if(state.scene!=='ribo'||Math.abs(molSepAlvo-molSep)<0.002) return;
+  if(state.scene!=='ribo'||(window.MecRibo&&window.MecRibo.ativo())||Math.abs(molSepAlvo-molSep)<0.002) return;
   molSep+=(molSepAlvo-molSep)*0.14;
   Object.keys(cur.partes).forEach(function(k){const p=cur.partes[k]; p.mesh.position.y=p.dir*molSep;});
   state.dirty=true;
@@ -628,6 +634,7 @@ function buildChips(key){
 }
 
 function select(id,silent){
+  if(window.MecRibo) window.MecRibo.parar();
   state.sel=id||null;
   const tips=SCENES[state.scene].tips;
   // materiais: restaura todos, destaca o alvo
@@ -647,6 +654,7 @@ function select(id,silent){
     const d=tips[state.sel], t=cur.targets[state.sel];
     document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2><p>'+d.b+'</p><div class="sl"><b>'+SCENES[state.scene].sLabel+':</b> '+d.s+'</div><div class="fx" id="fx"></div>';
     renderFichas();
+    if(window.MecRibo) window.MecRibo.painel(state.sel);
     sheet.classList.add('show'); gap.classList.add('hide');
     orbit.tTarget.copy(t.focus); orbit.tDist=t.dist;
   }else{
@@ -732,6 +740,7 @@ function frame(now){
   }
   for(let i=0;i<frameHooks.length;i++) frameHooks[i](dt,now);
   moverSubunidades();
+  if(window.MecRibo) window.MecRibo.quadro(now);
   if(!state.dirty) return;
   state.dirty=false; placeCam(); renderer.render(scene,camera);
 }
@@ -751,6 +760,9 @@ document.getElementById('btn-back').addEventListener('click',function(){
 });
 window.addEventListener('resize',resize);
 if(window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
+
+if(window.MecRibo) window.MecRibo.ligar({state:function(){return state;},orbit:orbit,cur:function(){return cur;},built:built,camera:function(){return camera;},
+  select:select,abrir:abrirMolecula,pronto:function(){return riboOk;},escala:RIBO_ESCALA});
 
 /* ───────────────────────── INÍCIO ───────────────────────── */
 function start(){
