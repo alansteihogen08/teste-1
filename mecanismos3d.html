@@ -134,6 +134,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 <script src="js/modelos-3d.js"></script>
 <script src="js/mecanismos-ribo.js"></script>
 <script src="js/esquemas.js"></script>
+<script src="js/esquemas-extra.js"></script>
 <script src="js/mecanismos-parede.js"></script>
 <script>
 (function(){
@@ -678,6 +679,7 @@ function select(id,silent){
     renderFichas();
     if(window.MecRibo) window.MecRibo.painel(state.sel);
     if(window.MecParede) window.MecParede.painel(state.sel);
+    if(window.Esquemas) window.Esquemas.painel(state.scene,state.sel);
     sheet.classList.add('show'); gap.classList.add('hide');
     orbit.tTarget.copy(t.focus); orbit.tDist=t.dist;
   }else{
