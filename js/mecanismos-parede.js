@@ -18,7 +18,7 @@ var CLASSES={
     'Encaixa e prende o D-Ala-D-Ala com pontes de hidrogênio',
     'O precursor não é incorporado: a parede não é montada']}
 };
-var COR={H:'#ffffff',N:'#2563EB',O:'#EF4444',S:'#EAB308',CL:'#22C55E'};
+var COR={H:'#ffffff',N:'#2563EB',O:'#EF4444',S:'#EAB308',CL:'#22C55E',P:'#FB923C',F:'#22C55E'};
 
 function $(id){return document.getElementById(id);}
 function lim(x){return x<0?0:x>1?1:x;}
@@ -137,5 +137,5 @@ function quadro(now){
   }
   M.redraw();
 }
-window.MecParede={ligar:function(a){M=a;},build:build,mostrar:mostrar,parar:parar,painel:painel,quadro:quadro,classes:CLASSES};
+window.MecParede={bolas:bolasBastoes,ligar:function(a){M=a;},build:build,mostrar:mostrar,parar:parar,painel:painel,quadro:quadro,classes:CLASSES};
 })();

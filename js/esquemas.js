@@ -70,9 +70,9 @@ function abrir(k,ver3d){
   document.body.appendChild(el);
 }
 /* botões "Esquema" na ficha do alvo (a Parede tem os seus em mecanismos-parede.js) */
-var ALVOS={'30s':['amino','tetra'],'50s':['macro','clinda','linez'],dna:['quino'],quino:['quino'],folate:['folato'],mem:['polimix']};
+var ALVOS={'30s':['amino','tetra'],'50s':['macro','clinda','linez'],dna:['quino'],quino:['quino'],folato:['folato'],polim:['polimix'],folate:['folato'],mem:['polimix']};
 function painel(cena,sel){
-  var corpo=document.getElementById('sheet-body'), lista=ALVOS[sel]; if(!corpo||!lista||(cena!=='bact'&&cena!=='ribo'&&cena!=='gira')) return;
+  var corpo=document.getElementById('sheet-body'), lista=ALVOS[sel]; if(!corpo||!lista||(cena!=='bact'&&cena!=='ribo'&&cena!=='gira'&&cena!=='folato'&&cena!=='polim')) return;
   var box=document.createElement('div'); box.className='mec-btns';
   lista.forEach(function(k){ if(!E[k]) return; var b=document.createElement('button'); b.className='mec-b'; b.dataset.esq=k; b.textContent='▤ Esquema: '+E[k].titulo;
     b.addEventListener('click',function(){
