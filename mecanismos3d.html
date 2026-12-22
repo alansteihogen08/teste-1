@@ -136,6 +136,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 <script src="js/esquemas.js"></script>
 <script src="js/esquemas-extra.js"></script>
 <script src="js/mecanismos-parede.js"></script>
+<script src="js/mecanismos-dna.js"></script>
 <script>
 (function(){
 'use strict';
@@ -151,6 +152,15 @@ const SCENES = {
       '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — leitura do mRNA', b:'Toque numa classe para ver como ela age.', s:'Cmax/MIC (aminoglicosídeos) · AUC/MIC (tetraciclinas)'},
       '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — ligação peptídica e túnel de saída', b:'Toque numa classe para ver como ela age.', s:'AUC/MIC (azitromicina, linezolida, clindamicina) · T>MIC também é relevante para alguns'},
       'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA', b:'O mRNA traz a mensagem; os tRNAs trazem os aminoácidos aos sítios A e P, na interface entre 30S e 50S.', s:'—'},
+    },
+  },
+  gira: {
+    note: 'Estrutura molecular real; o ciprofloxacino é um exemplo da classe. Os movimentos são esquemáticos.',
+    bg: '#EBF5FB',
+    sLabel: 'PK/PD',
+    home: {dist:7.4, half:2.3},
+    tips: {
+      'quino': {c:'#7C3AED', chip:'Quinolonas', t:'Quinolonas — DNA girase e topoisomerase IV', b:'Ciprofloxacino, levofloxacino e moxifloxacino estabilizam o complexo da enzima com o DNA cortado e impedem a religação. Em Gram-negativos o alvo principal é a girase; em muitos Gram-positivos, a topoisomerase IV. Exemplo mostrado: ciprofloxacino na girase.', s:'AUC/MIC'},
     },
   },
   parede: {
@@ -208,6 +218,7 @@ const SCENES = {
 
 /* Fichas do app ligadas a cada alvo: [rótulo, classeId, drogaId] (mesmos ids usados em openDrug no index.html) */
 const FICHAS = {
+  get gira(){return {quino:this.bact.dna};},
   get parede(){const g=['vancomicina','teicoplanina'];return {pbp:this.bact.wall.filter(function(f){return g.indexOf(f[2])<0;}),alvo:this.bact.wall.filter(function(f){return g.indexOf(f[2])>-1;})};},
   get ribo(){return {'30s':this.bact['30s'],'50s':this.bact['50s']};},
   bact:{
@@ -448,14 +459,18 @@ const RIBO_HD='data/atlas/modelos/ribossomo-70s-hd.glb';
 const RIBO_ESCALA=3.1;
 let riboOk=false, molClip=true, molSep=0, molSepAlvo=0;
 function syncMolTools(){
-  const m=document.getElementById('t-mol'), sp=document.getElementById('t-sep'), r=state.scene==='ribo', in3=r||state.scene==='parede';
+  const m=document.getElementById('t-mol'), sp=document.getElementById('t-sep'), r=state.scene==='ribo', in3=r||state.scene==='parede'||state.scene==='gira';
   m.hidden=!(in3||(riboOk&&state.scene==='bact')); m.textContent=in3?'← Célula':'Molécula 70S'; m.classList.toggle('on',in3);
   sp.hidden=!r; sp.classList.toggle('on',molSepAlvo>0); sp.textContent=molSepAlvo>0?'Unir':'Separar';
-  document.getElementById('t-clip').hidden=state.scene==='parede';
-  document.getElementById('t-esq').hidden=!(state.scene==='parede'&&window.Esquemas);
+  document.getElementById('t-clip').hidden=state.scene==='parede'||state.scene==='gira';
+  document.getElementById('t-esq').hidden=!((state.scene==='parede'||state.scene==='gira')&&window.Esquemas);
 }
 function abrirParede(sel){
   molClip=state.clip; setClip(false); setScene('parede',sel); if(cur.status) document.getElementById('note').textContent=cur.status;
+  document.getElementById('t-clip').classList.toggle('on',state.clip);
+}
+function abrirDNA(){
+  molClip=state.clip; setClip(false); setScene('gira','quino'); if(cur.status) document.getElementById('note').textContent=cur.status;
   document.getElementById('t-clip').classList.toggle('on',state.clip);
 }
 function buildRibo(){
@@ -491,6 +506,7 @@ function moverSubunidades(){
 function abrirMolecula(){
   const sel=(state.sel==='30s'||state.sel==='50s')?state.sel:null;
   if(state.scene==='parede'){ setClip(molClip); setScene('bact','wall'); }
+  else if(state.scene==='gira'){ setClip(molClip); setScene('bact','dna'); }
   else if(state.scene==='ribo'){ setClip(molClip); setScene('bact',sel); }
   else{ molClip=state.clip; setClip(false); setScene('ribo',sel); if(cur.status) document.getElementById('note').textContent=cur.status; }
   document.getElementById('t-clip').classList.toggle('on',state.clip);
@@ -623,7 +639,7 @@ function placeCam(){
 
 function getScene(key){
   if(!built[key]){
-    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='ribo'?buildRibo():key==='parede'?window.MecParede.build(api()):key==='fungi'?buildFungi():buildViral();
+    const B=key==='atlas'?window.AtlasBact.build(api()):key==='bact'?buildBact():key==='ribo'?buildRibo():key==='parede'?window.MecParede.build(api()):key==='gira'?window.MecDNA.build(api()):key==='fungi'?buildFungi():buildViral();
     B.root.visible=false; scene.add(B.root); built[key]=B;
   }
   return built[key];
@@ -658,6 +674,7 @@ function buildChips(key){
 function select(id,silent){
   if(window.MecRibo) window.MecRibo.parar();
   if(window.MecParede) window.MecParede.parar();
+  if(window.MecDNA) window.MecDNA.parar();
   state.sel=id||null;
   const tips=SCENES[state.scene].tips;
   // materiais: restaura todos, destaca o alvo
@@ -679,6 +696,7 @@ function select(id,silent){
     renderFichas();
     if(window.MecRibo) window.MecRibo.painel(state.sel);
     if(window.MecParede) window.MecParede.painel(state.sel);
+    if(window.MecDNA) window.MecDNA.painel(state.sel);
     if(window.Esquemas) window.Esquemas.painel(state.scene,state.sel);
     sheet.classList.add('show'); gap.classList.add('hide');
     orbit.tTarget.copy(t.focus); orbit.tDist=t.dist;
@@ -687,6 +705,7 @@ function select(id,silent){
     orbit.tTarget.set(0,0,0); orbit.tDist=homeDist(state.scene);
   }
   if(state.scene==='parede'&&window.MecParede) window.MecParede.mostrar(state.sel);
+  if(state.scene==='gira'&&window.MecDNA) window.MecDNA.mostrar(state.sel);
   state.dirty=true;
 }
 
@@ -768,6 +787,7 @@ function frame(now){
   moverSubunidades();
   if(window.MecRibo) window.MecRibo.quadro(now);
   if(window.MecParede) window.MecParede.quadro(now);
+  if(window.MecDNA) window.MecDNA.quadro(now);
   if(!state.dirty) return;
   state.dirty=false; placeCam(); renderer.render(scene,camera);
 }
@@ -776,7 +796,7 @@ function frame(now){
 function bindTool(id,fn){const b=document.getElementById(id);b.addEventListener('click',function(){const on=!b.classList.contains('on');b.classList.toggle('on',on);fn(on);});}
 document.getElementById('t-mol').addEventListener('click',abrirMolecula);
 document.getElementById('t-sep').addEventListener('click',function(){molSepAlvo=molSepAlvo>0?0:0.55;syncMolTools();state.dirty=true;});
-document.getElementById('t-esq').addEventListener('click',function(){window.Esquemas.abrir(state.sel||'pbp');});
+document.getElementById('t-esq').addEventListener('click',function(){window.Esquemas.abrir(state.scene==='gira'?'quino':state.sel||'pbp');});
 bindTool('t-clip',setClip); bindTool('t-lab',setLabels); bindTool('t-auto',function(v){state.auto=v;state.dirty=true;});
 document.getElementById('t-reset').addEventListener('click',function(){
   orbit.theta=0.4;orbit.phi=1.2;select(null);orbit.tDist=homeDist(state.scene);state.dirty=true;
@@ -793,6 +813,9 @@ if(window.MecRibo) window.MecRibo.ligar({state:function(){return state;},orbit:o
   select:select,abrir:abrirMolecula,pronto:function(){return riboOk;},escala:RIBO_ESCALA});
 if(window.MecParede) window.MecParede.ligar({state:function(){return state;},orbit:orbit,cur:function(){return cur;},select:select,abrir:abrirParede,
   nota:function(){return SCENES.parede.note;},camera:function(){return camera;},redraw:function(){state.dirty=true;},remover:function(k,B){scene.remove(B.root);delete built[k];}});
+
+if(window.MecDNA) window.MecDNA.ligar({state:function(){return state;},orbit:orbit,select:select,abrir:abrirDNA,
+  nota:function(){return SCENES.gira.note;},camera:function(){return camera;},redraw:function(){state.dirty=true;},remover:function(k,B){scene.remove(B.root);delete built[k];}});
 
 /* ───────────────────────── INÍCIO ───────────────────────── */
 function start(){
