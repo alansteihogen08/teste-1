@@ -110,7 +110,7 @@ function painel(sel){
   var corpo=$('sheet-body'); if(!corpo||M.state().scene!=='bact'||sel!=='wall') return;
   var box=document.createElement('div'); box.className='mec-btns';
   ['pbp','alvo'].forEach(function(k){var b=document.createElement('button'); b.className='mec-b'; b.dataset.mec=k; b.textContent='▶ '+CLASSES[k].nome;
-    b.addEventListener('click',function(){M.abrir(k);}); box.appendChild(b);});
+    b.addEventListener('click',function(){ if(window.Esquemas) window.Esquemas.abrir(k,function(){M.abrir(k);}); else M.abrir(k); }); box.appendChild(b);});
   var h=corpo.querySelector('h2'); h.parentNode.insertBefore(box,h.nextSibling);
 }
 

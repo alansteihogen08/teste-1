@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v31';
+const CACHE = 'pharmacalc-v32';
  
 const ASSETS = [
   './',
@@ -17,6 +17,7 @@ const ASSETS = [
   'js/modelos-3d.js',
   'js/mecanismos-ribo.js',
   'js/mecanismos-parede.js',
+  'js/esquemas.js',
   'data/atlas/modelos/ribossomo-70s.glb',
   'data/amicacina.json',
   'data/amoxicilina-clavulanato-iv.json',
