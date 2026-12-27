@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 var M=null, obj=null, atual=null, t0=0, ultimo=-1, dados=null;
-var DUR=10, GLB='data/atlas/modelos/parede-pbp3.glb', JSN='data/atlas/modelos/parede.json';
+var PGJ='data/atlas/modelos/pg.json', DUR=10, GLB='data/atlas/modelos/parede-pbp3.glb', JSN='data/atlas/modelos/parede.json';
 var parado=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var CLASSES={
   pbp:{nome:'Beta-lactâmicos', passos:[
@@ -16,7 +16,12 @@ var CLASSES={
     'O precursor da parede termina em D-Ala-D-Ala',
     'O glicopeptídeo se aproxima dessa ponta',
     'Encaixa e prende o D-Ala-D-Ala com pontes de hidrogênio',
-    'O precursor não é incorporado: a parede não é montada']}
+    'O precursor não é incorporado: a parede não é montada']},
+  malha:{nome:'Peptidoglicano', passos:[
+    'Cada unidade tem dois açúcares (GlcNAc e MurNAc, em azul) e um pentapeptídeo',
+    'A PBP liga a D-Ala 4 de um peptídeo à lisina do outro (verde): a ligação cruzada',
+    'Nessa reação a D-Ala 5 é liberada; as ligações cruzadas dão rigidez à parede',
+    'O D-Ala-D-Ala que não reagiu (laranja) é o alvo dos glicopeptídeos']}
 };
 var COR={H:'#ffffff',N:'#2563EB',O:'#EF4444',S:'#EAB308',CL:'#22C55E',P:'#FB923C',F:'#22C55E'};
 
@@ -44,10 +49,14 @@ function bola(p,r,cor){var m=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),ph
 
 function build(api){
   var B=api.newB(), o={scene:'parede',focus:[0,0,0],dist:6.6};
-  api.mk(B,'pbp',o); api.mk(B,'alvo',o);
+  api.mk(B,'pbp',o); api.mk(B,'alvo',o); api.mk(B,'malha',o);
   B.status='Carregando estrutura molecular…';
   Promise.all([window.Modelos3D.carregarGLB(THREE,GLB), fetch(JSN).then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.json();})]).then(function(res){
     dados=res[1]; montarPBP(api,B,res[0].geos.pbp); montarGlico(api,B);
+    fetch(PGJ).then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.json();}).then(function(pg){
+      montarMalha(api,B,pg); document.documentElement.setAttribute('data-malha','ok');
+      if(M.state().scene==='parede'&&M.state().sel==='malha') mostrar('malha');
+    }).catch(function(e){console.warn('Modelo do peptidoglicano indisponível',e);});
     B.status=''; document.documentElement.setAttribute('data-parede','ok');
     if(M.state().scene==='parede'){ $('note').textContent=M.nota(); M.select(M.state().sel||'pbp'); }
   }).catch(function(e){console.warn('Modelos da parede indisponíveis',e);
@@ -80,6 +89,20 @@ function montarPBP(api,B,geo){
   B.pbp={g:g,prot:prot,mer:mer,ser:ser,sitio:sitio,fitas:fitas,cruz:cruz,halo:halo,lm:lm,ls:ls};
   api.add(B,'pbp',g,3,false);
 }
+function montarMalha(api,B,d){
+  var E=0.092, g=new THREE.Group();
+  var base=bolasBastoes(d,E,'#94A3B8',0.42,d.acucar,'#38BDF8'); g.add(base);
+  var cx=new THREE.Group(), dd=new THREE.Group();
+  d.cruzada.forEach(function(i){cx.add(bola(V(d.atomos[i].slice(1)).multiplyScalar(E),0.14,'#22C55E'));});
+  d.dala.forEach(function(i){if(d.atomos[i][0]!=='H') dd.add(bola(V(d.atomos[i].slice(1)).multiplyScalar(E),0.07,'#F97316'));});
+  [cx,dd].forEach(function(gr){gr.traverse(function(m){if(m.material){m.material.transparent=true;m.material.opacity=0.8;m.material.depthTest=false;m.renderOrder=11;}});g.add(gr);});
+  var c1=V(d.atomos[d.cruzada[0]].slice(1)).multiplyScalar(E), c2=V(d.atomos[d.cruzada[1]].slice(1)).multiplyScalar(E);
+  var lx=rotulo(api,B,g,'ligação cruzada','#15803D',c1.clone().add(c2).multiplyScalar(0.5).add(new THREE.Vector3(0,0.6,0.3)));
+  var m=new THREE.Vector3(); d.dala.forEach(function(i){m.add(V(d.atomos[i].slice(1)));}); m.multiplyScalar(E/d.dala.length);
+  var ld=rotulo(api,B,g,'D-Ala-D-Ala livre','#EA580C',m.clone().add(new THREE.Vector3(0,0.6,0.3)));
+  rotulo(api,B,g,'açúcares (GlcNAc–MurNAc)','#0369A1',new THREE.Vector3(0,-1.35,0.2));
+  g.visible=false; B.malha={g:g,cx:cx,dd:dd,lx:lx,ld:ld}; api.add(B,'malha',g,3,false);
+}
 function montarGlico(api,B){
   var E=0.17, g=new THREE.Group(), d=dados.glico;
   var van=bolasBastoes(d.vancomicina,E,'#0F766E',0.42), pep=bolasBastoes(d.peptideo,E,'#94A3B8',0.42,d.dala,'#F97316');
@@ -97,11 +120,13 @@ function montarGlico(api,B){
 /* chamado ao selecionar um chip na cena da parede: mostra o alvo e inicia a animação */
 function mostrar(sel){
   var B=M.cur(); if(!B.pbp) return;
-  B.pbp.g.visible=sel!=='alvo'; B.glico.g.visible=sel==='alvo';
+  var te=$('t-esq'); if(te) te.hidden=(sel==='malha');
+  B.pbp.g.visible=sel==='pbp'||!sel; B.glico.g.visible=sel==='alvo'; if(B.malha) B.malha.g.visible=sel==='malha';
+  if(sel==='malha'&&!B.malha){ $('note').textContent='Carregando estrutura molecular…'; $('note').hidden=false; return; }
   if(!sel){ atual=null; B.pbp.mer.position.set(0,0,0); B.pbp.cruz.forEach(function(c){c.visible=true;}); $('mec-cap').hidden=true; $('note').hidden=false; return; }
   atual=sel; ultimo=-1; t0=performance.now(); $('note').hidden=true; $('hint').classList.add('off');
   M.orbit.theta=sel==='pbp'?0.35:0.2; M.orbit.phi=sel==='pbp'?1.45:1.35;
-  M.orbit.tTarget.set(0,sel==='alvo'?0.15:0,0); M.orbit.tDist=sel==='pbp'?6.4:6.2;
+  M.orbit.tTarget.set(0,sel==='alvo'?0.15:0,0); M.orbit.tDist=sel==='pbp'?6.4:sel==='malha'?5.4:6.2;
 }
 function parar(){ if(!atual) return; atual=null; $('mec-cap').hidden=true; $('note').hidden=false; }
 
@@ -109,8 +134,8 @@ function parar(){ if(!atual) return; atual=null; $('mec-cap').hidden=true; $('no
 function painel(sel){
   var corpo=$('sheet-body'); if(!corpo||M.state().scene!=='bact'||sel!=='wall') return;
   var box=document.createElement('div'); box.className='mec-btns';
-  ['pbp','alvo'].forEach(function(k){var b=document.createElement('button'); b.className='mec-b'; b.dataset.mec=k; b.textContent='▶ '+CLASSES[k].nome;
-    b.addEventListener('click',function(){ if(window.Esquemas) window.Esquemas.abrir(k,function(){M.abrir(k);}); else M.abrir(k); }); box.appendChild(b);});
+  ['pbp','alvo','malha'].forEach(function(k){var b=document.createElement('button'); b.className='mec-b'; b.dataset.mec=k; b.textContent='▶ '+CLASSES[k].nome;
+    b.addEventListener('click',function(){ if(k!=='malha'&&window.Esquemas) window.Esquemas.abrir(k,function(){M.abrir(k);}); else M.abrir(k); }); box.appendChild(b);});
   var h=corpo.querySelector('h2'); h.parentNode.insertBefore(box,h.nextSibling);
 }
 
@@ -121,7 +146,11 @@ function quadro(now){
   if(passo!==ultimo){ultimo=passo; var cap=$('mec-cap'); cap.hidden=false; cap.textContent=(passo+1)+'/4 · '+CLASSES[atual].passos[passo];
     if(atual==='pbp'){ var perto=passo===1||passo===2; // aproxima a câmera no sítio ativo
       M.orbit.tTarget.copy(perto?B.pbp.sitio:new THREE.Vector3()); M.orbit.tDist=perto?3.3:6.4; } }
-  if(atual==='pbp'){
+  if(atual==='malha'){
+    var Q=B.malha; if(!Q){M.redraw();return;}
+    Q.cx.visible=passo===1||passo===2; Q.dd.visible=passo===3; Q.lx.visible=M.state().labels&&(passo===1||passo===2); Q.ld.visible=M.state().labels&&passo===3;
+    Q.g.rotation.y=parado?0:now*0.00022;
+  } else if(atual==='pbp'){
     var P=B.pbp, chega=suave((t-2.5)/2);
     P.mer.position.set(1.5*(1-chega),-0.5*(1-chega),2.0*(1-chega));
     var perto=passo===1||passo===2;
