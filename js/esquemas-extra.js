@@ -37,20 +37,20 @@ R('amino',{titulo:'Aminoglicosídeos',quem:'Amicacina, gentamicina e tobramicina
   ['Entrada na bactéria','O fármaco atravessa o envelope por um transporte que depende de oxigênio. Por isso não age em anaeróbios.',s(bac(196,66)+vai(farm(60,66))+txt(62,108,'Aminoglicosídeo','#B45309'))],
   ['Ligação à subunidade 30S','Liga-se ao rRNA 16S no sítio A, onde o ribossomo confere o código do mRNA.',s(ribo(160)+vai(farm(176,94))+txt(272,116,'30S','#B45309')+txt(272,36,'50S','#047857'))],
   ['Leitura errada','O ribossomo aceita tRNAs incorretos e produz proteínas defeituosas.',s(ribo(120)+farm(136,94)+trna(120,88,'#DC2626')+prot(188,40,9,true)+txt(240,118,'Proteína errada','#B91C1C'))],
-  ['Dano à membrana e morte','Proteínas defeituosas danificam a membrana, entra mais fármaco e a bactéria morre.',s(morte())]],
-  fim:'Bactericida · concentração-dependente (Cmax/MIC)'});
+  ['Dano à membrana e morte','Proteínas defeituosas se inserem na membrana e a danificam. Entra mais fármaco e a bactéria morre.',s(morte())]],
+  fim:'Aeróbios, sobretudo Gram-negativos · sem ação em anaeróbios'});
 R('tetra',{titulo:'Tetraciclinas',quem:'Doxiciclina, minociclina e tigeciclina · subunidade 30S',passos:[
   ['O tRNA precisa entrar','Para a proteína crescer, um aminoacil-tRNA deve se encaixar no sítio A.',s(ribo(160)+vai(trna(176,88))+txt(258,30,'aminoacil-tRNA','#6D28D9'))],
   ['Ligação à subunidade 30S','A tetraciclina se prende ao rRNA 16S junto ao sítio A.',s(ribo(160)+vai(farm(176,92))+txt(272,116,'30S','#B45309'))],
   ['tRNA barrado','O aminoacil-tRNA não consegue se encaixar e a cadeia não cresce.',s(ribo(150)+farm(170,90)+trna(238,66)+proib(210,56)+prot(70,34,3))],
   ['Crescimento interrompido','Sem proteínas novas, a bactéria para de se multiplicar. O sistema imune faz a eliminação.',s(parada())]],
-  fim:'Em geral bacteriostático · AUC/MIC'});
+  fim:'Amplo espectro · em geral bacteriostático'});
 R('macro',{titulo:'Macrolídeos',quem:'Azitromicina, claritromicina e eritromicina · subunidade 50S',passos:[
   ['A proteína sai por um túnel','A cadeia recém-formada atravessa um túnel dentro da subunidade 50S.',s(ribo(150)+p('M150 80C150 54 170 40 214 30',null,'#fff',17)+prot(158,66,2)+prot(188,42,3)+txt(262,76,'Túnel de saída','#047857'))],
-  ['Ligação ao túnel','O macrolídeo se aloja no rRNA 23S, na entrada do túnel.',s(ribo(150)+p('M150 80C150 54 170 40 214 30',null,'#fff',17)+vai(farm(166,52))+txt(56,30,'Macrolídeo','#B45309'))],
-  ['Cadeia bloqueada','A proteína cresce poucos aminoácidos, esbarra no fármaco e o alongamento para.',s(ribo(150)+p('M150 80C150 54 170 40 214 30',null,'#fff',17)+farm(166,52)+c(150,80,6,'#FDE68A','#CA8A04')+c(150,68,6,'#FDE68A','#CA8A04')+proib(232,34))],
+  ['Ligação ao túnel','O macrolídeo se aloja no rRNA 23S, na entrada do túnel, e o estreita.',s(ribo(150)+p('M150 80C150 54 170 40 214 30',null,'#fff',17)+vai(farm(166,52))+txt(56,30,'Macrolídeo','#B45309'))],
+  ['Cadeia bloqueada','O bloqueio depende da sequência: muitas cadeias crescem poucos aminoácidos, esbarram no fármaco e param.',s(ribo(150)+p('M150 80C150 54 170 40 214 30',null,'#fff',17)+farm(166,52)+c(150,80,6,'#FDE68A','#CA8A04')+c(150,68,6,'#FDE68A','#CA8A04')+proib(232,34))],
   ['Crescimento interrompido','Sem proteínas completas, a bactéria para de se multiplicar.',s(parada())]],
-  fim:'Em geral bacteriostático · azitromicina: AUC/MIC'});
+  fim:'Em geral bacteriostático'});
 R('clinda',{titulo:'Clindamicina',quem:'Lincosamida · subunidade 50S',passos:[
   ['Onde a cadeia é montada','O centro peptidiltransferase, na 50S, une um aminoácido ao outro.',s(ribo(150)+trna(138,88)+trna(164,88)+prot(96,30,4)+txt(244,14,'Peptidiltransferase','#047857'))],
   ['Ligação à 50S','A clindamicina se prende ao rRNA 23S nesse centro.',s(ribo(150)+vai(farm(152,58))+txt(62,30,'Clindamicina','#B45309'))],
@@ -60,25 +60,25 @@ R('clinda',{titulo:'Clindamicina',quem:'Lincosamida · subunidade 50S',passos:[
 R('linez',{titulo:'Linezolida',quem:'Oxazolidinona · subunidade 50S',passos:[
   ['O ribossomo precisa se montar','Para começar uma proteína, 30S e 50S se unem sobre o mRNA e formam o 70S.',s(r50(160,52)+mrna(88)+r30(160,90)+p('M250 40v30m-7-8l7 8l7-8',null,'#475569',3))],
   ['Ligação à 50S','A linezolida se prende ao rRNA 23S no centro peptidiltransferase.',s(r50(160,56)+vai(farm(160,56))+mrna(88)+r30(160,90)+txt(62,30,'Linezolida','#B45309'))],
-  ['70S não se forma','O complexo de iniciação não é montado e a tradução não começa.',s(r50(100,44)+farm(100,44)+mrna(100)+r30(206,92)+proib(176,48))],
+  ['70S não se forma','O complexo de iniciação não é montado e a tradução não começa. Em certas sequências, também bloqueia a elongação.',s(r50(100,44)+farm(100,44)+mrna(100)+r30(206,92)+proib(176,48))],
   ['Crescimento interrompido','Sem iniciar proteínas, a bactéria não se multiplica.',s(parada())]],
-  fim:'Só Gram-positivos · bacteriostático para estafilococos e enterococos · AUC/MIC'});
+  fim:'Só Gram-positivos · bacteriostático para estafilococos e enterococos'});
 R('quino',{titulo:'Quinolonas',quem:'Ciprofloxacino, levofloxacino e moxifloxacino',passos:[
   ['A enzima corta o DNA','A DNA girase e a topoisomerase IV cortam as duas fitas para aliviar a torção e depois as religam.',s(fita(20,140,52)+fita(180,300,52)+girase(160)+txt(270,24,'Girase','#1D4ED8'))],
   ['Ligação no corte','A quinolona se encaixa no DNA cortado, junto à enzima.',s(fita(20,140,52)+fita(180,300,52)+girase(160)+vai(farm(150,65)+farm(172,65))+txt(56,24,'Quinolona','#B45309'))],
   ['Religação impedida','O complexo fica travado com o DNA partido. A replicação colide com ele.',s(fita(20,140,52)+fita(180,300,52)+girase(160)+farm(150,65)+farm(172,65)+proib(160,108))],
   ['Quebra do DNA e morte','As quebras de fita dupla se acumulam e a bactéria morre.',s(morte())]],
-  fim:'Bactericida · concentração-dependente (AUC/MIC)'});
+  fim:'Bactericida · atua em Gram-negativos e Gram-positivos'});
 R('folato',{titulo:'Sulfametoxazol + trimetoprima',quem:'Dois bloqueios na mesma via',passos:[
   ['A bactéria fabrica folato','Ela produz o próprio folato, necessário para formar as bases do DNA. O ser humano o obtém da dieta.',s(via())],
   ['SMX bloqueia a DHPS','O sulfametoxazol imita o PABA e ocupa a primeira enzima.',s(via(true))],
-  ['TMP bloqueia a DHFR','A trimetoprima inibe a segunda enzima, impedindo a formação do THF.',s(via(true,true))],
+  ['TMP bloqueia a DHFR','A trimetoprima inibe a segunda enzima e o THF não se forma. Sem THF, cai também a produção do precursor: um fármaco potencia o outro.',s(via(true,true))],
   ['Sem DNA novo','Faltam purinas e timidina. A bactéria não consegue se replicar.',s(parada())]],
-  fim:'Isolados são bacteriostáticos; juntos, sinérgicos e em geral bactericidas'});
+  fim:'Sinergia: cada fármaco potencia o outro'});
 R('polimix',{titulo:'Polimixinas',quem:'Polimixina B e colistina · só Gram-negativos',passos:[
   ['O alvo: LPS','A membrana externa dos Gram-negativos é coberta por lipopolissacarídeo, estabilizado por Ca²⁺ e Mg²⁺.',s(me(58)+mi(98)+txt(160,20,'LPS','#B91C1C'))],
   ['Ligação ao LPS','A polimixina, carregada positivamente, se liga ao lipídio A e desloca o Ca²⁺ e o Mg²⁺.',s(me(58)+mi(98)+vai(cation(160,30))+txt(262,20,'Polimixina','#B45309'))],
-  ['Membranas rompidas','Como um detergente, desorganiza a membrana externa e depois a interna.',s(me(58,true)+mi(98,true)+cation(132,54)+cation(188,78))],
+  ['Membranas rompidas','Desorganiza a membrana externa e, com isso, chega à membrana interna e a permeabiliza.',s(me(58,true)+mi(98,true)+cation(132,54)+cation(188,78))],
   ['Vazamento e morte','O conteúdo da célula extravasa e a bactéria morre rapidamente.',s(morte())]],
-  fim:'Bactericida rápido · AUC/MIC · atenção à nefrotoxicidade'});
+  fim:'Só Gram-negativos'});
 })();

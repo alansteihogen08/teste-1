@@ -1,4 +1,4 @@
-const CACHE = 'pharmacalc-v36';
+const CACHE = 'pharmacalc-v37';
  
 const ASSETS = [
   './',

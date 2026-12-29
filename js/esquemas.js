@@ -27,9 +27,9 @@ var E={
      s(memb(102)+pbp(160,70)+beta(160,52)+proib(206,46)+txt(68,34,'PBP inativada','#B91C1C'))],
    ['Parede enfraquecida','Sem ligações cruzadas, a parede fica fraca e com falhas.',
      s(contas(20,30,7)+contas(180,30,7)+contas(20,66,5)+contas(152,72,2)+contas(222,66,5)+contas(20,102,6)+contas(196,102,6)+lig(54,40,56,'#22C55E')+lig(250,40,56,'#22C55E')+lig(105,40,49,'#CBD5E1')+lig(214,76,92,'#CBD5E1'))],
-   ['Lise bacteriana','A célula não resiste à pressão osmótica e se rompe. Enzimas da própria bactéria (autolisinas) contribuem.',
+   ['Lise bacteriana','Com o desequilíbrio entre síntese e degradação da parede, a célula não resiste à pressão osmótica e se rompe.',
      s(lise())]],
-  fim:'Em geral bactericida · tempo-dependente (%T>MIC)'},
+  fim:'Gram-positivos e Gram-negativos · o espectro varia conforme a classe'},
  alvo:{titulo:'Glicopeptídeos', quem:'Vancomicina e teicoplanina',
   passos:[
    ['O alvo: D-Ala-D-Ala','O precursor do peptidoglicano termina em duas D-alaninas.',
@@ -40,7 +40,7 @@ var E={
      s(prec()+glico(122,52)+'<path d="M196 44c14-20 42-12 38 6c-3 16-20 8-26 18c-10 10-30-4-12-24Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>'+proib(178,56)+txt(246,98,'Enzimas da parede','#15803D'))],
    ['Parede comprometida','A parede nova não é formada corretamente e a bactéria, ao crescer, sofre lise.',
      s(lise())]],
-  fim:'Bactericida lento · só Gram-positivos (não atravessa a membrana externa)'}
+  fim:'Só Gram-positivos (grandes demais para atravessar a membrana externa)'}
 };
 
 var CSS='.esq{position:fixed;inset:0;z-index:50;background:#F1F5F9;display:flex;flex-direction:column;font-family:var(--font);color:#0B1F3A}'+
@@ -69,9 +69,37 @@ function abrir(k,ver3d){
   if(ver3d) el.querySelector('.v3').addEventListener('click',function(){fechar(); ver3d();});
   document.body.appendChild(el);
 }
+
+/* mini-animação em loop no topo da ficha: percorre os 4 passos do esquema da classe */
+var MINI={wall:['pbp','alvo'],pbp:['pbp'],alvo:['alvo'],'30s':['amino','tetra'],'50s':['macro','clinda','linez'],dna:['quino'],quino:['quino'],folato:['folato'],folate:['folato'],polim:['polimix'],mem:['polimix']};
+var CSSM='.mini{background:#fff;color:#0B1F3A;border-radius:12px;padding:8px 10px 7px;margin:0 0 .55rem}.mini .mt{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px}'+
+'.mini .mt button{font-family:var(--font);font-size:10px;font-weight:700;border:1px solid #CBD5E1;background:#F1F5F9;color:#334155;border-radius:11px;padding:3px 8px;cursor:pointer}.mini .mt button.on{background:#0B1F3A;border-color:#0B1F3A;color:#fff}'+
+'.mini .mf{cursor:pointer;transition:opacity .25s}.mini .mf svg{max-width:250px}.mini .mc{font-size:11px;line-height:1.45;margin-top:3px;min-height:48px}.mini .mc b{display:block;font-size:11.5px;margin-bottom:1px}'+
+'.mini .md{display:flex;gap:5px;justify-content:center;margin-top:3px}.mini .md i{width:7px;height:7px;border-radius:50%;background:#CBD5E1}.mini .md i.on{background:#1E3A8A}'+
+'@keyframes e-vai{0%{transform:translate(70px,-14px)}55%,100%{transform:none}}@keyframes e-go{50%{opacity:.25}}.mini .e-vai{animation:e-vai 2.6s ease-in-out infinite}.mini .e-go{animation:e-go 1.8s ease-in-out infinite}'+
+'@media (prefers-reduced-motion:reduce){.mini .e-vai,.mini .e-go{animation:none}}';
+var miniTimer=null;
+function mini(cena,sel){
+  var corpo=document.getElementById('sheet-body'), lista=MINI[sel]; if(miniTimer){clearInterval(miniTimer);miniTimer=null;}
+  if(!corpo||!lista||['bact','ribo','gira','folato','polim','parede'].indexOf(cena)<0) return; lista=lista.filter(function(k){return E[k];}); if(!lista.length) return;
+  if(!document.getElementById('mini-css')){var st=document.createElement('style');st.id='mini-css';st.textContent=CSSM;document.head.appendChild(st);}
+  var box=document.createElement('div'); box.className='mini';
+  box.innerHTML=(lista.length>1?'<div class="mt">'+lista.map(function(k,i){return '<button data-k="'+k+'" class="'+(i?'':'on')+'">'+E[k].titulo+'</button>';}).join('')+'</div>':'')+
+    '<div class="mf" role="img" aria-label="Animação do mecanismo"></div><div class="mc" aria-live="off"></div><div class="md"><i></i><i></i><i></i><i></i></div>';
+  corpo.insertBefore(box,corpo.firstChild);
+  var k=lista[0], i=0, parado=false, reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var mf=box.querySelector('.mf'), mc=box.querySelector('.mc'), pts=box.querySelectorAll('.md i');
+  function mostra(){var p=E[k].passos[i]; mf.innerHTML=p[2]; mc.innerHTML='<b>'+(i+1)+'. '+p[0]+'</b>'+p[1]; for(var j=0;j<pts.length;j++) pts[j].classList.toggle('on',j===i);}
+  function avanca(){i=(i+1)%E[k].passos.length; mostra();}
+  mostra();
+  mf.addEventListener('click',function(){parado=true; avanca();});
+  box.querySelectorAll('.mt button').forEach(function(b){b.addEventListener('click',function(){k=b.dataset.k; i=0; parado=false; box.querySelectorAll('.mt button').forEach(function(x){x.classList.toggle('on',x===b);}); mostra();});});
+  if(!reduz) miniTimer=setInterval(function(){ if(!box.isConnected){clearInterval(miniTimer);miniTimer=null;return;} if(!parado) avanca(); },3200);
+}
 /* botões "Esquema" na ficha do alvo (a Parede tem os seus em mecanismos-parede.js) */
 var ALVOS={'30s':['amino','tetra'],'50s':['macro','clinda','linez'],dna:['quino'],quino:['quino'],folato:['folato'],polim:['polimix'],folate:['folato'],mem:['polimix']};
 function painel(cena,sel){
+  mini(cena,sel);
   var corpo=document.getElementById('sheet-body'), lista=ALVOS[sel]; if(!corpo||!lista||(cena!=='bact'&&cena!=='ribo'&&cena!=='gira'&&cena!=='folato'&&cena!=='polim')) return;
   var box=document.createElement('div'); box.className='mec-btns';
   lista.forEach(function(k){ if(!E[k]) return; var b=document.createElement('button'); b.className='mec-b'; b.dataset.esq=k; b.textContent='▤ Esquema: '+E[k].titulo;

@@ -69,10 +69,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .sheet.show{display:block;}
 .sheet h2{font-size:12.5px;font-weight:800;color:#7DD3FA;padding-right:26px;line-height:1.35;margin-bottom:.3rem;}
 .sheet p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.92);}
+.sheet .fbs{display:grid;gap:5px;margin-top:.15rem;}
+.sheet .fb{display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.92);}
+.sheet .fb b{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7DD3FA;padding-top:2px;}
+.sheet .rf{margin-top:.45rem;font-size:10px;line-height:1.5;color:rgba(255,255,255,.55);}
+.sheet .rf a{color:#7DD3FA;text-decoration:underline;}
 .sheet .sl{margin-top:.4rem;font-size:10px;line-height:1.5;color:rgba(255,255,255,.55);}
 .sheet .sl b{color:rgba(255,255,255,.8);font-weight:700;}
 .sheet .vp{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.04em;background:rgba(125,211,250,.18);color:#7DD3FA;border-radius:6px;padding:2px 7px;margin-bottom:.35rem;}
-.sheet .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:none;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer;line-height:1;}
+.sheet .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:none;border-radius:8px;background:rgba(11,31,58,.8);color:#fff;font-size:15px;cursor:pointer;line-height:1;z-index:3;}
 .fx{margin-top:.55rem;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
 .fx b{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:2px;}
 .fp{font-size:10px;font-weight:700;color:#fff;background:rgba(125,211,250,.2);border:1px solid rgba(125,211,250,.45);border-radius:14px;padding:4px 9px;text-decoration:none;}
@@ -143,60 +148,76 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 'use strict';
 
 /* ───────────────────────── DADOS (mesmo conteúdo do esquema 2D) ───────────────────────── */
+const REF={
+  hooper:['Hooper & Jacoby 2016','https://doi.org/10.1101/cshperspect.a025320'],
+  higgins:['Higgins 2003','https://consensus.app/papers/details/w:e94407ae-4e83-441e-9976-ff12bd386068/?utm_source=claude_desktop'],
+  minato:['Minato 2018','https://consensus.app/papers/details/w:d55792ca-e2db-468a-83c9-38e11b69f85d/?utm_source=claude_desktop'],
+  jiang:['Jiang 2020','https://consensus.app/papers/details/w:27aabd6e-c86a-4eb8-9a8a-66401d781953/?utm_source=claude_desktop'],
+  borrelli:['Borrelli 2025','https://consensus.app/papers/details/w:43daa69c-30b8-44c7-ae11-e9e43129e08a/?utm_source=claude_desktop'],
+  tilanus:['Tilanus 2023','https://consensus.app/papers/details/w:b98f115f-4c8a-4695-9dc4-bedafbc2a19c/?utm_source=claude_desktop'],
+  cho:['Cho 2014','https://consensus.app/papers/details/w:bef9b245-8697-4831-a996-30b3ac87182a/?utm_source=claude_desktop'],
+  reynolds:['Reynolds 1989','https://consensus.app/papers/details/w:8221d4ec-272c-4750-9f38-22cf7c6ecdc7/?utm_source=claude_desktop'],
+  davis:['Davis 1986','https://consensus.app/papers/details/w:d233cef8-a73d-4b85-8f5d-796f0835f4d8/?utm_source=claude_desktop'],
+  kohanski:['Kohanski 2008','https://consensus.app/papers/details/w:465e9a35-1b8a-4634-83ff-06e1d89e78a6/?utm_source=claude_desktop'],
+  vazquez:['Vázquez-Laslop & Mankin 2018','https://doi.org/10.1016/j.tibs.2018.06.011'],
+  wilson:['Wilson 2008','https://consensus.app/papers/details/w:016d80fe-5fbb-400a-86fc-451b95dfffcc/?utm_source=claude_desktop'],
+  krawczyk:['Krawczyk 2024','https://consensus.app/papers/details/w:7ef95cd6-d4a3-4649-9f2b-88f5a1a1aad7/?utm_source=claude_desktop'],
+  clinda:['Clin Infect Dis 2022','https://doi.org/10.1093/cid/ciac720']
+};
 const SCENES = {
   ribo: {
     note: 'Ribossomo bacteriano 70S (estrutura molecular real). O fármaco é representado de forma esquemática.',
     bg: '#EBF5FB',
-    sLabel: 'PK/PD',
+    sLabel: 'Espectro',
     home: {dist:6.2, half:1.75},
     tips: {
-      '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — leitura do mRNA', b:'Toque numa classe para ver como ela age.', s:'Cmax/MIC (aminoglicosídeos) · AUC/MIC (tetraciclinas)'},
-      '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — ligação peptídica e túnel de saída', b:'Toque numa classe para ver como ela age.', s:'AUC/MIC (azitromicina, linezolida, clindamicina) · T>MIC também é relevante para alguns'},
-      'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA', b:'O mRNA traz a mensagem; os tRNAs trazem os aminoácidos aos sítios A e P, na interface entre 30S e 50S.', s:'—'},
+      '30s': {c:'#059669', chip:'30S', t:'Subunidade 30S — leitura do mRNA', alvo:'Subunidade 30S (lê o mRNA)', faz:'Toque numa classe para ver como ela age.', ref:[REF.krawczyk]},
+      '50s': {c:'#D97706', chip:'50S', t:'Subunidade 50S — ligação peptídica e túnel de saída', alvo:'Subunidade 50S (liga os aminoácidos e abre o túnel de saída)', faz:'Toque numa classe para ver como ela age.', ref:[REF.krawczyk]},
+      'lig': {c:'#9333EA', chip:'tRNA · mRNA', t:'tRNAs e mRNA', alvo:'Interface entre 30S e 50S', faz:'O mRNA traz a mensagem; os tRNAs trazem os aminoácidos aos sítios A e P.'},
     },
   },
   gira: {
     note: 'Estrutura molecular real; o ciprofloxacino é um exemplo da classe. Os movimentos são esquemáticos.',
     bg: '#EBF5FB',
-    sLabel: 'PK/PD',
+    sLabel: 'Espectro',
     home: {dist:7.4, half:2.3},
     tips: {
-      'quino': {c:'#7C3AED', chip:'Quinolonas', t:'Quinolonas — DNA girase e topoisomerase IV', b:'Ciprofloxacino, levofloxacino e moxifloxacino estabilizam o complexo da enzima com o DNA cortado e impedem a religação. Em Gram-negativos o alvo principal é a girase; em muitos Gram-positivos, a topoisomerase IV. Exemplo mostrado: ciprofloxacino na girase.', s:'AUC/MIC'},
+      'quino': {c:'#7C3AED', chip:'Quinolonas', t:'Quinolonas — DNA girase e topoisomerase IV', alvo:'DNA girase e topoisomerase IV', faz:'Estabilizam o complexo da enzima com o DNA cortado e impedem a religação. Exemplo mostrado: ciprofloxacino na girase.', cons:'As quebras de fita dupla se acumulam, a replicação é bloqueada e a bactéria morre.', esp:'Em Gram-negativos o alvo principal é a girase; em muitos Gram-positivos, a topoisomerase IV. As mais novas atuam nas duas.', ref:[REF.hooper,REF.higgins]},
     },
   },
   folato: {
     note: 'Enzimas e fármacos com coordenadas reais; os movimentos são esquemáticos.',
-    bg: '#EBF5FB', sLabel: 'PK/PD', home: {dist:8.8, half:3},
-    tips: { 'folato': {c:'#0891B2', chip:'SMX-TMP', t:'Sulfametoxazol + trimetoprima — via do folato', b:'O sulfametoxazol compete com o PABA na di-hidropteroato sintase (DHPS). A trimetoprima inibe a di-hidrofolato redutase (DHFR) bacteriana. O bloqueio em sequência impede a síntese de bases do DNA.', s:'AUC/MIC'} },
+    bg: '#EBF5FB', sLabel: 'Espectro', home: {dist:8.8, half:3},
+    tips: { 'folato': {c:'#0891B2', chip:'SMX-TMP', t:'Sulfametoxazol + trimetoprima — via do folato', alvo:'DHPS e DHFR, duas enzimas da via do folato', faz:'O sulfametoxazol compete com o PABA na DHPS. A trimetoprima inibe a DHFR bacteriana.', cons:'Falta tetra-hidrofolato para purinas e timidina e a síntese de DNA para. Os dois fármacos se potenciam mutuamente.', esp:'A bactéria produz o próprio folato; o ser humano o obtém da dieta, o que dá seletividade.', ref:[REF.minato]} },
   },
   polim: {
     note: 'LPS: estrutura real (repetida para formar a membrana). Polimixina B: modelo calculado; encaixe ilustrativo.',
-    bg: '#EBF5FB', sLabel: 'PK/PD', home: {dist:8.4, half:2.8},
-    tips: { 'polim': {c:'#DC2626', chip:'Polimixinas', t:'Polimixinas — membrana externa (LPS)', b:'Polimixina B e colistina ligam-se ao lipídio A do LPS, deslocam Mg²⁺ e Ca²⁺ e desorganizam as membranas, com vazamento do conteúdo celular. Ação restrita a Gram-negativos.', s:'AUC/MIC · nefrotoxicidade'} },
+    bg: '#EBF5FB', sLabel: 'Espectro', home: {dist:8.4, half:2.8},
+    tips: { 'polim': {c:'#DC2626', chip:'Polimixinas', t:'Polimixinas — membrana externa (LPS)', alvo:'Lipídio A do LPS, na membrana externa', faz:'Polimixina B e colistina, catiônicas, ligam-se ao lipídio A e deslocam Mg²⁺ e Ca²⁺.', cons:'A membrana externa se desorganiza; o fármaco chega à membrana interna, a permeabiliza e a célula morre.', esp:'Só Gram-negativos.', ref:[REF.jiang,REF.borrelli]} },
   },
   parede: {
     note: 'Estruturas moleculares reais; cada fármaco mostrado é um exemplo da classe. O peptidoglicano é um modelo calculado (RDKit).',
     bg: '#EBF5FB',
-    sLabel: 'PK/PD',
+    sLabel: 'Espectro',
     home: {dist:6.6, half:1.85},
     tips: {
-      'pbp':  {c:'#2563EB', chip:'Beta-lactâmicos', t:'Beta-lactâmicos — PBP', b:'Penicilinas, cefalosporinas, carbapenêmicos e monobactâmicos: o anel beta-lactâmico imita o D-Ala-D-Ala e acila a serina do sítio ativo da PBP. Cada fármaco tem afinidade diferente pelas PBPs. Exemplo mostrado: meropenem.', s:'%T>MIC'},
-      'malha': {c:'#0891B2', chip:'Peptidoglicano', t:'Peptidoglicano — ligação cruzada', b:'A parede é uma rede de cadeias de açúcares (GlcNAc–MurNAc) com pentapeptídeos. A transpeptidase (PBP) liga a D-Ala 4 de um peptídeo à lisina de outro e libera a D-Ala 5. Modelo calculado a partir da fórmula química, sem a ponte de glicina das Gram-positivas.', s:'estrutura'},
-      'alvo': {c:'#EA580C', chip:'Glicopeptídeos', t:'Glicopeptídeos — D-Ala-D-Ala', b:'Vancomicina e teicoplanina ligam-se ao D-Ala-D-Ala e impedem a transglicosilação e a transpeptidação. São grandes demais para atravessar a membrana externa: não agem em Gram-negativos. Exemplo mostrado: vancomicina.', s:'AUC/MIC (vancomicina)'},
+      'pbp':  {c:'#2563EB', chip:'Beta-lactâmicos', t:'Beta-lactâmicos — PBP', alvo:'PBPs (proteínas ligadoras de penicilina), as transpeptidases da parede', faz:'Penicilinas, cefalosporinas, carbapenêmicos e monobactâmicos: o anel beta-lactâmico imita o D-Ala-D-Ala e acila a serina do sítio ativo. Exemplo mostrado: meropenem.', cons:'Sem ligações cruzadas a parede falha. O desequilíbrio entre síntese e degradação da parede leva à lise.', esp:'Gram-positivos e Gram-negativos; varia conforme a classe e a afinidade pelas PBPs.', ref:[REF.tilanus,REF.cho]},
+      'malha': {c:'#0891B2', chip:'Peptidoglicano', t:'Peptidoglicano — ligação cruzada', alvo:'Peptidoglicano: cadeias de açúcares (GlcNAc–MurNAc) com pentapeptídeos', faz:'A transpeptidase (PBP) liga a D-Ala 4 de um peptídeo à lisina de outro e libera a D-Ala 5.', cons:'A ligação cruzada dá rigidez à parede. É o passo bloqueado pelos beta-lactâmicos.', nota:'Modelo calculado a partir da fórmula química, sem a ponte de glicina das Gram-positivas.'},
+      'alvo': {c:'#EA580C', chip:'Glicopeptídeos', t:'Glicopeptídeos — D-Ala-D-Ala', alvo:'D-Ala-D-Ala, na ponta do precursor do peptidoglicano', faz:'Vancomicina e teicoplanina ligam-se ao substrato, não à enzima, e impedem a transglicosilação e a transpeptidação. Exemplo mostrado: vancomicina.', cons:'A parede nova não é formada corretamente e a bactéria, ao crescer, sofre lise.', esp:'Só Gram-positivos: são grandes demais para atravessar a membrana externa.', ref:[REF.reynolds]},
     },
   },
   bact: {
     bg: '#EBF5FB',
     note: 'Bacilo Gram-negativo esquemático (membrana externa, parede, membrana interna).',
-    sLabel: 'PK/PD',
+    sLabel: 'Espectro',
     home: {dist:7.4, half:2.2},
     tips: {
-      wall:  {c:'#0A7EA4', chip:'Parede',   t:'Parede celular — Beta-lactâmicos & Glicopeptídeos', b:'Beta-lactâmicos bloqueiam as PBPs → inibem transpeptidação do peptidoglicano. Glicopeptídeos ligam-se ao D-ala-D-ala → bloqueiam transglicosilação.', s:'%T>MIC (beta-lactâmicos) · AUC/MIC (glicopeptídeos)'},
-      dna:   {c:'#7C3AED', chip:'DNA',      t:'DNA / RNA — Quinolonas', b:'Inibem DNA girase (topoisomerase II) e topoisomerase IV → bloqueio da replicação e transcrição do DNA bacteriano.', s:'AUC₂₄/MIC ≥ 125 · Cmax/MIC ≥ 10'},
-      '50s': {c:'#D97706', chip:'50S',      t:'Ribossomo 50S — Macrolídeos, Clindamicina & Linezolida', b:'Macrolídeos: ocluem o túnel de saída do peptídeo. Clindamicina: age no centro peptidiltransferase. Linezolida: liga-se ao RNA 23S e impede o complexo de iniciação.', s:'AUC/MIC (linezolida)'},
-      '30s': {c:'#059669', chip:'30S',      t:'Ribossomo 30S — Aminoglicosídeos & Tetraciclinas', b:'Aminoglicosídeos: ligação irreversível à 30S → leitura errônea do mRNA → proteínas defeituosas. Tetraciclinas: bloqueiam aminoacil-tRNA no sítio A.', s:'Cmax/MIC ≥ 8–10 (aminoglicosídeos)'},
-      folate:{c:'#0891B2', chip:'Folato',   t:'Síntese de folato — SMX-TMP', b:'SMX inibe DHPS (PABA→DHP). TMP inibe DHFR (DHF→THF). Dupla inibição sequencial → bloqueio de síntese de purinas e DNA. Sinergia bactericida.', s:'AUC/MIC · Droga de escolha para Stenotrophomonas maltophilia'},
-      mem:   {c:'#DC2626', chip:'Membrana', t:'Membrana externa — Polimixinas', b:'Peptídeos catiônicos que se ligam ao LPS da membrana externa de Gram– → desestabilização → extravasamento do conteúdo celular → morte rápida.', s:'AUC/MIC · Reservadas para MDR/XDR Gram-negativos'}
+      wall:  {c:'#0A7EA4', chip:'Parede',   t:'Parede celular — Beta-lactâmicos & Glicopeptídeos', alvo:'PBPs e D-Ala-D-Ala, na síntese da parede', faz:'Beta-lactâmicos bloqueiam as PBPs (transpeptidação). Glicopeptídeos ligam-se ao D-Ala-D-Ala (transglicosilação e transpeptidação).', cons:'A parede é mal formada e a célula se rompe.', esp:'Glicopeptídeos: só Gram-positivos.', ref:[REF.tilanus,REF.reynolds]},
+      dna:   {c:'#7C3AED', chip:'DNA',      t:'DNA — Quinolonas', alvo:'DNA girase (topoisomerase II) e topoisomerase IV', faz:'Estabilizam o complexo enzima–DNA cortado e impedem a religação.', cons:'Quebras de fita dupla bloqueiam a replicação e a bactéria morre.', esp:'Girase: alvo principal em Gram-negativos. Topoisomerase IV: em muitos Gram-positivos.', ref:[REF.hooper,REF.higgins]},
+      '50s': {c:'#D97706', chip:'50S',      t:'Ribossomo 50S — Macrolídeos, Clindamicina & Linezolida', alvo:'Subunidade 50S', faz:'Macrolídeos estreitam o túnel de saída (bloqueio dependente da sequência). Clindamicina e linezolida agem no centro peptidiltransferase; a linezolida também impede a iniciação.', cons:'A síntese de proteínas é bloqueada. A clindamicina reduz também a produção de toxinas.', esp:'Linezolida: só Gram-positivos.', ref:[REF.vazquez,REF.wilson,REF.clinda]},
+      '30s': {c:'#059669', chip:'30S',      t:'Ribossomo 30S — Aminoglicosídeos & Tetraciclinas', alvo:'Subunidade 30S', faz:'Aminoglicosídeos ligam-se ao rRNA 16S e causam leitura errada do mRNA. Tetraciclinas impedem o aminoacil-tRNA de entrar no sítio A.', cons:'Aminoglicosídeos: proteínas defeituosas, inclusive de membrana, causam dano e morte. Tetraciclinas: a síntese de proteínas para.', esp:'Aminoglicosídeos dependem de transporte com oxigênio: não agem em anaeróbios.', ref:[REF.davis,REF.kohanski,REF.krawczyk]},
+      folate:{c:'#0891B2', chip:'Folato',   t:'Síntese de folato — SMX-TMP', alvo:'DHPS e DHFR, na via do folato', faz:'SMX inibe a DHPS (PABA → di-hidropteroato). TMP inibe a DHFR (DHF → THF).', cons:'Sem THF faltam purinas e timidina. Os dois fármacos se potenciam mutuamente.', ref:[REF.minato]},
+      mem:   {c:'#DC2626', chip:'Membrana', t:'Membrana externa — Polimixinas', alvo:'Lipídio A do LPS, na membrana externa', faz:'Peptídeos catiônicos ligam-se ao LPS e deslocam Mg²⁺ e Ca²⁺.', cons:'A membrana externa se desorganiza, a interna é permeabilizada e a célula morre.', esp:'Só Gram-negativos.', ref:[REF.jiang,REF.borrelli]}
     }
   },
   fungi: {
@@ -679,6 +700,13 @@ function setScene(key,sel){
   state.dirty=true;
 }
 
+function fichaHTML(d,cena){
+  if(!d.faz) return '<p>'+d.b+'</p><div class="sl"><b>'+SCENES[cena].sLabel+':</b> '+d.s+'</div>';
+  const L=[['alvo','Alvo'],['faz','Como age'],['cons','Consequência'],['esp','Espectro'],['nota','Nota']];
+  const o=L.filter(function(l){return d[l[0]];}).map(function(l){return '<div class="fb"><b>'+l[1]+'</b><span>'+d[l[0]]+'</span></div>';}).join('');
+  const r=(d.ref||[]).map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>';}).join(' · ');
+  return '<div class="fbs">'+o+'</div>'+(r?'<div class="rf">Referência: '+r+'</div>':'');
+}
 function buildChips(key){
   const box=document.getElementById('chips'); box.innerHTML='';
   const tips=SCENES[key].tips;
@@ -712,7 +740,7 @@ function select(id,silent){
   const sheet=document.getElementById('sheet'),gap=document.getElementById('gap');
   if(state.sel){
     const d=tips[state.sel], t=cur.targets[state.sel];
-    document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2><p>'+d.b+'</p><div class="sl"><b>'+SCENES[state.scene].sLabel+':</b> '+d.s+'</div><div class="fx" id="fx"></div>';
+    document.getElementById('sheet-body').innerHTML=(d.v?'<span class="vp">'+d.v+'</span>':'')+'<h2>'+d.t+'</h2>'+fichaHTML(d,state.scene)+'<div class="fx" id="fx"></div>';
     renderFichas();
     if(window.MecRibo) window.MecRibo.painel(state.sel);
     if(window.MecParede) window.MecParede.painel(state.sel);
