@@ -57,10 +57,10 @@ var CSS='.esq{position:fixed;inset:0;z-index:50;background:#F1F5F9;display:flex;
 '@media (prefers-reduced-motion:reduce){.esq .e-vai,.esq .e-go{animation:none}}';
 
 var el=null;
+function garantirCSS(){if(!document.getElementById('esq-css')){var st=document.createElement('style');st.id='esq-css';st.textContent=CSS;document.head.appendChild(st);}}
 function fechar(){if(el){el.remove();el=null;}}
 function abrir(k,ver3d){
-  var d=E[k]; if(!d) return; fechar();
-  if(!document.getElementById('esq-css')){var st=document.createElement('style');st.id='esq-css';st.textContent=CSS;document.head.appendChild(st);}
+  var d=E[k]; if(!d) return; fechar(); garantirCSS();
   el=document.createElement('div'); el.className='esq'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',d.titulo);
   el.innerHTML='<header><b>'+d.titulo+'</b>'+(ver3d?'<button class="v3">Ver em 3D</button>':'')+'<button class="x" aria-label="Fechar">✕</button></header><div class="rol"><div class="quem">'+d.quem+'</div>'+
     d.passos.map(function(p,i){return '<section><h3><i>'+(i+1)+'</i>'+p[0]+'</h3><p>'+p[1]+'</p>'+p[2]+'</section>';}).join('')+
@@ -100,6 +100,7 @@ function mini(cena,sel){
 var ALVOS={'30s':['amino','tetra'],'50s':['macro','clinda','linez'],dna:['quino'],quino:['quino'],folato:['folato'],polim:['polimix'],folate:['folato'],mem:['polimix']};
 function painel(cena,sel){
   mini(cena,sel);
+  if(window.Resist) window.Resist.botao(cena,sel);
   var corpo=document.getElementById('sheet-body'), lista=ALVOS[sel]; if(!corpo||!lista||(cena!=='bact'&&cena!=='ribo'&&cena!=='gira'&&cena!=='folato'&&cena!=='polim')) return;
   var box=document.createElement('div'); box.className='mec-btns';
   lista.forEach(function(k){ if(!E[k]) return; var b=document.createElement('button'); b.className='mec-b'; b.dataset.esq=k; b.textContent='▤ Esquema: '+E[k].titulo;
@@ -110,5 +111,5 @@ function painel(cena,sel){
   var h=corpo.querySelector('h2'), depois=corpo.querySelector('.mec-btns');
   corpo.insertBefore(box,depois?depois.nextSibling:h.nextSibling);
 }
-window.Esquemas={abrir:abrir,fechar:fechar,painel:painel,registrar:function(k,d){E[k]=d;},ajuda:{s:s,txt:txt,proib:proib,lise:lise}};
+window.Esquemas={abrir:abrir,fechar:fechar,painel:painel,registrar:function(k,d){E[k]=d;},ajuda:{s:s,txt:txt,proib:proib,lise:lise,memb:memb,pbp:pbp,beta:beta,contas:contas,lig:lig,css:garantirCSS}};
 })();
