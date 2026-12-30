@@ -69,6 +69,18 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
 .sheet.show{display:block;}
 .sheet h2{font-size:12.5px;font-weight:800;color:#7DD3FA;padding-right:26px;line-height:1.35;margin-bottom:.3rem;}
 .sheet p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.92);}
+.rot-m{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:2.5px solid var(--c);color:#0B1F3A;font:800 12px/21px var(--font,system-ui);text-align:center;cursor:pointer;z-index:6;padding:0;transition:transform .2s,box-shadow .2s;touch-action:manipulation}
+.rot-m.on{transform:scale(1.4);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 40%,transparent),0 0 14px 4px var(--c);z-index:7}
+.rot-card{margin:.5rem 0 .2rem;border:1.5px solid var(--c,#1E3A8A);border-radius:14px;background:#0B1F3A;color:#fff;padding:9px 12px 10px}
+.rot-card[hidden]{display:none}
+.rot-card .rg{display:flex;gap:4px;margin-bottom:8px}.rot-card .rg i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.22);cursor:pointer}.rot-card .rg i.on{background:var(--c)}
+.rot-card .rl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#fff)}
+.rot-card .rc{font-size:17px;font-weight:800;line-height:1.2;margin:2px 0}
+.rot-card .rn{font-size:12px;line-height:1.45;color:rgba(255,255,255,.88)}
+.rot-card .rf2{display:flex;align-items:center;gap:6px;margin-top:8px}
+.rot-card .rf2 span{flex:1;font-size:9.5px;color:rgba(255,255,255,.5);line-height:1.3}
+.rot-card button{font:700 11px var(--font,system-ui);border-radius:14px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:6px 10px;cursor:pointer}
+.rot-card button.pr{background:var(--c);border-color:var(--c);color:#fff}
 .sheet .fbs{display:grid;gap:5px;margin-top:.15rem;}
 .sheet .fb{display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.92);}
 .sheet .fb b{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7DD3FA;padding-top:2px;}
@@ -113,6 +125,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
   <div class="note" id="note"></div>
   <div class="mec-cap" id="mec-cap" hidden></div>
   <div class="tools">
+    <button class="tool" id="t-rot" hidden>Roteiro</button>
     <button class="tool" id="t-mol" hidden>Molécula 70S</button>
     <button class="tool" id="t-esq" hidden>Esquema</button>
     <button class="tool" id="t-sep" hidden>Separar</button>
@@ -127,6 +140,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);display:flex;f
   </div>
 </div>
 
+<div class="rot-card" id="rot-card" hidden></div>
 <div class="chips" id="chips"></div>
 
 <div class="sheet" id="sheet">
@@ -689,7 +703,7 @@ function setScene(key,sel){
   if(!SCENES[key]) key='bact';
   if(cur) cur.root.visible=false;
   state.scene=key; cur=getScene(key); cur.root.visible=true;
-  applyClip(); applyLabels(); syncMolTools();
+  applyClip(); applyLabels(); syncMolTools(); rotSync();
   orbit.theta=0.4; orbit.phi=1.2; orbit.dist=orbit.tDist=homeDist(key); orbit.target.set(0,0,0); orbit.tTarget.set(0,0,0);
   document.querySelectorAll('.itab').forEach(function(b){b.classList.toggle('on',b.dataset.s===key);});
   document.getElementById('note').textContent=SCENES[key].note; stageEl.style.background=SCENES[key].bg;
@@ -811,7 +825,7 @@ function endPtr(e){
   if(had&&pts.size===0){
     interacting=false;
     if(e.type==='pointerup'&&moved<10&&performance.now()-downT<600){
-      const id=pickAt(e.clientX,e.clientY); select(id&&id!==state.sel?id:(id?state.sel:null));
+      const id=pickAt(e.clientX,e.clientY); if(rot.on){var ri=ROTEIRO.findIndex(function(r){return r.id===id;}); if(ri>=0) rotGo(ri); return;} select(id&&id!==state.sel?id:(id?state.sel:null));
     }
   }
 }
@@ -840,7 +854,7 @@ function frame(now){
   if(window.MecDNA) window.MecDNA.quadro(now);
   if(window.MecOutros) window.MecOutros.quadro(now);
   if(!state.dirty) return;
-  state.dirty=false; placeCam(); renderer.render(scene,camera);
+  state.dirty=false; placeCam(); renderer.render(scene,camera); rotQuadro();
 }
 
 /* ───────────────────────── BOTÕES ───────────────────────── */
@@ -870,6 +884,68 @@ if(window.MecDNA) window.MecDNA.ligar({state:function(){return state;},orbit:orb
 
 if(window.MecOutros) window.MecOutros.ligar({state:function(){return state;},orbit:orbit,select:select,abrir:abrirOutro,
   nota:function(c){return SCENES[c].note;},camera:function(){return camera;},redraw:function(){state.dirty=true;},remover:function(k,B){scene.remove(B.root);delete built[k];}});
+
+
+/* ───────────────────────── ROTEIRO (percurso numerado de fora para dentro) ───────────────────────── */
+const ROTEIRO=[
+  {id:'mem',   loc:'Membrana externa', cls:'Polimixinas', ln:'Ligam-se ao lipídio A do LPS e desorganizam a membrana externa.'},
+  {id:'wall',  loc:'Parede celular',   cls:'Beta-lactâmicos e glicopeptídeos', ln:'Bloqueiam a montagem da parede, nas PBPs ou no D-Ala-D-Ala.'},
+  {id:'folate',loc:'Via do folato',    cls:'Sulfametoxazol + trimetoprima', ln:'Bloqueiam duas enzimas da síntese de folato.'},
+  {id:'30s',   loc:'Ribossomo 30S',    cls:'Aminoglicosídeos e tetraciclinas', ln:'Causam leitura errada do mRNA ou barram a entrada do aminoacil-tRNA.'},
+  {id:'50s',   loc:'Ribossomo 50S',    cls:'Macrolídeos, clindamicina e linezolida', ln:'Estreitam o túnel de saída ou bloqueiam o centro peptidiltransferase.'},
+  {id:'dna',   loc:'DNA',              cls:'Quinolonas', ln:'Prendem a girase e a topoisomerase IV ao DNA cortado.'}
+];
+const rot={on:false,i:0,marks:[]};
+const rotV=new THREE.Vector3();
+function rotSync(){
+  const b=document.getElementById('t-rot'); b.hidden=state.scene!=='bact'||!!state.atlasMode;
+  if(rot.on&&state.scene!=='bact') rotOff();
+}
+function rotOn(){
+  if(!cur||state.scene!=='bact') return;
+  rot.on=true; document.getElementById('t-rot').classList.add('on'); document.getElementById('chips').style.display='none';
+  rot.lab=state.labels; if(state.labels) document.getElementById('t-lab').click(); hideHint(); stageEl.style.background='radial-gradient(ellipse at 50% 42%,#1B4170 0%,#0B1F3A 75%)';
+  const st=document.getElementById('stage');
+  rot.marks=ROTEIRO.map(function(r,i){const m=document.createElement('button'); m.className='rot-m'; m.textContent=i+1; m.setAttribute('aria-label',r.loc);
+    m.style.setProperty('--c',SCENES.bact.tips[r.id].c); m.addEventListener('click',function(e){e.stopPropagation();rotGo(i);}); st.appendChild(m); return m;});
+  rotGo(0);
+}
+function rotOff(){
+  rot.on=false; document.getElementById('t-rot').classList.remove('on'); document.getElementById('chips').style.display='';
+  if(rot.lab&&!state.labels) document.getElementById('t-lab').click(); stageEl.style.background=SCENES[state.scene].bg;
+  rot.marks.forEach(function(m){m.remove();}); rot.marks=[];
+  const c=document.getElementById('rot-card'); c.hidden=true; c.innerHTML='';
+  select(null);
+}
+function rotGo(i){
+  i=(i+ROTEIRO.length)%ROTEIRO.length; rot.i=i; const r=ROTEIRO[i], col=SCENES.bact.tips[r.id].c;
+  select(r.id); document.getElementById('sheet').classList.remove('show'); document.getElementById('gap').classList.remove('hide');
+  orbit.tTarget.set(0,0,0); orbit.tDist=homeDist('bact');
+  rot.marks.forEach(function(m,k){m.classList.toggle('on',k===i);});
+  const c=document.getElementById('rot-card'); c.hidden=false; c.style.setProperty('--c',col);
+  c.innerHTML='<div class="rg">'+ROTEIRO.map(function(_,k){return '<i data-k="'+k+'" class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>'+
+    '<div class="rl">'+(i+1)+' · '+r.loc+'</div><div class="rc">'+r.cls+'</div><div class="rn">'+r.ln+'</div>'+
+    '<div class="rf2"><span>Célula: ilustração esquemática, fora de escala. Em “Aprofundar”, estruturas reais (PDB).</span><button id="rot-pv" aria-label="Anterior">‹</button><button id="rot-nx" aria-label="Próximo">›</button><button class="pr" id="rot-dp">Aprofundar</button></div>';
+  c.querySelectorAll('.rg i').forEach(function(e){e.addEventListener('click',function(){rotGo(+e.dataset.k);});});
+  document.getElementById('rot-pv').addEventListener('click',function(){rotGo(rot.i-1);});
+  document.getElementById('rot-nx').addEventListener('click',function(){rotGo(rot.i+1);});
+  document.getElementById('rot-dp').addEventListener('click',function(){select(r.id);});
+  state.dirty=true;
+}
+function rotQuadro(){
+  if(!rot.on||!cur) return;
+  const w=stageEl.clientWidth,h=stageEl.clientHeight;
+  ROTEIRO.forEach(function(r,k){const t=cur.targets[r.id]; if(!t) return;
+    rotV.copy(t.focus).project(camera); const m=rot.marks[k];
+    m.style.transform='translate('+((rotV.x*0.5+0.5)*w)+'px,'+((-rotV.y*0.5+0.5)*h)+'px)'+(k===rot.i?' scale(1.4)':'');
+    m.style.visibility=rotV.z>1?'hidden':'visible';});
+}
+(function(){
+  const c=document.getElementById('rot-card'); let x0=null;
+  c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  c.addEventListener('touchend',function(e){if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) rotGo(rot.i+(dx<0?1:-1));},{passive:true});
+  document.getElementById('t-rot').addEventListener('click',function(){rot.on?rotOff():rotOn();});
+})();
 
 /* ───────────────────────── INÍCIO ───────────────────────── */
 function start(){
